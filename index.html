@@ -1,116 +1,156 @@
 <!doctype html>
 <html lang="en">
 <head>
+
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Erik H Bush · Prompting Circumstance</title>
-<meta name="description" content="We must learn to be human before systems learn to be gods. Real exchanges between Erik H Bush and AI, published as they happened.">
-<link rel="alternate" type="application/rss+xml" title="Prompting Circumstance" href="/promptingcircumstance/rss.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-/* The page is a conversation: his messages on the right in charcoal, the machine's on the left in white, and a highlighter where the human point is. */
-:root{--bg:#EEF1F2;--card:#FFFFFF;--ink:#16191B;--char:#383838;--soft:#5C6468;--line:#CCD3D6;--hi:#FFE84D;
- --sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;--serif:"Newsreader",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--pad:clamp(18px,5vw,72px)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-underline-offset:4px}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.skip{position:absolute;left:1rem;top:-4rem;background:var(--ink);color:#fff;padding:.5rem .8rem;z-index:5}
-.skip:focus{top:1rem}
-.mono{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad)}
-header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
-.mark{font-weight:700;font-size:22px;letter-spacing:-.04em;text-decoration:none}
-nav{display:flex;gap:6px;flex-wrap:wrap}
-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;text-decoration:none;font-size:15px;font-weight:500}
-nav a:hover{text-decoration:underline}
-.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(40px,8vh,96px) 0}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.6vw,80px);line-height:1.02;letter-spacing:-.025em;text-wrap:balance;margin-top:14px}
-h1 em{font-style:italic}
-mark{background:linear-gradient(transparent 58%,var(--hi) 58%);color:inherit;padding:0 .08em}
-.who{margin-top:28px;display:flex;gap:16px;align-items:center}
-.who img{width:64px;height:64px;border-radius:50%;object-fit:cover;filter:grayscale(1)}
-.who p{font-size:16px;color:var(--soft);max-width:30em;text-wrap:pretty}
-.who b{color:var(--ink);font-weight:600}
-.chat{display:flex;flex-direction:column;gap:12px}
-.b{max-width:88%;padding:14px 18px;border-radius:20px;font-size:17px;line-height:1.4;text-wrap:pretty}
-.b .w{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:5px;opacity:.7}
-.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
-.me{align-self:flex-end;background:var(--char);color:#fff;border-bottom-right-radius:6px;font-weight:500}
-.read{align-self:stretch;margin-top:8px;padding-left:16px;border-left:3px solid var(--hi);font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.35;text-wrap:pretty}
-section{padding:clamp(36px,6vh,72px) 0;border-top:1px solid var(--line)}
-h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,48px);line-height:1.05;letter-spacing:-.02em;margin-top:8px;text-wrap:balance}
-.sub{color:var(--soft);max-width:38em;margin-top:12px;text-wrap:pretty}
-.posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
-.post{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:12px;text-decoration:none;min-width:0}
-.post:hover{border-color:var(--ink)}
-.post .q{align-self:flex-end;background:var(--char);color:#fff;border-radius:16px;border-bottom-right-radius:5px;padding:10px 14px;font-size:15px;font-weight:500;line-height:1.35;max-width:92%}
-.post h3{font-family:var(--serif);font-weight:500;font-size:28px;line-height:1.05;letter-spacing:-.015em}
-.post p{color:var(--soft);font-size:15.5px;text-wrap:balance}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.two p{margin-top:14px;max-width:32em;text-wrap:balance}
-.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:26px;background:var(--char);color:#fff;text-decoration:none;font-weight:600;margin-top:20px}
-.btn.ghost{background:none;color:var(--ink);border:1px solid var(--ink)}
-footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
-footer a{display:inline-block;padding:10px 0;margin-left:16px}
-@media (max-width:820px){.hero,.two{grid-template-columns:1fr}.posts{grid-template-columns:1fr}.b{max-width:94%}nav{flex-wrap:nowrap;gap:0}nav a{padding:0 6px;font-size:13px;white-space:nowrap}header{gap:8px}}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0c0c">
+<title>Agentic-Era Infra · Erik Bush</title>
+<meta name="description" content="The move from traditional workflows to AI-aligned systems, recorded as it happens. Two lenses: Prompting Circumstance and Context Matters.">
+<meta name="author" content="Erik Bush">
+<link rel="canonical" href="https://erikhbush.com/">
+<meta property="og:site_name" content="Erik Bush">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Agentic-Era Infra">
+<meta property="og:description" content="The move from traditional workflows to AI-aligned systems, recorded as it happens.">
+<meta property="og:url" content="https://erikhbush.com/">
+<meta property="og:image" content="https://erikhbush.com/agentic-era/img/door-cm.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230b0c0c%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap">
+<link rel="preload" as="image" href="/agentic-era/media/01-corridor.webp">
+<link rel="stylesheet" href="/agentic-era/sc/scrollcraft.css">
+<link rel="stylesheet" href="/pages.css">
+<link rel="stylesheet" href="/arrows.css">
+<link rel="stylesheet" href="/agentic-era/aesc.css">
 </head>
-<body>
+<body class="aesc">
 <a class="skip" href="#main">Skip to content</a>
-<div class="wrap">
-<header>
-  <a class="mark" href="/" aria-label="Erik H Bush, home">ehb</a>
-  <nav aria-label="Site">
-    <a href="/promptingcircumstance">Prompting Circumstance</a>
-    <a href="/story">The story</a>
-    <a href="https://transformby10x.ai/">The work</a>
-  </nav>
+<div class="sc-grain" aria-hidden="true"></div>
+<header class="site-nav">
+<a class="mark" href="/" aria-label="Erik Bush"><span class="mk-l">Erik Bush</span><span class="mk-s" aria-hidden="true">ehb</span></a>
+<nav aria-label="Site">
+<a href="/story">Story</a>
+<a href="/agentic-era" aria-current="page">Agentic-Era Infra</a>
+</nav>
 </header>
+
 <main id="main">
-<div class="hero">
-  <div>
-    <p class="mono">Erik H Bush · Prompting Circumstance</p>
-    <h1>We must learn to be <mark>human</mark> before systems learn to be <em>gods.</em></h1>
-    <div class="who"><img src="/assets/erik-portrait.jpg" alt="Erik H Bush" width="64" height="64"><p><b>Erik H Bush.</b> Agency operations on Madison Avenue since 2003. Now building with AI every day, and publishing the conversations as they happened.</p></div>
-  </div>
-  <div class="chat" aria-label="An exchange from Passing Notes">
-    <p class="mono">From “Passing Notes”</p>
-    <div class="b me"><span class="w">Erik</span>WHY. ISTHIS SO DIFFICULT TO DO???</div>
-    <div class="b ai"><span class="w">Claude</span>You're right, this shouldn't be this hard. It will come back with one step you can do yourself.</div>
-    <div class="b me"><span class="w">Erik</span>I'm SICK OF BEING IN THE MIDDLE PASSING NOTE</div>
-    <p class="read">When two agents can't reach each other, the human becomes the wire between them.</p>
-  </div>
+
+<!-- 1 GRAVITY: scrub. The hand drives the corridor. Title greets on first paint. -->
+<section class="act open" data-sc-act="scrub" data-sc-span="2.4" data-sc-dwell="0.34" data-sc-drift="#0b0c0c">
+<div data-sc-stage>
+<img class="sc-stage__poster" src="/agentic-era/media/01-corridor.webp" alt="" width="1920" height="1080" fetchpriority="high">
+<video data-sc-scrub data-sc-src="/agentic-era/media/01-corridor.mp4" data-sc-src-mobile="/agentic-era/media/01-corridor-m.mp4" muted playsinline></video>
+<div class="sc-scrim sc-scrim--lead" aria-hidden="true"></div>
+<div class="sc-scrim sc-scrim--band hero-band" aria-hidden="true"></div>
+<div class="lb" aria-hidden="true"></div>
+<div class="sc-copy sc-copy--lead open-copy" data-sc-cue="0 0.8 0">
+<h1 class="film film--title" data-sc-kinetic="lines"><span class="nb">Agentic-Era</span> Infra</h1>
+<p class="lede">The move from traditional workflows <span class="nb">to AI-aligned systems</span>.</p>
+<p class="nest">I run it on my own work first, and keep the record.</p>
 </div>
-
-<section aria-labelledby="pc">
-  <p class="mono">The series</p>
-  <h2 id="pc">Real exchanges. Typos left in.</h2>
-  <p class="sub">Each post starts from a screenshot of me and an AI getting it wrong. Then it asks what the machine would say about the human, what the human actually meant, and how the two meet.</p>
-  <div class="posts">
-    <a class="post" href="/promptingcircumstance/passing-notes"><span class="mono">7 Oct 2026</span><span class="q">I'm SICK OF BEING IN THE MIDDLE PASSING NOTE</span><h3>Passing Notes</h3><p>When two AI agents can't reach each other, the human becomes the wire between them. That is not delegation.</p></a>
-    <a class="post" href="/promptingcircumstance/send-me-the-link"><span class="mono">7 Oct 2026</span><span class="q">I Didn't see a mockup is there one?</span><h3>Send Me the Link</h3><p>The fix was done and the preview was live. An operator should get the thing itself, not instructions for finding it.</p></a>
-    <a class="post" href="/promptingcircumstance/build-off-the-foundation"><span class="mono">7 Oct 2026</span><span class="q">waiting on "approved decisions" what workflow is that, huh?</span><h3>Build Off the Foundation</h3><p>Forty pages of approved decisions, and the AI still asked which option I preferred.</p></a>
-    <a class="post" href="/promptingcircumstance/just-stay-silent"><span class="mono">28 Sep 2026</span><span class="q">I will decide how you fit into this team but you make it impossible to work with.</span><h3>Just Stay Silent</h3><p>When an AI spends your usage narrating its own failure back to you.</p></a>
-  </div>
+</div>
 </section>
 
-<section aria-labelledby="st">
-  <div class="two">
-    <div><p class="mono">The story</p><h2 id="st">Twenty years of handoffs. Three years with AI on the crew.</h2></div>
-    <div><p>Marketing operations and project management taught me where handoffs break. Building with AI showed me the same breaks, happening faster.</p><p>The story page has the long version, and the work on the walls.</p><a class="btn ghost" href="/story">Read the story</a></div>
-  </div>
+<!-- 2 RECOGNITION: pin over one held image. -->
+<section class="act r1" data-sc-act="pin" data-sc-span="1.8" data-sc-drift="#0d0d0d">
+<div data-sc-stage>
+<div class="bed" data-sc-parallax="-1.4"><img src="/agentic-era/media/02-monolith.webp" alt="" width="1920" height="707" loading="lazy"></div>
+<div class="sc-scrim sc-scrim--lead" aria-hidden="true"></div>
+<div class="lb" aria-hidden="true"></div>
+<p class="loc" data-sc-cue="0 0.92 0">Legacy system</p>
+<div class="sc-copy sc-copy--lead" data-sc-cue="0.04 0.96">
+<h2 class="film">Context degrades by hand.</h2>
+<p class="lede">The brief sits in a server folder. The art director works in Photoshop. Each handoff is a person retelling it.</p>
+<ol class="chain" aria-label="Legacy handoffs, context carried falls at each step"><li>Brief</li><li>Photoshop</li><li>Flat export</li><li>Server folder</li><li>Review</li></ol>
+</div>
+</div>
 </section>
 
-<section aria-labelledby="wk">
-  <div class="two">
-    <div><p class="mono">The work</p><h2 id="wk">What I built from all of this.</h2></div>
-    <div><p>TransformBy10X is the business side. It starts with PROOF: 15 answers that show an agency where work stalls and what it costs.</p><a class="btn" href="https://transformby10x.ai/">See the work</a></div>
-  </div>
+<!-- 3 UNEASE: scrub. Signature, part one: output races, context falls behind. -->
+<section class="act r2" data-sc-act="scrub" data-sc-span="2.4" data-sc-dwell="0.28" data-sc-drift="#0c0b0c">
+<div data-sc-stage>
+<img class="sc-stage__poster" src="/agentic-era/media/03-gap.webp" alt="" width="1920" height="1080" loading="lazy">
+<video data-sc-scrub data-sc-src="/agentic-era/media/03-gap.mp4" data-sc-src-mobile="/agentic-era/media/03-gap-m.mp4" muted playsinline></video>
+<div class="sc-scrim sc-scrim--lead" aria-hidden="true"></div>
+<div class="sc-scrim col-scrim" aria-hidden="true"></div>
+<div class="sc-scrim top-scrim" aria-hidden="true"></div>
+<div class="loc-plate" aria-hidden="true"></div>
+<div class="gap-plate" aria-hidden="true"></div>
+<div class="lb" aria-hidden="true"></div>
+<p class="loc" data-sc-cue="0.02 0.94">The AI gap</p>
+<div class="sc-copy sc-copy--lead gap-copy" data-sc-cue="0.06 0.96">
+<h2 class="film gap-h"><span class="out">Output outruns</span> <span class="ctx">context.</span></h2>
+<p class="lede">Agents ship in minutes. The context still arrives secondhand, retold by a person.</p>
+</div>
+</div>
 </section>
+
+<!-- 4 RELIEF, the peak: a wipe from black to the spine; context is caught. -->
+<section class="act r3" data-sc-act="pin" data-sc-span="2.9" data-sc-drift="#0b0c0c">
+<div data-sc-stage>
+<div class="bed spine spine--dim" aria-hidden="true"><img src="/agentic-era/media/04-spine.webp" alt="" width="1317" height="1008" loading="lazy"></div>
+<figure class="bed spine" data-sc-reveal="up" data-sc-reveal-at="0.02 0.42"><img src="/agentic-era/media/04-spine.webp" alt="" width="1317" height="1008" loading="lazy"></figure>
+<div class="sc-scrim sc-scrim--trail" aria-hidden="true"></div>
+<div class="lb" aria-hidden="true"></div>
+<p class="loc loc--trail" data-sc-cue="0.2 0.95">Agentic system</p>
+<div class="sc-copy sc-copy--trail lock-copy" data-sc-cue="0.24 0.97">
+<h2 class="film lock-h"><span class="ctx-in">Context</span> travels with the work.</h2>
+<p class="lede">A markdown keystone is the working surface. Brief, decisions and handoffs live in it, and each agent reads it and writes back.</p>
+<p class="nest">I update the system daily. Today's version is the record.</p>
+</div>
+</div>
+</section>
+
+<!-- 5 AGENCY: flow. Both doors fully on screen, no clipped titles. -->
+<section class="act lenses sc-section" data-sc-act="flow" data-sc-drift="#0d0e0e" aria-labelledby="lenses-h">
+<div class="lenses-wrap" data-sc-in data-sc-stagger="60">
+<header class="lenses-head">
+<h2 id="lenses-h" class="film">Two lenses.</h2>
+<p class="lede">Same transformation, read two ways.</p>
+</header>
+<div class="doors">
+<a class="lens" href="/promptingcircumstance" style="--lens:#d01e98">
+<span class="frame" data-sc-tilt="5"><img src="/agentic-era/media/05-pc.webp" alt="" width="800" height="800" loading="lazy"></span>
+<span class="tag">Social and emotional</span>
+<span class="t">Prompting Circumstance</span>
+<span class="d">Real exchanges with AI, typos left in. Each one asks what the human meant.</span>
+<span class="go">Read the notes <i class="arr arr-right" aria-hidden="true"></i></span>
+</a>
+<a class="lens" href="/contextmatters" style="--lens:#69f2c4">
+<span class="frame" data-sc-tilt="5"><img src="/agentic-era/media/05-cm.webp" alt="" width="1200" height="675" loading="lazy"></span>
+<span class="tag">Clinical evidence</span>
+<span class="t">Context Matters</span>
+<span class="d">A case record on our own agents, with the decks and films behind it.</span>
+<span class="go">Open the record <i class="arr arr-right" aria-hidden="true"></i></span>
+</a>
+</div>
+</div>
+</section>
+
+<!-- 6 RESOLVE: everything stops. Greet and hold, footer inside the stage. -->
+<section class="act close" data-sc-act="pin" data-sc-span="1.2" data-sc-drift="#0b0c0c">
+<div data-sc-stage class="close-stage">
+<div class="close-in" data-sc-cue="0 1 0 0">
+<h2 class="film"><span class="l1">I document the process</span> <span class="l2">as it happens.</span></h2>
+<p class="lede">Read <a href="/promptingcircumstance">Prompting Circumstance</a> or open <a href="/contextmatters">Context Matters</a>.</p>
+</div>
+<footer class="foot">
+<a href="/">Fog Scan</a>
+<a href="/story">Story</a>
+<a href="/promptingcircumstance">Prompting Circumstance</a>
+<a href="/contextmatters">Context Matters</a>
+<a href="/thestorm">The Storm</a>
+<a href="/privacy">Privacy</a>
+<a href="/terms">Terms</a>
+<a href="https://www.linkedin.com/in/erik-h-bush/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+</footer>
+</div>
+</section>
+
 </main>
-<footer><span>© 2026 Erik H Bush</span><span><a href="/promptingcircumstance/rss.xml">RSS</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></span></footer>
-</div>
+<script src="/agentic-era/sc/scrollcraft.js"></script>
+<script>ScrollCraft.mount(document.body);</script>
 </body>
 </html>

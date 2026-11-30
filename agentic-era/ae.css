@@ -1,0 +1,71 @@
+/* Agentic-Era Infra: index page and the shared section bits (other-lens band).
+   Frame only. Each lens keeps its own voice. Brand accents only: #d01e98 gap, #b37157 label, #69f2c4 aligned, #383838 rules. Headlines solid white. */
+@font-face{font-family:"JB Mono";font-weight:500;font-style:normal;font-display:swap;src:url("/contextmatters/fonts/jetbrains-mono-500.woff2") format("woff2")}
+.ae,.other-lens{--pink:#d01e98;--copper:#b37157;--mint:#69f2c4;--rule:#383838;--ink:#fff;--body:#e7e1d8;--soft:#c8c3bd;--mono:"JB Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--pad:var(--sc-gutter)}
+.ae{background:#101111;color:var(--body)}
+.ae .lbl,.other-lens .lbl{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.35;color:var(--copper)}
+.ae .lbl.soft,.other-lens .lbl.soft{color:var(--soft)}
+.ae .wrap,.other-lens .wrap{width:min(1440px,100%);margin-inline:auto;padding-inline:var(--pad)}
+.ae h1,.ae h2{font-family:"Instrument Sans";color:#fff;margin:0;text-wrap:balance}
+.ae :focus-visible,.other-lens :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.site-nav a[aria-current]{color:#fff}
+
+/* hero */
+.ae-hero{padding:calc(var(--nav-lane,96px) + clamp(3rem,9vw,8rem)) 0 clamp(2.5rem,5vw,4.5rem);background-image:linear-gradient(to right,#ffffff08 1px,transparent 1px),linear-gradient(to bottom,#ffffff08 1px,transparent 1px);background-size:80px 80px}
+.ae-hero .lbl{display:block;margin-bottom:1rem}
+.ae-hero h1{font-weight:600;font-size:clamp(3rem,1.2rem + 8.2vw,9.5rem);letter-spacing:-.05em;line-height:.94;max-width:11ch}
+.ae-hero .sub{margin:clamp(1.25rem,2.4vw,2rem) 0 0;max-width:30ch;font-size:clamp(1.15rem,1rem + .7vw,1.65rem);line-height:1.35;color:var(--body);text-wrap:balance}
+
+/* transformation path */
+.ae-path{border-top:1px solid var(--rule)}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.path li{position:relative;padding:1.4rem 1.5rem 1.5rem 0;display:grid;gap:.35rem;align-content:start}
+.path li+li{padding-left:1.5rem;border-left:1px solid var(--rule)}
+.path li::before{content:"";position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--copper)}
+.path li+li::before{left:-1px;width:calc(100% + 1px)}
+.path .p2::before{background:var(--pink)}.path .p3::before{background:var(--mint)}
+.path .p1 .lbl{color:var(--copper)}.path .p2 .lbl{color:var(--pink)}.path .p3 .lbl{color:var(--mint)}
+.path b{font-weight:600;color:#fff;letter-spacing:-.03em;font-size:clamp(1.15rem,1rem + .8vw,1.7rem);line-height:1.1}
+.path span:last-child{color:var(--soft);font-size:1rem;line-height:1.4}
+.path li{padding-top:1.6rem}
+
+/* doors */
+.nb{white-space:nowrap}
+.ae-doors{border-top:1px solid var(--rule);padding-block:clamp(2rem,4vw,3.5rem) clamp(4rem,8vw,7rem)}
+.strip{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;padding-bottom:.8rem;border-bottom:1px solid var(--rule);margin-bottom:clamp(1.5rem,3vw,2.5rem)}
+.doors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1.25rem,3vw,2.5rem)}
+.door{display:grid;grid-template-rows:auto;align-content:start;gap:.7rem;text-decoration:none;color:inherit;position:relative;min-width:0}
+.door .shot{display:block;position:relative;border:1px solid #ffffff55;background:#0b0c0c;padding:6px;margin-bottom:.5rem;transition:border-color .2s}
+.door .shot::before,.door .shot::after{content:"";position:absolute;width:12px;height:12px;border:1px solid #fff;z-index:2}
+.door .shot::before{left:-6px;top:-6px;border-right:0;border-bottom:0}.door .shot::after{right:-6px;bottom:-6px;border-left:0;border-top:0}
+.door img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;filter:saturate(.9)}
+.door .t{display:block;font-family:"Instrument Sans";font-weight:600;color:#fff;letter-spacing:-.045em;line-height:1;font-size:clamp(2.1rem,1.2rem + 3.6vw,4.4rem);text-wrap:balance}
+.door .d{display:block;max-width:34ch;font-size:clamp(1.02rem,.98rem + .2vw,1.2rem);line-height:1.45;color:var(--body);text-wrap:pretty}
+.door .m{display:flex;justify-content:space-between;align-items:center;gap:.5rem 1.5rem;flex-wrap:wrap;margin-top:.6rem;padding-top:.9rem;border-top:1px solid var(--rule)}
+.door .go{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;color:#fff;font-weight:600;border-bottom:1px solid var(--copper)}
+.doors{grid-auto-rows:auto}
+@supports (grid-template-rows:subgrid){.door{grid-row:span 5;grid-template-rows:subgrid;row-gap:0}.door>*{align-self:start}.door .shot{margin-bottom:.9rem}.door .lbl{margin-bottom:.5rem}.door .t{margin-bottom:.7rem}.door .m{align-self:end;width:100%}}
+.door:hover .shot,.door:focus-visible .shot{border-color:#fff}
+.door:hover .go{border-bottom-color:#fff}
+.door:focus-visible{outline:2px solid var(--mint);outline-offset:6px}
+
+/* other-lens band, used on the two lenses */
+.other-lens{border-top:1px solid #ffffff55;background:#0b0c0c;padding-block:clamp(1.5rem,3vw,2.5rem)}
+.other-lens .wrap{display:flex;justify-content:space-between;align-items:center;gap:.8rem 2rem;flex-wrap:wrap}
+.other-lens a.ol{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;text-decoration:none;color:#fff;font-weight:600;font-size:clamp(1.15rem,1rem + .6vw,1.5rem);letter-spacing:-.03em;border-bottom:1px solid var(--copper)}
+.other-lens a.ol:hover{border-bottom-color:#fff}
+.other-lens .idx{color:var(--soft);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.other-lens .idx:hover{color:#fff}
+
+@media (max-width:900px){
+  .doors{grid-template-columns:1fr;gap:2.5rem}
+  .path{grid-template-columns:1fr}
+  .path li,.path li+li{padding:1rem 0 1rem 1.25rem;border-left:3px solid var(--copper)}
+  .path li::before,.path li+li::before{display:none}
+  .path .p2{border-left-color:var(--pink)}.path .p3{border-left-color:var(--mint)}
+}
+@media (max-width:640px){
+  .strip{flex-direction:column;gap:.2rem}
+  .ae-hero h1{font-size:clamp(2.6rem,12.4vw,4rem)}
+  .door .m{flex-direction:column;align-items:flex-start;gap:0}
+}

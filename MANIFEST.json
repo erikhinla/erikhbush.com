@@ -1,0 +1,24 @@
+{
+  "build_id": "20261129-erikhbush-home",
+  "kind": "erikhbush-static-symlink-swap",
+  "site": "erikhbush.com",
+  "release_name": "home-20261129-agentic",
+  "parent_note": "NOT for tbtx-ship (that guard targets the proof container). Deploy is a symlink swap on /srv/www/erikhbush/current.",
+  "sources": {
+    "repo": "erikhinla/erikhbush.com@761e9dd (origin/main, 2026-11-24, includes 5 story decks + recrops)",
+    "staged_preview": "/srv/www/erikhbush/preview/agentic-era (Erik t944u, 2026-11-28, updated 11-29 02:40)"
+  },
+  "merge_policy": "preview line wins for home+new pages; origin wins for story.html, story.js, benefit-track.js, assets",
+  "ship_fixes": [
+    "footer left copy = 'Keep work moving without re-explaining it.' (Erik, verbatim)",
+    "removed noindex meta on 13 pages",
+    "removed /preview/agentic-era path prefixes",
+    "transformby10x.ai -> transformby10x.com",
+    "removed 'Preview . not live' banner from all pages",
+    "production robots.txt from live",
+    "grafted 5 deck entries into home rooms strip (experience.js hangRooms)",
+    "bundled /brainbodyreboot (sha256 4a9553fa4a856f674f748bd13a52d02540c5d847cdd588e4f03401af77fe877a, 99805 bytes, Cloud Hermes validated file, zero .ai refs) ships in the same swap"
+  ],
+  "contact_email_check": "staged experience.js line 438 = mailto:erik@transformby10x.com (the .ai mailto is LIVE-tree only, disappears with this swap)",
+  "verified": "21/21 routes 200 on local mirror; copy_check PASS; 5/5 deck buttons; browser screenshots desktop+mobile"
+}

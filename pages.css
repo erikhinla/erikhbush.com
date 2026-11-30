@@ -111,7 +111,16 @@ a { color: inherit; }
   justify-content: flex-end;
   gap: 0.25rem clamp(14px, 2vw, 32px);
 }
-.site-nav a[aria-current="page"] { color: #f4eee5; }
+.site-nav a[aria-current] { color: #f4eee5; }
+.site-nav .mk-s { display: none; }
+.site-nav nav a { white-space: nowrap; }
+@media (max-width: 520px) {
+  .site-nav { gap: 0 .5rem; flex-wrap: nowrap; }
+  .site-nav .mk-l { display: none; }
+  .site-nav .mk-s { display: inline; }
+  .site-nav nav { flex-wrap: nowrap; gap: .25rem 10px; font-size: 13px; }
+}
+@media (max-width: 380px) { .site-nav nav { gap: .25rem 9px; font-size: 12px; } }
 
 .chapter {
   position: relative;
