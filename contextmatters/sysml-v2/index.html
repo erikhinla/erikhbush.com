@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Applied SysML v2: Systems Architecture for TransformBy10X | Context Matters — Erik H Bush</title>
+  <meta property="og:title" content="Applied SysML v2: Systems Architecture for TransformBy10X" />
+  <meta property="og:description" content="Interactive MBSE model, live 9-equation Friction Telemetry simulator, Netcup VPS topology, and 7-stage FLOW airlock schema." />
+  <meta property="og:url" content="https://erikhbush.com/contextmatters/sysml-v2/" />
+  <meta property="og:type" content="article" />
+  <link rel="canonical" href="https://erikhbush.com/contextmatters/sysml-v2/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F4F3EF;
+      --surface: #FFFFFF;
+      --surface-alt: #EAE8E1;
+      --ink: #111111;
+      --ink-muted: #52524E;
+      --border: #111111;
+      --border-light: #D1CFC7;
+      --accent: #D9381E;
+      --accent-soft: #FBECE9;
+      --green: #15803D;
+      --green-soft: #DCFCE7;
+      --code-bg: #161616;
+      --code-ink: #F4F3EF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      border-bottom: 2px solid var(--border);
+    }
+    .topbar a {
+      color: var(--bg);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(244,243,239,0.4);
+      padding-bottom: 1px;
+    }
+    .topbar a:hover { color: #FF7A63; border-color: #FF7A63; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+    header.hero {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 6px 6px 0 var(--border);
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(2rem, 4.2vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--ink-muted);
+      max-width: 78ch;
+      margin-bottom: 1.5rem;
+    }
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border-light);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+    }
+    .pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.65rem;
+      font-weight: 500;
+    }
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .tab-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 0.75rem 1.1rem;
+      background: var(--surface);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .tab-btn:hover { background: var(--surface-alt); }
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--bg);
+      box-shadow: 3px 3px 0 var(--accent);
+    }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 4px 4px 0 var(--border);
+    }
+    h2 {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.45rem;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    h3 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    p.lead { color: var(--ink-muted); margin-bottom: 1.25rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      margin-top: 0.5rem;
+    }
+    th, td {
+      border: 1.5px solid var(--border);
+      padding: 0.75rem 0.9rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--ink);
+      color: var(--bg);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+    tr:nth-child(even) td { background: #FAF9F6; }
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85em;
+      background: var(--surface-alt);
+      padding: 0.12rem 0.35rem;
+      border: 1px solid var(--border-light);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .control-group { margin-bottom: 1rem; }
+    .control-group label {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+    input[type="range"], input[type="number"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+    input[type="number"] {
+      padding: 0.45rem 0.6rem;
+      border: 1.5px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      background: var(--bg);
+    }
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1rem;
+    }
+    .metric-box {
+      border: 1.5px solid var(--border);
+      padding: 0.85rem;
+      background: var(--bg);
+    }
+    .metric-box .k {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+    .metric-box .v {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 1.35rem;
+      margin-top: 0.2rem;
+    }
+    .code-wrap {
+      position: relative;
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border: 2px solid var(--border);
+      padding: 1.25rem;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+    .copy-btn {
+      position: sticky;
+      float: right;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      padding: 0.3rem 0.65rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--accent); color: #FFF; }
+    .node-card {
+      border: 2px solid var(--border);
+      padding: 1rem;
+      background: var(--bg);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .node-card:hover, .node-card.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .badge {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.5rem;
+      border: 1px solid var(--border);
+      text-transform: uppercase;
+    }
+    .badge-pass { background: var(--green-soft); color: var(--green); border-color: var(--green); }
+    .badge-fail { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.65rem 0.85rem;
+      border: 1.5px solid var(--border);
+      margin-bottom: 0.5rem;
+      background: var(--bg);
+      cursor: pointer;
+    }
+    .stage-pill {
+      padding: 0.55rem 0.85rem;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stage-pill.active { background: var(--ink); color: var(--bg); }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <a href="/contextmatters">&larr; Back to Context Matters</a>
+    <span>ERIKHBUSH.COM // APPLIED MBSE CASE STUDY</span>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="eyebrow">Context Matters &middot; Systems Engineering Proof-of-Work</div>
+      <h1>Applied SysML v2: Modeling TransformBy10X</h1>
+      <p class="subtitle">
+        Translating an AI-era operational consultancy, a 9-equation operational physics engine, a Netcup VPS multi-agent runtime, and platform-agnostic Context Keystones into a formal, machine-readable OMG SysML v2 digital blueprint.
+      </p>
+      <div class="meta-strip">
+        <span class="pill">Standard: OMG SysML v2.0 / KerML</span>
+        <span class="pill">Author: Erik H Bush</span>
+        <span class="pill">Runtime: Netcup VPS (nginx)</span>
+        <span class="pill">Packages: 3 Modular .sysml Specs</span>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="overview">01. Ecosystem Mapping</button>
+      <button class="tab-btn" data-tab="friction">02. 9-Equation Telemetry</button>
+      <button class="tab-btn" data-tab="infra">03. Hermes VPS Topology</button>
+      <button class="tab-btn" data-tab="keystones">04. Context Keystones &amp; FLOW</button>
+    </nav>
+
+    <!-- PANEL 1: OVERVIEW -->
+    <section id="overview" class="panel active">
+      <div class="card">
+        <h2>Architectural Mapping: Business Canon to SysML v2</h2>
+        <p class="lead">
+          Rather than relying on disconnected slide decks and static SOPs that drift out of sync, every domain of TransformBy10X is formalized using SysML v2's unified definition-and-usage semantics.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>TBTX Domain / Asset</th>
+              <th>SysML v2 Construct</th>
+              <th>Formal Specification Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ecosystem (TBTX &rarr; BBAI &rarr; BBM)</strong></td>
+              <td><code>package</code>, <code>part def</code>, <code>port def</code></td>
+              <td>Enforces strict boundaries between diagnostic intake (TBTX), operating foundation (BBAI), and growth activation (BBM).</td>
+            </tr>
+            <tr>
+              <td><strong>PROOF &amp; FACT Telemetry</strong></td>
+              <td><code>calc def</code>, <code>enum def</code>, <code>requirement def</code></td>
+              <td>Locks all 9 Friction Model equations, the <code>map-proof-2026-10-05</code> scoring contract, and quote sanity checks.</td>
+            </tr>
+            <tr>
+              <td><strong>BACK vs. FACT Offers</strong></td>
+              <td><code>variation</code>, <code>variant</code>, <code>action def</code></td>
+              <td>Models automated self-run BACK pack delivery alongside On-Site vs. Remote FACT engagement variants.</td>
+            </tr>
+            <tr>
+              <td><strong>Hermes VPS &amp; Cloud Stack</strong></td>
+              <td><code>connection</code>, <code>interface def</code></td>
+              <td>Models Netcup VPS (<code>159.195.251.226</code>) via <code>nginx</code>, Vertex AI failover, Postiz drafts, Resend, and hard budget/publish locks.</td>
+            </tr>
+            <tr>
+              <td><strong>Context Keystones &amp; FLOW</strong></td>
+              <td><code>abstract part def</code>, <code>item def</code></td>
+              <td>Defines the 4 platform-agnostic Keystones, 6 required handoff elements, and the 7-stage FLOW airlock pipeline.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <h3>01. Zero Canon Drift</h3>
+          <p>Replaces parallel markdown and doc copies with a single Git-versioned <code>.sysml</code> source of truth that generates and validates agent runtime directives.</p>
+        </div>
+        <div class="card">
+          <h3>02. Deterministic Math</h3>
+          <p>Encapsulates all 9 operational physics and financial repair equations inside typed <code>calc def</code> blocks so intake, quotes, and telemetry never diverge.</p>
+        </div>
+        <div class="card">
+          <h3>03. Machine-Enforced Safety</h3>
+          <p>Formalizes human-in-the-loop publishing gates and hard GCP billing cutoffs as verifiable <code>requirement def</code> constraints.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANEL 2: FRICTION TELEMETRY -->
+    <section id="friction" class="panel">
+      <div class="card">
+        <h2>Interactive 9-Equation Friction Telemetry (<code>TBTX_FrictionModel</code>)</h2>
+        <p class="lead">
+          Adjust the diagnostic inputs below to compute all 9 equations live—combining the 3 PROOF measurements (<code>Eq01</code>, <code>Eq08</code>, <code>Eq09</code>) with the 6 Revision-3 FACT telemetry equations (<code>Eq02</code>–<code>Eq07</code>).
+        </p>
+        <div class="grid-2">
+          <div>
+            <div class="control-group">
+              <label><span>Eq01: PROOF Map Score (0–30)</span><span id="val-map">14</span></label>
+              <input type="range" id="in-map" min="0" max="30" value="14" />
+            </div>
+            <div class="control-group">
+              <label><span>Eq02: Answer 4 + Answer 8 Sum (0–10)</span><span id="val-a48">7</span></label>
+              <input type="range" id="in-a48" min="0" max="10" step="0.5" value="7" />
+            </div>
+            <div class="control-group">
+              <label><span>Eq03: Infrastructure Health h (0–100)</span><span id="val-h">35</span></label>
+              <input type="range" id="in-h" min="0" max="100" value="35" />
+            </div>
+            <div class="control-group">
+              <label><span>Eq06: Workflow Drag D (0.5–3.0)</span><span id="val-d">1.5</span></label>
+              <input type="range" id="in-d" min="0.5" max="3.0" step="0.1" value="1.5" />
+            </div>
+            <div class="control-group">
+              <label>
+                <span>Eq04: FLOW Architecture Active (0.25x Fragility)</span>
+                <input type="checkbox" id="in-flow" style="width:auto;" />
+              </label>
+            </div>
+            <div class="grid-2" style="gap:0.75rem;">
+              <div class="control-group">
+                <label><span>Avg Annual Salary ($)</span></label>
+                <input type="number" id="in-sal" value="95000" step="1000" />
+              </div>
+              <div class="control-group">
+                <label><span>Team Size</span></label>
+                <input type="number" id="in-team" value="8" min="1" max="200" />
+              </div>
+            </div>
+            <div class="control-group">
+              <label><span>Weekly Net Repair Hours / Person</span><span id="val-hrs">6.5</span></label>
+              <input type="range" id="in-hrs" min="0.5" max="20" step="0.5" value="6.5" />
+            </div>
+          </div>
+
+          <div>
+            <h3>Live Computed Outputs</h3>
+            <div class="metric-grid">
+              <div class="metric-box"><div class="k">Eq01 Band &amp; Mult</div><div class="v" id="out-band">STALLED (1.25x)</div></div>
+              <div class="metric-box"><div class="k">Eq02 Output (O)</div><div class="v" id="out-o">1.25</div></div>
+              <div class="metric-box"><div class="k">Eq03 Fragility (I)</div><div class="v" id="out-i">0.65</div></div>
+              <div class="metric-box"><div class="k">Eq04 Eff. Fragility</div><div class="v" id="out-ieff">0.65</div></div>
+              <div class="metric-box"><div class="k">Eq05 Core Force (F)</div><div class="v" id="out-f">0.67</div></div>
+              <div class="metric-box"><div class="k">Eq06 Momentum Loss</div><div class="v" id="out-m">67.2%</div></div>
+              <div class="metric-box"><div class="k">Eq07 Visual Height</div><div class="v" id="out-v">20.2 ft</div></div>
+              <div class="metric-box"><div class="k">Eq08 Hourly Rate</div><div class="v" id="out-chour">$45.67/hr</div></div>
+              <div class="metric-box" style="grid-column: 1 / -1; background: var(--accent-soft);">
+                <div class="k">Eq09 Annual Context Friction Cost</div>
+                <div class="v" id="out-annual" style="color: var(--accent);">$123,490 / yr</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode('code-friction')">Copy SysML v2</button>
+<pre id="code-friction">package TBTX_FrictionModel {
+    private import ScalarValues::*;
+
+    enum def ProofBand {
+        FRAGMENTED;  // 0 to 7   (M = 1.60)
+        STALLED;     // 8 to 14  (M = 1.25)
+        SCALING;     // 15 to 22 (M = 1.00)
+        COMPOUNDING; // 23 to 30 (M = 0.70)
+    }
+
+    calc def Eq01_MapIndex {
+        in processPts : Integer; in responsePts : Integer; in outputPts : Integer;
+        in operatingCapacityPts : Integer; in frictionPts : Integer;
+        return rawScore : Integer = processPts + responsePts + outputPts + operatingCapacityPts + frictionPts;
+    }
+    calc def Eq02_OutputVolume { in a4 : Real; in a8 : Real; return O : Real = 0.2 + 0.15 * (a4 + a8); }
+    calc def Eq03_InfrastructureFragility { in healthH : Real; return I : Real = 1.0 - (healthH / 100.0); }
+    calc def Eq04_EffectiveFragility {
+        in fragilityI : Real; in flowActive : Boolean;
+        return I_eff : Real = if flowActive ? (0.25 * fragilityI) else fragilityI;
+    }
+    calc def Eq05_CoreForce {
+        in outputO : Real; in effFragilityI : Real; in healthH : Real;
+        return F : Real = outputO * effFragilityI * (1.0 - (healthH / 200.0));
+    }
+    calc def Eq06_MomentumLoss { in forceF : Real; in dragD : Real; return M : Real; }
+    calc def Eq07_VisualHeightFeet { in momentumLossM : Real; return V_feet : Real = 30.0 * (momentumLossM / 100.0); }
+    calc def Eq08_HourlyCost { in annualSalary : Real; return cHour : Real = annualSalary / 2080.0; }
+    calc def Eq09_AnnualRepairCost {
+        in repairHours : Real; in blockedHours : Real; in duplicateHours : Real;
+        in teamSize : Integer; in cHour : Real;
+        return annualCost : Real = (repairHours + blockedHours - duplicateHours) * teamSize * cHour * 52.0;
+    }
+}</pre>
+      </div>
+    </section>
+
+    <!-- PANEL 3: HERMES INFRASTRUCTURE -->
+    <section id="infra" class="panel">
+      <div class="card">
+        <h2>Netcup VPS &amp; Hermes Topology (<code>TBTX_HermesInfrastructure</code>)</h2>
+        <p class="lead">
+          Click any subsystem below to inspect its ports, configuration paths, and machine-enforced safety constraints on Netcup VPS <code>159.195.251.226</code>.
+        </p>
+        <div class="grid-3">
+          <div class="node-card selected" onclick="selectNode('vps', this)">
+            <div class="eyebrow">Zone 01 &middot; Netcup VPS</div>
+            <h3>159.195.251.226 (nginx)</h3>
+            <p>Hosts <code>erikhbush.com</code> and <code>transformby10x.com</code> via <code>nginx</code>, plus Hermes Agent <code>v0.21.5</code>, SearXNG, and Postiz Docker.</p>
+          </div>
+          <div class="node-card" onclick="selectNode('gcp', this)">
+            <div class="eyebrow">Zone 02 &middot; Google Cloud</div>
+            <h3>Vertex AI &amp; $300 Cutoff</h3>
+            <p>Projects <code>TBTX-BBAI-FBP</code> &amp; <code>hermes-social-telegram</code> running <code>gemini-3.8-flash</code> with <code>3.1-pro</code> failover and Cloud Run billing cutoff.</p>
+          </div>
+          <div class="node-card" onclick="selectNode('ext', this)">
+            <div class="eyebrow">Zone 03 &middot; Control &amp; Drafts</div>
+            <h3>Telegram, Resend &amp; GitHub</h3>
+            <p>4-tab Telegram command gateway, Resend mail gate (<code>transformby10x.com</code>), Canva, Drive, and draft-only GitHub PRs.</p>
+          </div>
+        </div>
+
+        <div id="node-inspector" class="metric-box" style="margin-top:1.25rem; background: var(--surface-alt);">
+          <h3 id="insp-title">Selected: Netcup VPS (159.195.251.226)</h3>
+          <p id="insp-body">
+            <strong>Web Server:</strong> <code>nginx (/etc/nginx/sites-enabled/)</code> serving <code>erikhbush.com</code> (B2C lane) and <code>transformby10x.com</code> (B2B hub, Next.js :3100, PROOF container :3000).<br/>
+            <strong>Guardrail:</strong> <code>SOUL.md</code> hard lock forbids Hermes from writing to <code>nginx</code>-served paths or touching production containers.
+          </p>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode('code-infra')">Copy SysML v2</button>
+<pre id="code-infra">package TBTX_HermesInfrastructure {
+    private import ScalarValues::*;
+
+    port def TelegramGatewayPort;
+    port def VertexAIPort;
+    port def DraftPublishPort;
+    port def GitPRPort;
+    port def EmailGatePort;
+    port def BillingCutoffPort;
+
+    part def NetcupVPS {
+        attribute ipAddress : String = "159.195.251.226";
+        attribute webServer : String = "nginx (/etc/nginx/sites-enabled/)";
+        attribute configPath : String = "/root/.hermes/config.yaml";
+        attribute brandCanonPath : String = "/root/.hermes/brand/brand-copy.md";
+
+        part hostedSites {
+            attribute erikhbushCom : String = "erikhbush.com (nginx vhost, B2C lane)";
+            attribute transformby10xCom : String = "transformby10x.com (nginx + Next.js :3100 + Docker :3000)";
+        }
+
+        part hermesAgent {
+            attribute version : String = "v0.21.5";
+            attribute soulHardLock : Boolean = true;
+            port telegramIn : TelegramGatewayPort;
+            port vertexOut : VertexAIPort;
+            port postizOut : DraftPublishPort;
+            port githubOut : GitPRPort;
+            port resendOut : EmailGatePort;
+        }
+
+        part postizDocker {
+            attribute url : String = "https://postiz.transformby10x.com";
+            attribute autoPublishAllowed : Boolean = false;
+            port draftIn : ~DraftPublishPort;
+        }
+    }
+
+    requirement def ZeroAutonomousPublish {
+        attribute postizAutoPublish : Boolean;
+        attribute githubAutoMerge : Boolean;
+        require constraint { not postizAutoPublish and not githubAutoMerge }
+    }
+}</pre>
+      </div>
+    </section>
+
+    <!-- PANEL 4: CONTEXT KEYSTONES -->
+    <section id="keystones" class="panel">
+      <div class="card">
+        <h2>7-Stage FLOW Airlock &amp; <code>ZeroContextDropGate</code> Simulator</h2>
+        <p class="lead">
+          Toggle any of the 6 Core Handoff Elements below to test whether a work packet satisfies the SysML v2 <code>ZeroContextDropGate</code> before crossing department or agent boundaries.
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1.25rem;" id="stage-bar">
+          <span class="stage-pill active">1. Brief</span>
+          <span class="stage-pill">2. Canon</span>
+          <span class="stage-pill">3. Route</span>
+          <span class="stage-pill">4. Execute</span>
+          <span class="stage-pill">5. Validate (Airlock)</span>
+          <span class="stage-pill">6. Stage</span>
+          <span class="stage-pill">7. Review</span>
+        </div>
+
+        <div class="grid-2">
+          <div id="payload-checks">
+            <label class="check-row"><span><strong>1. Purpose</strong> (Clear definition of done)</span><input type="checkbox" checked onchange="evalGate()" /></label>
+            <label class="check-row"><span><strong>2. Current State</strong> (Single-source version pointer)</span><input type="checkbox" checked onchange="evalGate()" /></label>
+            <label class="check-row"><span><strong>3. Ownership</strong> (Named stage sign-off authority)</span><input type="checkbox" checked onchange="evalGate()" /></label>
+            <label class="check-row"><span><strong>4. Decisions</strong> (Immutable DECISION_LOG.md pointer)</span><input type="checkbox" checked onchange="evalGate()" /></label>
+            <label class="check-row"><span><strong>5. Constraints</strong> (Negative rules, rights, lead times)</span><input type="checkbox" checked onchange="evalGate()" /></label>
+            <label class="check-row"><span><strong>6. Next Action</strong> (Recipient &amp; required inputs)</span><input type="checkbox" checked onchange="evalGate()" /></label>
+          </div>
+
+          <div class="metric-box" style="display:flex; flex-direction:column; justify-content:center;">
+            <div style="margin-bottom:0.75rem;">
+              <span id="gate-badge" class="badge badge-pass">AIRLOCK PASSED (6/6 ELEMENTS)</span>
+            </div>
+            <h3 id="gate-title">ZeroContextDropGate: SATISFIED</h3>
+            <p id="gate-desc" style="color:var(--ink-muted);">
+              All six structural context elements are present. Downstream human or AI operators can execute immediately without manual searching, chasing, or reconstruction.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="code-wrap">
+        <button class="copy-btn" onclick="copyCode('code-keystones')">Copy SysML v2</button>
+<pre id="code-keystones">package TBTX_ClientKeystoneSchema {
+    private import ScalarValues::*;
+
+    item def HandoffPayload {
+        attribute purpose : String;
+        attribute currentState : String;
+        attribute ownership : String;
+        attribute decisions : String;
+        attribute constraints : String;
+        attribute nextAction : String;
+    }
+
+    abstract part def ContextKeystone {
+        attribute platformAgnostic : Boolean = true;
+        attribute absenceForcesManualCoordination : Boolean = true;
+    }
+
+    part def FolderContainment :> ContextKeystone;
+    part def PersistentStateLog :> ContextKeystone {
+        attribute decisionLogFile : String = "DECISION_LOG.md";
+        attribute activeNotesFile : String = "NOTES.md";
+    }
+    part def StageAirlockScript :> ContextKeystone;
+    part def GovernanceProtocol :> ContextKeystone;
+
+    requirement def ZeroContextDropGate {
+        subject payload : HandoffPayload;
+        require constraint {
+            payload.purpose != "" and payload.currentState != "" and
+            payload.ownership != "" and payload.decisions != "" and
+            payload.constraints != "" and payload.nextAction != ""
+        }
+    }
+}</pre>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    function updateFriction() {
+      const map = parseInt(document.getElementById('in-map').value, 10);
+      const a48 = parseFloat(document.getElementById('in-a48').value);
+      const h = parseFloat(document.getElementById('in-h').value);
+      const d = parseFloat(document.getElementById('in-d').value);
+      const flow = document.getElementById('in-flow').checked;
+      const sal = parseFloat(document.getElementById('in-sal').value) || 0;
+      const team = parseInt(document.getElementById('in-team').value, 10) || 1;
+      const hrs = parseFloat(document.getElementById('in-hrs').value);
+
+      document.getElementById('val-map').textContent = map;
+      document.getElementById('val-a48').textContent = a48;
+      document.getElementById('val-h').textContent = h;
+      document.getElementById('val-d').textContent = d.toFixed(1);
+      document.getElementById('val-hrs').textContent = hrs.toFixed(1);
+
+      let band = 'FRAGMENTED (1.60x)';
+      if (map >= 23) band = 'COMPOUNDING (0.70x)';
+      else if (map >= 15) band = 'SCALING (1.00x)';
+      else if (map >= 8) band = 'STALLED (1.25x)';
+
+      const O = 0.2 + 0.15 * a48;
+      const I = 1.0 - (h / 100.0);
+      const I_eff = flow ? 0.25 * I : I;
+      const F = O * I_eff * (1.0 - (h / 200.0));
+      const M = Math.min(100.0, (100.0 / 1.5) * Math.pow(Math.max(0, F * d), 1.8));
+      const V = 30.0 * (M / 100.0);
+      const cHour = sal / 2080.0;
+      const annual = hrs * team * cHour * 52.0;
+
+      document.getElementById('out-band').textContent = band;
+      document.getElementById('out-o').textContent = O.toFixed(2);
+      document.getElementById('out-i').textContent = I.toFixed(2);
+      document.getElementById('out-ieff').textContent = I_eff.toFixed(2);
+      document.getElementById('out-f').textContent = F.toFixed(2);
+      document.getElementById('out-m').textContent = M.toFixed(1) + '%';
+      document.getElementById('out-v').textContent = V.toFixed(1) + ' ft';
+      document.getElementById('out-chour').textContent = '$' + cHour.toFixed(2) + '/hr';
+      document.getElementById('out-annual').textContent = '$' + Math.round(annual).toLocaleString() + ' / yr';
+    }
+    ['in-map','in-a48','in-h','in-d','in-flow','in-sal','in-team','in-hrs'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateFriction);
+    });
+    updateFriction();
+
+    const nodeInfo = {
+      vps: {
+        title: 'Selected: Netcup VPS (159.195.251.226)',
+        body: '<strong>Web Server:</strong> <code>nginx (/etc/nginx/sites-enabled/)</code> serving <code>erikhbush.com</code> (B2C lane) and <code>transformby10x.com</code> (B2B hub, Next.js :3100, PROOF container :3000).<br/><strong>Guardrail:</strong> <code>SOUL.md</code> hard lock forbids Hermes from writing to <code>nginx</code>-served paths or touching production containers.'
+      },
+      gcp: {
+        title: 'Selected: Google Cloud Stack (Vertex AI + Cloud Run)',
+        body: '<strong>Projects:</strong> <code>TBTX-BBAI-FBP</code> &amp; <code>hermes-social-telegram</code>.<br/><strong>Guardrail:</strong> <code>HardCreditCap</code> triggers <code>hermes-billing-cutoff</code> Cloud Run function at 100% of $300 credit budget.'
+      },
+      ext: {
+        title: 'Selected: External Command, Mail & Draft Gateways',
+        body: '<strong>Channels:</strong> 4-tab Telegram gateway, Resend mail gate on <code>transformby10x.com</code>, Postiz at <code>postiz.transformby10x.com</code>.<br/><strong>Guardrail:</strong> <code>ZeroAutonomousPublish</code> enforces draft-only Postiz posts and non-merging GitHub PRs.'
+      }
+    };
+    function selectNode(key, el) {
+      document.querySelectorAll('.node-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('insp-title').textContent = nodeInfo[key].title;
+      document.getElementById('insp-body').innerHTML = nodeInfo[key].body;
+    }
+
+    function evalGate() {
+      const checks = Array.from(document.querySelectorAll('#payload-checks input[type="checkbox"]'));
+      const passed = checks.filter(c => c.checked).length;
+      const badge = document.getElementById('gate-badge');
+      const title = document.getElementById('gate-title');
+      const desc = document.getElementById('gate-desc');
+
+      if (passed === 6) {
+        badge.className = 'badge badge-pass';
+        badge.textContent = 'AIRLOCK PASSED (6/6 ELEMENTS)';
+        title.textContent = 'ZeroContextDropGate: SATISFIED';
+        desc.textContent = 'All six structural context elements are present. Downstream human or AI operators can execute immediately without manual searching, chasing, or reconstruction.';
+      } else {
+        badge.className = 'badge badge-fail';
+        badge.textContent = `AIRLOCK BLOCKED (${passed}/6 ELEMENTS)`;
+        title.textContent = 'ZeroContextDropGate: VIOLATED';
+        desc.textContent = `Missing ${6 - passed} required context element(s). Stage transition halted automatically to prevent human Context Coordination overhead.`;
+      }
+    }
+
+    function copyCode(id) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text);
+    }
+  </script>
+</body>
+</html>
