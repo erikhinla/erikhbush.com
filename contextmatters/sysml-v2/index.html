@@ -292,6 +292,10 @@
       cursor: pointer;
     }
     .stage-pill.active { background: var(--ink); color: var(--bg); }
+    @media (max-width: 640px) {
+      table { table-layout: fixed; }
+      th, td, code { overflow-wrap: anywhere; }
+    }
   </style>
 </head>
 <body>
