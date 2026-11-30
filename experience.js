@@ -16,7 +16,7 @@ function mountInfra(){
  const home=onLife?'#arrival':(onBiz?'/':'#arrival');
  const life=onLife?'#routes':'https://erikhbush.com';
  const daily=onLife?'#daily':'https://erikhbush.com';
- const proof=onLife?'https://transformby10x.ai/bbai#proof':'#proof';
+ const proof=onLife?'https://transformby10x.com/bbai#proof':'#proof';
  const me=onLife?'/story':'https://erikhbush.com/story';
  const mark=document.createElement('a');
  mark.className='mark';
@@ -27,7 +27,7 @@ function mountInfra(){
  box.className='infra';
  const hangHref=onLife?'/story#wall':'#gallery';
  const hangOpen=onLife?'':'data-open="gallery"';
- box.innerHTML=`<summary class="infra-trace" aria-label="INFRA"><span></span></summary><nav aria-label="INFRA"><p class="infra-word">INFRA</p><a class="infra-lane" data-lane="life" href="${life}">Life</a><a class="infra-child" data-lane="life" href="${daily}">De-Fog</a><a class="infra-lane" data-lane="biz" href="${onLife?'https://transformby10x.ai/bbai':'/bbai'}">Work</a><a class="infra-child" data-lane="biz" href="${proof}">PROOF</a><a class="infra-me" href="${me}">How we got here</a><a class="infra-child" href="${me}#notes">Field notes</a><a class="infra-child" href="${onLife?'/promptingcircumstance':'https://erikhbush.com/promptingcircumstance'}">The blog</a><a class="infra-child infra-hang" href="${hangHref}" ${hangOpen}>The hang</a></nav>`;
+ box.innerHTML=`<summary class="infra-trace" aria-label="INFRA"><span></span></summary><nav aria-label="INFRA"><p class="infra-word">INFRA</p><a class="infra-lane" data-lane="life" href="${life}">Life</a><a class="infra-child" data-lane="life" href="${daily}">De-Fog</a><a class="infra-lane" data-lane="biz" href="${onLife?'https://transformby10x.com/bbai':'/bbai'}">Work</a><a class="infra-child" data-lane="biz" href="${proof}">PROOF</a><a class="infra-me" href="${me}">How we got here</a><a class="infra-child" href="${me}#notes">Field notes</a><a class="infra-child" href="${onLife?'/promptingcircumstance':'https://erikhbush.com/promptingcircumstance'}">The blog</a><a class="infra-child infra-hang" href="${hangHref}" ${hangOpen}>The hang</a></nav>`;
  document.body.append(mark,box);
  box.querySelectorAll('nav a').forEach(el=>el.addEventListener('click',()=>box.removeAttribute('open')));
  markInfra();
@@ -268,7 +268,7 @@ try{
  if(path==='/scan'||/\bstart=scan\b/.test(location.search)){setStood(true);setTimeout(()=>start('personal'),280);}
  if(path==='/map'||path==='/bbai/map'||/\bstart=map\b/.test(location.search)){setStood(true);setLane('business');setTimeout(()=>start('business'),280);}
 }catch{}
-function start(lane){closeAll();const onBiz=document.body.dataset.page==='business';const onLife=document.body.dataset.page==='life';if(lane==='personal'&&onBiz){location.href='/life?start=scan';return;}if(lane==='business'&&onLife){location.href='https://transformby10x.ai/bbai?start=map';return;}if(!state.gate&&!onBiz){if($('#gate')){go('#gate');return;}}if(!state.gate)setStood(true);setLane(lane);state.lane=lane;state.step=0;const qs=window.REVIEW_QUESTIONS?.[lane];if(!qs){if(lane==='business')open('map-intro');return;}state.selections=Array(qs.length).fill(null);if(lane==='business')open('map-intro');else{renderQuestion();open('questionnaire');}}
+function start(lane){closeAll();const onBiz=document.body.dataset.page==='business';const onLife=document.body.dataset.page==='life';if(lane==='personal'&&onBiz){location.href='/life?start=scan';return;}if(lane==='business'&&onLife){location.href='https://transformby10x.com/bbai?start=map';return;}if(!state.gate&&!onBiz){if($('#gate')){go('#gate');return;}}if(!state.gate)setStood(true);setLane(lane);state.lane=lane;state.step=0;const qs=window.REVIEW_QUESTIONS?.[lane];if(!qs){if(lane==='business')open('map-intro');return;}state.selections=Array(qs.length).fill(null);if(lane==='business')open('map-intro');else{renderQuestion();open('questionnaire');}}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href="#proof"],a[href="#daily"]');if(!a)return;const onBiz=document.body.dataset.page==='business';const onLife=document.body.dataset.page==='life';if(onBiz)return;if(a.getAttribute('href')==='#proof'&&onLife){e.preventDefault();location.href='/bbai';return;}if(!state.gate){e.preventDefault();go('#gate');return;}setLane(a.getAttribute('href')==='#proof'?'business':'personal');},true);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-start]');if(!b)return;e.preventDefault();e.stopPropagation();start(b.dataset.start);});
 const beginMap=$('#begin-map');if(beginMap)beginMap.onclick=()=>{close('map-intro');renderQuestion();open('questionnaire');};
@@ -432,7 +432,7 @@ if(walkForm) walkForm.addEventListener('submit',e=>{
  const request={name,email,phone,company,when,agenda:proofAgenda(),at:new Date().toISOString()};
  try{localStorage.setItem('tbtx-walk',JSON.stringify(request));}catch{}
  const body=['Walk this PROOF with me.',`Name: ${name}`,`Email: ${email}`,`Phone: ${phone}`,company?`Company: ${company}`:'',`When: ${when}`,'Reminders: email 2 days before, call 1 day before, text 2 hours before.','','They do not need to prepare. Bring the Trace.','',request.agenda].filter(Boolean).join('\n');
- const mailto='mailto:erik@transformby10x.ai?subject='+encodeURIComponent('Walk this PROOF · '+when+' · '+name)+'&body='+encodeURIComponent(body);
+ const mailto='mailto:erik@transformby10x.com?subject='+encodeURIComponent('Walk this PROOF · '+when+' · '+name)+'&body='+encodeURIComponent(body);
  walkForm.hidden=true;
  const confirm=$('#walk-confirm');
  if(confirm){confirm.hidden=false;confirm.innerHTML=walkConfirmCopy(when);$('#trace-title')?.focus({preventScroll:true});}
