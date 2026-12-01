@@ -51,9 +51,9 @@
     var count = fog.querySelector('[data-count]'), unit = fog.querySelector('[data-unit]');
     var cur = fog.querySelector('[data-current]'), foot = fog.querySelector('[data-foot]');
     var STATES = [
-      { n: 4, unit: 'files', cur: 'You know which one is current', foot: 'Detail kept at each handoff' },
-      { n: 31, unit: 'files', cur: 'Nobody knows which one is current', foot: 'Detail kept, after AI multiplied the copies' },
-      { n: 1, unit: 'folder', cur: 'Current: drafts/v4, read by people and AI', foot: 'Everyone reads the folder first, then writes back' }
+      { n: 4, unit: 'files', cur: 'Everything has a place', foot: 'Meaning kept with each file' },
+      { n: 31, unit: 'files', cur: 'Storage almost full. Which resume is current?', foot: 'Meaning lost as copies multiply' },
+      { n: 1, unit: 'folder', cur: 'Current: resume/v4, read by people and AI', foot: 'Read the folder first, write back after' }
     ];
     var phase = -1, shown = 4, raf = 0;
     function setPhase(i) {
