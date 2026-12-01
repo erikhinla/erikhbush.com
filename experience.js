@@ -361,7 +361,7 @@ function renderScan(r,qs){
 function renderReadout(r,qs){
  const voice=READOUT[r.band]||READOUT.Stalled;
  const math=`<details class="result-math"><summary>The answer arithmetic</summary><div class="score-number">${r.result}<small>/100</small></div><p class="result-formula">round(100 × ${r.raw} ÷ ${r.max}) = ${r.result}</p><p>Fragmented 0-24 · Stalled 25-49 · Scaling 50-74 · Compounding 75-100.</p><p>This reflects the answers given. It isn't measured productivity, hours saved or a diagnosis.</p><details><summary>The answers, one by one</summary>${qs.map((q,i)=>`<div class="answer-record"><strong>${q.id}. ${escape(q.text)}</strong><p>${escape(q.options[state.selections[i]].text)}</p><small>${pointLabel(r.values[i])}</small></div>`).join('')}</details></details>`;
- return `<div class="readout"><h2 id="question-title" tabindex="-1">The pattern</h2><p class="said">${sayBusiness(qs,state.selections)}</p><p class="ev">Reported. Those are your selections. Nothing was added.</p><div class="trace-step"><b>The pattern</b><p>${voice.pattern}</p><p class="ev">Inferred from the pattern those answers form. Not measured.</p></div><div class="trace-step"><b>The pressure</b><p>${voice.pressure}</p><p class="ev">Inferred. The pressure if nothing changes.</p></div><div class="trace-step"><b>The likely human repair</b><p>${voice.repair}</p><p class="ev">Inferred. A place to look, not a prescription.</p></div><p class="readout-close">This is what you reported, not what we measured.</p><div class="result-ctas"><button class="action lane-biz" id="result-next">Walk this with me <span class="arr" aria-hidden="true"></span></button></div>${math}<button class="text-action" id="review-answers">Review answers <i class="arr" aria-hidden="true"></i></button></div>`;
+ return `<div class="readout"><h2 id="question-title" tabindex="-1">The pattern</h2><p class="said">${sayBusiness(qs,state.selections)}</p><p class="ev">Reported. Those are your selections. Nothing was added.</p><div class="trace-step"><b>The pattern</b><p>${voice.pattern}</p><p class="ev">Inferred from the pattern those answers form. Not measured.</p></div><div class="trace-step"><b>The pressure</b><p>${voice.pressure}</p><p class="ev">Inferred. The pressure if nothing changes.</p></div><div class="trace-step"><b>The likely human repair</b><p>${voice.repair}</p><p class="ev">Inferred. A place to look, not a prescription.</p></div><p class="readout-close">This is what you reported, not what we measured.</p><div class="result-ctas"><button class="action lane-biz" id="result-next">Go over it with me <span class="arr" aria-hidden="true"></span></button></div>${math}<button class="text-action" id="review-answers">Review answers <i class="arr" aria-hidden="true"></i></button></div>`;
 }
 function renderResult(){const r=score(state.lane,state.selections);if(!r)return;if(state.lane==='business')state.traceDone=true;const qs=window.REVIEW_QUESTIONS[state.lane];if(state.lane==='personal'){state.personalSelections=[...state.selections];try{localStorage.setItem('tbtx-scan-v3',JSON.stringify({version:'site-20260914',answers:state.personalSelections}));}catch{}}
  if(state.lane==='business'){try{localStorage.setItem('tbtx-trace-v1',JSON.stringify({answers:[...state.selections],band:r.band,result:r.result}));}catch{}}
@@ -380,7 +380,7 @@ function proofAgenda(){
  const r=score('business',state.selections);if(!r)return '';
  const qs=window.REVIEW_QUESTIONS.business||[];
  const voice=READOUT[r.band]||{};
- return ['PROOF walk request',`Band: ${r.band} (${r.result})`,voice.pattern||'','',
+ return ['PROOF review request',`Band: ${r.band} (${r.result})`,voice.pattern||'','',
   ...qs.map((q,i)=>`${q.id}. ${q.text}\n   ${(q.options[state.selections[i]]||{}).text||''}`)
  ].join('\n');
 }
@@ -434,8 +434,8 @@ if(walkForm) walkForm.addEventListener('submit',e=>{
  if(!when){const note=$('#walk-note'); if(note) note.textContent='Pick a time.'; return;}
  const request={name,email,phone,company,when,agenda:proofAgenda(),at:new Date().toISOString()};
  try{localStorage.setItem('tbtx-walk',JSON.stringify(request));}catch{}
- const body=['Walk this PROOF with me.',`Name: ${name}`,`Email: ${email}`,`Phone: ${phone}`,company?`Company: ${company}`:'',`When: ${when}`,'Reminders: email 2 days before, call 1 day before, text 2 hours before.','','They do not need to prepare. Bring the Trace.','',request.agenda].filter(Boolean).join('\n');
- const mailto='mailto:erik@transformby10x.com?subject='+encodeURIComponent('Walk this PROOF · '+when+' · '+name)+'&body='+encodeURIComponent(body);
+ const body=['Go over my PROOF with me.',`Name: ${name}`,`Email: ${email}`,`Phone: ${phone}`,company?`Company: ${company}`:'',`When: ${when}`,'Reminders: email 2 days before, call 1 day before, text 2 hours before.','','They do not need to prepare. Bring the Trace.','',request.agenda].filter(Boolean).join('\n');
+ const mailto='mailto:erik@transformby10x.com?subject='+encodeURIComponent('Go over my PROOF · '+when+' · '+name)+'&body='+encodeURIComponent(body);
  walkForm.hidden=true;
  const confirm=$('#walk-confirm');
  if(confirm){confirm.hidden=false;confirm.innerHTML=walkConfirmCopy(when);$('#trace-title')?.focus({preventScroll:true});}
