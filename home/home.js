@@ -124,19 +124,54 @@
     v.addEventListener('click', function () { if (v.paused) play(); else { v.pause(); f.classList.remove('playing'); } });
   });
 
-  // ---- pipeline: light up each step in order when it scrolls in ----------
-  var pipe = document.querySelector('.pipe ol');
-  if (pipe && 'IntersectionObserver' in window) {
-    var steps = pipe.querySelectorAll('li');
-    var po = new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) return; po.disconnect();
-      steps.forEach(function (s, i) {
-        setTimeout(function () {
-          if (i) { steps[i - 1].classList.remove('on'); steps[i - 1].classList.add('done'); }
-          s.classList.add('on');
-        }, reduce ? 0 : 380 * i);
-      });
-    }, { threshold: 0.5 });
-    po.observe(pipe);
+  // ---- build demos: run while on screen, loop, stop when off screen -------
+  function whileVisible(el, start, stop) {
+    if (!el || !('IntersectionObserver' in window)) { if (el) start(); return; }
+    new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }, { threshold: 0.35 }).observe(el);
+  }
+  function loop(steps, ms, onTick) {
+    var t = null, i = 0;
+    return {
+      start: function () { if (t) return; if (reduce) { onTick(steps - 1, true); return; } i = 0; onTick(0); t = setInterval(function () { i = (i + 1) % steps; onTick(i); }, ms); },
+      stop: function () { clearInterval(t); t = null; }
+    };
+  }
+
+  // Production Hub: swap between two app screens
+  var hubSw = document.querySelector('.swap');
+  if (hubSw) { var l1 = loop(2, 3800, function (i) { hubSw.classList.toggle('b', i === 1); }); whileVisible(hubSw, l1.start, l1.stop); }
+
+  // RevAnew: outputs fan out one by one
+  var fan = document.querySelector('.fan');
+  if (fan) {
+    var outs = fan.querySelectorAll('.outs li');
+    outs.forEach(function (o, k) { o.style.transitionDelay = (reduce ? 0 : k * 140) + 'ms'; });
+    whileVisible(fan, function () { fan.classList.add('go'); }, function () { fan.classList.remove('go'); });
+  }
+
+  // ArVA: call lines appear, then outcomes light up, then repeat
+  var call = document.querySelector('.call');
+  if (call) {
+    var ln = call.querySelectorAll('.lines li'), oc = call.querySelectorAll('.out li'), clock = call.querySelector('.t');
+    var total = ln.length + oc.length + 2;
+    var l3 = loop(total, 1300, function (i, all) {
+      if (all) i = ln.length + oc.length;
+      ln.forEach(function (x, k) { x.classList.toggle('on', k <= i); });
+      oc.forEach(function (x, k) { x.classList.toggle('on', k <= i - ln.length); });
+      if (clock) { var s = 14 + i * 9; clock.textContent = '02:' + (s < 10 ? '0' : '') + (s % 60); }
+    });
+    whileVisible(call, l3.start, l3.stop);
+  }
+
+  // Reddit Growth Kit: steps run in order, playbook sections fill in, repeat
+  var kit = document.querySelector('.kit');
+  if (kit) {
+    var ps = kit.querySelectorAll('.pipe li'), secs = kit.querySelectorAll('.doc-sec');
+    var l4 = loop(ps.length + 2, 1000, function (i, all) {
+      if (all) i = ps.length;
+      ps.forEach(function (x, k) { x.classList.toggle('on', k === i); x.classList.toggle('done', k < i); });
+      secs.forEach(function (x, k) { x.classList.toggle('on', i >= 1 + k); });
+    });
+    whileVisible(kit, l4.start, l4.stop);
   }
 })();
