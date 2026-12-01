@@ -27,12 +27,17 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav">
-<a class="mark" href="/" aria-label="erik h bush, home">erik h bush</a>
-<nav aria-label="Site">
+<button class="ehb-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-haptic><i class="ehb" aria-hidden="true"></i></button>
+<a class="mark" href="#main" aria-label="erik h bush, back to top">erik h bush</a>
+<nav class="line" id="menu" aria-label="Site">
+<span class="line-grow" aria-hidden="true"></span>
 <a href="#fog">Fog</a>
 <a href="#scan">Free scan</a>
-<a href="#think">Philosophies</a>
+<a href="#think">Frameworks</a>
 <a href="#work">Builds</a>
+<a href="#story">My story</a>
+<a href="#contact">Contact</a>
+<span class="line-dot" aria-hidden="true"></span>
 </nav>
 <button class="theme" type="button" aria-label="Switch to dark mode" data-haptic><span class="sun" aria-hidden="true"></span></button>
 </header>
@@ -49,15 +54,27 @@
 <span class="cta-wrap"><span class="cta-label">Free · 8 questions</span><a class="btn btn--solid" href="/scan" data-haptic>Digital Fog Scan</a></span>
 <a class="btn" href="#work" data-haptic>See builds</a>
 </div>
+<ul class="creds"><li><b>20+ yrs</b> global ad agencies</li><li><b>100+</b> brands</li><li><b>1,000+</b> campaigns</li></ul>
 </div>
 <figure class="hero-film" data-sc-tilt="3">
 <video autoplay muted loop playsinline poster="/home/erik-portrait.jpg" aria-hidden="true"><source src="/home/erik-portrait.mp4" type="video/mp4"></video>
-<figcaption>erik h bush | builder, operator, former AI-tool over-subscriber</figcaption>
+<figcaption>erik h bush | builder, operator, <span class="nw">former AI&#8209;tool over&#8209;subscriber</span></figcaption>
 </figure>
 </section>
 
+<!-- FOG INTRO: leads into the three states -->
+<section class="fog-intro" id="fog" data-sc-act="flow">
+<video autoplay muted loop playsinline poster="/home/fog-intro.jpg" aria-hidden="true"><source src="/home/fog-intro.mp4" type="video/mp4"></video>
+<div class="fi-copy" data-sc-in data-sc-stagger="80">
+<p class="kick">Digital Fog</p>
+<h2 class="h two"><span class="s1">Fog doesn't arrive all at once.</span> <span class="s2">It builds one file, tab and app at a time.</span></h2>
+<p class="lede">One job search, three ways: before AI, now, and with context.</p>
+<p class="cue" aria-hidden="true">Scroll</p>
+</div>
+</section>
+
 <!-- FOG: one pinned act, three states of the same folder -->
-<section class="fog" id="fog" data-sc-act="pin" data-sc-span="4.2" data-fog>
+<section class="fog" data-sc-act="pin" data-sc-span="4.2" data-fog>
 <div data-sc-stage class="fog-stage">
 <div class="fog-film" aria-hidden="true">
 <video class="v-fog" autoplay muted loop playsinline poster="/home/couple-fog.jpg"><source src="/home/couple-fog.mp4" type="video/mp4"></video>
@@ -86,7 +103,7 @@
 <p>One home per project: what it is, what's decided, what's next. People and AI read it first, write back after.</p>
 </div>
 </div>
-<a class="crash" href="https://transformby10x.com/crash/" data-haptic><b>Context Crash</b><span>Feel it in a 90-second game. Free, no download.</span></a>
+<a class="crash" href="https://transformby10x.com/crash/" data-haptic><video autoplay muted loop playsinline poster="/home/crash.jpg" aria-hidden="true"><source src="/home/crash.mp4" type="video/mp4"></video><span class="crash-t"><b>Context Crash</b><span>Feel it in a 90-second game. Free, no download.</span></span></a>
 </div>
 
 <div class="desk" aria-label="One job search, shown three ways">
@@ -118,7 +135,7 @@
 <!-- FREE TOOL: scan finds the fog, the daily check clears it -->
 <section class="check" id="scan" data-sc-act="flow">
 <figure class="check-film" data-sc-in>
-<video autoplay muted loop playsinline poster="/home/desk-fog-loop.jpg" aria-hidden="true"><source src="/home/desk-fog-loop.mp4" type="video/mp4"></video>
+<video autoplay muted loop playsinline poster="/home/defog.jpg" aria-hidden="true"><source src="/home/defog.mp4" type="video/mp4"></video>
 </figure>
 <div class="check-copy" data-sc-in data-sc-stagger="70">
 <p class="kick">Free tool</p>
@@ -145,40 +162,43 @@
 </div>
 </section>
 
-<!-- PHILOSOPHIES -->
+<!-- FRAMEWORKS: one compact switcher -->
 <section class="think" id="think" data-sc-act="flow">
 <header class="sec-head" data-sc-in>
-<p class="kick">Philosophies</p>
+<p class="kick">Frameworks</p>
 <h2 class="h two"><span class="s1">Tools update weekly.</span> <span class="s2">Ways of working should too.</span></h2>
-<p class="lede">Four rules, written and used daily. Tap a word to open it.</p>
+<p class="lede">Four frameworks, used daily. Tap one.</p>
 </header>
-<div class="rules" data-sc-in data-sc-stagger="90">
-<article class="rule">
-<button class="acro" type="button" aria-expanded="false" data-haptic><span>W</span><span>I</span><span>N</span></button>
-<ol class="unfold"><li><b>W</b>hat's</li><li><b>I</b>mportant</li><li><b>N</b>ow</li></ol>
-<p class="motto">Decides.</p>
-<p>Name what matters today. Everything else waits.</p>
+<div class="fw" data-sc-in>
+<div class="fw-tabs" role="tablist" aria-label="Frameworks">
+<button type="button" role="tab" id="fw-t0" aria-controls="fw-p0" aria-selected="true" data-haptic>WIN<i></i></button>
+<button type="button" role="tab" id="fw-t1" aria-controls="fw-p1" aria-selected="false" tabindex="-1" data-haptic>GOAL<i></i></button>
+<button type="button" role="tab" id="fw-t2" aria-controls="fw-p2" aria-selected="false" tabindex="-1" data-haptic>MUST<i></i></button>
+<button type="button" role="tab" id="fw-t3" aria-controls="fw-p3" aria-selected="false" tabindex="-1" data-haptic>CARE<i></i></button>
+</div>
+<div class="fw-panels">
+<article class="fw-p on" role="tabpanel" id="fw-p0" aria-labelledby="fw-t0">
+<p class="fw-words"><span><b>W</b>hat's</span> <span><b>I</b>mportant</span> <span><b>N</b>ow</span></p>
+<p class="fw-b">Busy days still move what matters. One clear priority each morning puts effort where it counts.</p>
+<p class="fw-use"><b>Used for</b> daily planning, for people and teams</p>
 </article>
-<article class="rule">
-<button class="acro" type="button" aria-expanded="false" data-haptic><span>G</span><span>O</span><span>A</span><span>L</span></button>
-<ol class="unfold"><li><b>G</b>overned</li><li><b>O</b>perational</li><li><b>A</b>rchitecture</li><li><b>L</b>ogic</li></ol>
-<p class="motto">Governs.</p>
-<p>Rules for how work gets done, so it runs without babysitting.</p>
+<article class="fw-p" role="tabpanel" id="fw-p1" aria-labelledby="fw-t1" hidden>
+<p class="fw-words"><span><b>G</b>overned</span> <span><b>O</b>perational</span> <span><b>A</b>rchitecture</span> <span><b>L</b>ogic</span></p>
+<p class="fw-b">Work runs the same way every time, watched or not. Fewer repeated questions, fewer dropped handoffs.</p>
+<p class="fw-use"><b>Used for</b> teams and AI agents sharing one workload</p>
 </article>
-<article class="rule">
-<button class="acro" type="button" aria-expanded="false" data-haptic><span>M</span><span>U</span><span>S</span><span>T</span></button>
-<ol class="unfold"><li><b>M</b>irror</li><li><b>U</b>nderstand</li><li><b>S</b>olve</li><li><b>T</b>ransform</li></ol>
-<p class="motto">Marketing law.</p>
-<p>Show people themselves first. Prove understanding. Solve. Show what changes.</p>
+<article class="fw-p" role="tabpanel" id="fw-p2" aria-labelledby="fw-t2" hidden>
+<p class="fw-words"><span><b>M</b>irror</span> <span><b>U</b>nderstand</span> <span><b>S</b>olve</span> <span><b>T</b>ransform</span></p>
+<p class="fw-b">Marketing people recognize themselves in. Trust shows up before the sale does.</p>
+<p class="fw-use"><b>Used for</b> sites, ads, posts and pitches, including this page</p>
 </article>
-<article class="rule">
-<button class="acro" type="button" aria-expanded="false" data-haptic><span>C</span><span>A</span><span>R</span><span>E</span></button>
-<ol class="unfold"><li><b>C</b>onversion</li><li><b>A</b>rchitecture</li><li><b>R</b>evenue</li><li><b>E</b>ngine</li></ol>
-<p class="motto">Built. Not launched yet.</p>
-<p>Helpful conversations become trust. Trust becomes customers. No hard sell.</p>
+<article class="fw-p" role="tabpanel" id="fw-p3" aria-labelledby="fw-t3" hidden>
+<p class="fw-words"><span><b>C</b>onversion</span> <span><b>A</b>rchitecture</span> <span><b>R</b>evenue</span> <span><b>E</b>ngine</span></p>
+<p class="fw-b">Helpful conversations turn into customers. No hard sell needed.</p>
+<p class="fw-use"><b>Used for</b> sales follow-up and nurturing leads</p>
 </article>
 </div>
-<p class="quote" data-sc-in>WIN decides. GOAL governs. FLOW executes.</p>
+</div>
 </section>
 
 <!-- BUILDS: each project in its own frame, title first -->
@@ -229,7 +249,7 @@
 </article>
 
 <article class="build build--rev" data-sc-in>
-<header class="build-head"><p class="tag">BizBot Mrktng · Revenue automation</p><h3 class="h3">RevAnew</h3></header>
+<header class="build-head"><p class="tag"><img class="tag-logo" src="/home/logo-bbm.png" alt="" width="32" height="24">BizBot Mrktng · Revenue automation</p><h3 class="h3">RevAnew</h3></header>
 <div class="build-body">
 <div class="fan" aria-label="One video in, a bundle of products out">
 <figure class="screen"><div class="bar"><i></i><i></i><i></i><span>Landing page, built from one video</span></div><img src="/home/revanew-lp.jpg" alt="Landing page RevAnew generated from a single video" width="1100" height="1031" loading="lazy"></figure>
@@ -272,7 +292,7 @@
 </article>
 
 <article class="build build--reddit" data-sc-in>
-<header class="build-head"><p class="tag">BizBot Mrktng · Automation</p><h3 class="h3">Reddit Growth Kit</h3></header>
+<header class="build-head"><p class="tag"><img class="tag-logo" src="/home/logo-bbm.png" alt="" width="32" height="24">BizBot Mrktng · Automation</p><h3 class="h3">Reddit Growth Kit</h3></header>
 <div class="build-body">
 <div class="kit">
 <div class="doc" aria-label="Sample Custom Reddit Playbook">
@@ -300,19 +320,33 @@
 
 <div class="more2" data-sc-in>
 <article class="pair">
-<p class="kick">Two sides, one coin</p>
+<h3 class="pair-h">Understand AI from both sides</h3>
 <a href="/promptingcircumstance" data-haptic><b>Prompting Circumstance</b><span>How AI solves problems, and what that does to people. Told as a personal story.</span></a>
 <a href="/contextmatters" data-haptic><b>Context Matters</b><span>How people solve problems, and what that does to AI. Told with industry insight and real use.</span></a>
 </article>
-<article class="pair">
-<p class="kick">Where it comes from</p>
-<a href="/story" data-haptic><b>Story</b><span>Global ad agencies, many cities. 100+ brands, 1,000+ campaigns, and the workflows that made the work flow.</span></a>
+<article class="pair story" id="story">
+<video autoplay muted loop playsinline poster="/home/storm.jpg" aria-hidden="true"><source src="/home/storm.mp4" type="video/mp4"></video>
+<div class="story-in">
+<p class="kick">My story</p>
+<a href="/story" data-haptic><b>Over 2 decades at global ad agencies</b><span>Multiple cities. 100+ brands, 1,000+ campaigns, and the workflows that made the work flow.</span></a>
 <a href="/thestorm" data-haptic><b>The Storm</b><span>Ode to the next generation of creators. Everything learned, personal and professional.</span></a>
+</div>
 </article>
-<a class="bridge" href="https://transformby10x.com/proof" data-haptic>
-<span class="kick">For businesses · TransformBy10X</span>
-<b>Fog inside a business costs time and money. PROOF finds where.</b>
-<span class="go">Open PROOF</span>
+</div>
+</section>
+
+<!-- CONTACT: one door per reader -->
+<section class="contact" id="contact" data-sc-act="flow">
+<header class="sec-head" data-sc-in>
+<p class="kick">Contact</p>
+<h2 class="h two"><span class="s1">Builder who also runs the work.</span> <span class="s2">Pick the door that fits.</span></h2>
+</header>
+<div class="doors" data-sc-in data-sc-stagger="80">
+<a class="door" href="mailto:erikhbush@gmail.com" data-haptic><span class="kick">Hiring or collaborating</span><b>Roles, projects, partnerships.</b><span class="go">erikhbush@gmail.com</span></a>
+<a class="door" href="/scan" data-haptic><span class="kick">Solo and foggy</span><b>Start free. 8 questions show where fog sits.</b><span class="go">Digital Fog Scan</span></a>
+<a class="door door--proof" href="https://transformby10x.com/proof" data-haptic>
+<video autoplay muted loop playsinline poster="/home/proof-scan.jpg" aria-hidden="true"><source src="/home/proof-scan.mp4" type="video/mp4"></video>
+<span class="door-in"><img class="door-logo" src="/home/logo-tbtx.png" alt="TransformBy10X" width="48" height="39"><span class="kick">Running a team</span><b>Fog inside a business costs time and money. PROOF finds where.</b><span class="go">Open PROOF</span></span>
 </a>
 </div>
 </section>

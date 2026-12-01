@@ -99,21 +99,58 @@
     });
   }
 
-  // ---- rules: tap the acronym to unfold it -----------------------------
-  document.querySelectorAll('.rule .acro').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var r = b.closest('.rule'), open = !r.classList.contains('open');
-      r.classList.toggle('open', open); b.setAttribute('aria-expanded', open);
+  // ---- menu: ehb opens the line on small screens; a dot marks the section in view
+  var nav = document.querySelector('.nav'), menuBtn = document.querySelector('.ehb-btn'), line = document.getElementById('menu');
+  if (menuBtn && line) {
+    menuBtn.addEventListener('click', function () {
+      var open = !nav.classList.contains('menu-open');
+      nav.classList.toggle('menu-open', open); menuBtn.setAttribute('aria-expanded', open);
+      menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     });
-  });
-  // open each rule once as it scrolls in, so the words are visible without a tap
-  if ('IntersectionObserver' in window) {
-    var ro = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('open'); e.target.querySelector('.acro').setAttribute('aria-expanded', 'true'); ro.unobserve(e.target); }
+    line.addEventListener('click', function (e) {
+      if (e.target.closest('a')) { nav.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Open menu'); }
+    });
+    var links = [].slice.call(line.querySelectorAll('a')), dot = line.querySelector('.line-dot');
+    var targets = links.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+    function spy() {
+      var y = innerHeight * 0.4, cur = -1;
+      targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < y) cur = i; });
+      links.forEach(function (l, i) { if (i === cur) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+      if (dot) {
+        if (cur < 0) { dot.style.opacity = 0; return; }
+        var l = links[cur], rg = document.createRange(); rg.selectNodeContents(l); var lr = rg.getBoundingClientRect(), nr = line.getBoundingClientRect();
+        dot.style.opacity = 1; dot.style.transform = 'translateX(' + (lr.left - nr.left + lr.width / 2 - 3 + line.scrollLeft) + 'px)';
+      }
+    }
+    addEventListener('scroll', spy, { passive: true }); addEventListener('resize', spy); spy();
+  }
+
+  // ---- frameworks: one panel at a time; cycles while in view until someone taps
+  var fw = document.querySelector('.fw');
+  if (fw) {
+    var ft = [].slice.call(fw.querySelectorAll('[role="tab"]')), fp = fw.querySelectorAll('[role="tabpanel"]'), fi = 0, ftimer = null, touchedFw = false;
+    function show(i, focus) {
+      fi = i;
+      ft.forEach(function (t, k) { var on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+      fp.forEach(function (p, k) { p.hidden = k !== i; p.classList.toggle('on', k === i); });
+      if (focus) ft[i].focus();
+      fw.classList.remove('run'); void fw.offsetWidth; if (!touchedFw && !reduce) fw.classList.add('run');
+    }
+    ft.forEach(function (t, k) {
+      t.addEventListener('click', function () { touchedFw = true; clearInterval(ftimer); fw.classList.remove('run'); show(k); fw.classList.remove('run'); });
+      t.addEventListener('keydown', function (e) {
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); touchedFw = true; clearInterval(ftimer); show((fi + d + ft.length) % ft.length, true); fw.classList.remove('run'); }
       });
-    }, { threshold: 0.6 });
-    document.querySelectorAll('.rule').forEach(function (r) { ro.observe(r); });
+    });
+    whileVisibleFw(fw, function () {
+      if (touchedFw || reduce || ftimer) return;
+      show(fi); ftimer = setInterval(function () { show((fi + 1) % ft.length); }, 5200);
+    }, function () { clearInterval(ftimer); ftimer = null; fw.classList.remove('run'); });
+  }
+  function whileVisibleFw(el, start, stop) {
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }, { threshold: 0.5 }).observe(el);
   }
 
   // ---- trailer ------------------------------------------------------------
