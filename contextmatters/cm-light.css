@@ -44,6 +44,13 @@
 .ask-note{margin-top:1.6rem;color:var(--soft)}
 .ask-note a{color:var(--sc-ink);text-decoration:underline;text-decoration-color:var(--copper);text-underline-offset:.22em}
 
+/* nav in light + breathing room for the toggle (both themes) */
+.cmsc .site-nav{padding-right:calc(var(--pad) + 56px)}
+:root:not([data-theme="dark"]) .cmsc .site-nav .mk-s{color:var(--sc-ink)}
+:root:not([data-theme="dark"]) .cmsc .site-nav a{color:var(--sc-ink-soft)}
+:root:not([data-theme="dark"]) .cmsc .site-nav a:hover{color:var(--sc-ink)}
+:root:not([data-theme="dark"]) .cmsc .site-nav a[aria-current]{color:var(--sc-ink)}
+
 /* theme toggle (tokens named for this page) */
 .theme{position:absolute;right:var(--pad);top:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:var(--sc-surface);cursor:pointer;display:grid;place-items:center}
 .theme:active{transform:scale(.92)}
