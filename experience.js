@@ -439,7 +439,7 @@ if(walkForm) walkForm.addEventListener('submit',e=>{
  const when=String(data.get('when')||'').trim();
  if(!when){const note=$('#walk-note'); if(note) note.textContent='Pick a time.'; return;}
  const request={name,email,phone,company,when,agenda:proofAgenda(),at:new Date().toISOString()};
- try{localStorage.setItem('tbtx-walk',JSON.stringify(request));}catch{}
+ try{localStorage.setItem('tbtx-proof-request',JSON.stringify(request));}catch{}
  const body=['Go over my PROOF with me.',`Name: ${name}`,`Email: ${email}`,company?`Company: ${company}`:'',`When: ${when}`,'They do not need to prepare. Bring the Trace.',request.agenda].filter(Boolean).join('\n');
  const mailto='mailto:erik@transformby10x.com?subject='+encodeURIComponent('PROOF Review request')+'&body='+encodeURIComponent(body);
  walkForm.hidden=true;

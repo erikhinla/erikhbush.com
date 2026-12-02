@@ -126,7 +126,7 @@
    THE PLAYHEAD
    ---------------------------------------------------------------------------
    Every scrub clip on the page, act or worldflight, is driven by one smoothed
-   playhead. Scroll only ever writes a TARGET; a standalone rAF loop walks the
+   playhead. Scroll only ever writes a TARGET; a standalone rAF loop advances the
    current time toward it at a fixed fraction per frame (data-sc-lerp, default
    0.18; 1.0 under reduced motion, which is no smoothing at all). Writes are
    gated by a deadband and skipped while the decoder is still seeking. Without
@@ -298,7 +298,7 @@
                (opts.lerp > 0 ? clamp(opts.lerp, 0.02, 1) : 0) ||
                0.18;
 
-    // Every scrub clip on the page lives here, whatever drives it. tick() walks
+    // Every scrub clip on the page lives here, whatever drives it. tick() advances
     // this one list, so an act clip and a worldflight leg get the same playhead.
     function makeClip(v, host) {
       var rec = {
