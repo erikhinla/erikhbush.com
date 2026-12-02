@@ -3,132 +3,138 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0c0c" media="(prefers-color-scheme: dark)">
 <title>Context Matters · erik h bush</title>
-<meta name="description" content="Context gets lost at every handoff. Five steps, two systems, and the difference: a decision record that travels with the work.">
-<meta name="author" content="erik h bush">
-<link rel="canonical" href="https://erikhbush.com/contextmatters">
-<meta property="og:site_name" content="erik h bush">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Context Matters">
-<meta property="og:description" content="Context gets lost at every handoff. That wastes time and money.">
-<meta property="og:url" content="https://erikhbush.com/contextmatters">
-<meta property="og:locale" content="en_US">
-<meta property="og:image" content="https://erikhbush.com/contextmatters/img/hero.webp">
-<meta property="og:image:alt" content="Context Matters">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Context Matters">
-<meta name="twitter:description" content="Context gets lost at every handoff. That wastes time and money.">
-<meta name="twitter:image" content="https://erikhbush.com/contextmatters/img/hero.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23f4f2ee%27/%3E%3C/svg%27">
-<script>try{var t=localStorage.getItem('ehb-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<meta name="description" content="Files get handed off. Reasons get left behind. One project, five handoffs, shown two ways. From erik h bush.">
+<meta name="theme-color" content="#f3f3f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0f0f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141516%27/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem('ehb-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap">
-<link rel="preload" as="video" href="/home/erik-portrait.mp4">
 <link rel="stylesheet" href="/agentic-era/sc/scrollcraft.css">
-<link rel="stylesheet" href="/pages.css">
-<link rel="stylesheet" href="/contextmatters/cmsc.css">
-<link rel="stylesheet" href="/contextmatters/cm-light.css">
+<link rel="stylesheet" href="/home/home.css">
+<link rel="stylesheet" href="/contextmatters/cm3.css">
 </head>
-<body class="cmsc">
-<a class="skip" href="#main">Skip to content</a>
-<div class="sc-grain" aria-hidden="true"></div>
-<header class="site-nav">
-<a class="mark" href="/" aria-label="erik h bush"><span class="mk-l">erik h bush</span><span class="mk-s" aria-hidden="true">ehb</span></a>
-<nav aria-label="Site">
-<a href="/story">Story</a>
-<a href="/agentic-era">Agentic-Era Infra</a>
-<a href="/contextmatters" aria-current="page">Context Matters</a>
+<body>
+
+<header class="nav">
+<button class="ehb-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-haptic><i class="ehb" aria-hidden="true"></i></button>
+<a class="mark" href="/" aria-label="erik h bush, home">erik h bush</a>
+<nav class="line" id="menu" aria-label="Site">
+<span class="line-grow" aria-hidden="true"></span>
+<a href="/#fog">Fog</a>
+<a href="/#scan">Free scan</a>
+<a href="/#think">Frameworks</a>
+<a href="/#work">Builds</a>
+<a href="/#story">My story</a>
+<a href="/#contact">Contact</a>
+<span class="line-dot" aria-hidden="true"></span>
 </nav>
-<button class="theme" type="button" aria-label="Switch to dark mode"><span class="sun" aria-hidden="true"></span></button>
+<button class="theme" type="button" aria-label="Switch to dark mode" data-haptic><span class="sun" aria-hidden="true"></span></button>
 </header>
 
 <main id="main">
 
-<!-- 1 HERO: name the problem, show the person, no gears -->
-<section class="ev cm-hero" data-sc-act="flow" aria-labelledby="cm-h">
-<div class="ev-in" data-sc-in>
-<h1 id="cm-h" class="film film--title" data-sc-kinetic="lines">Context Matters</h1>
-<p class="cm-problem">Context gets lost at every handoff. That wastes time and money.</p>
-<div class="cm-video-wrap">
-<video poster="/contextmatters/img/portrait-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="erik h bush"><source src="/home/erik-portrait.webm" type="video/webm"><source src="/home/erik-portrait.mp4" type="video/mp4"></video>
-<span class="mono">I run the system below on my own work first.</span>
+<!-- HERO -->
+<section class="cm-hero">
+<div class="cm-hero-copy">
+<p class="kick">Context Matters</p>
+<h1 class="h">Files get handed off. Reasons get left behind.</h1>
+<p class="lede">Lost context wastes time and money, for people and for AI tools.</p>
+</div>
+<figure class="hero-film">
+<video autoplay muted loop playsinline poster="/home/erik-portrait.jpg" aria-hidden="true"><source src="/home/erik-portrait.webm" type="video/webm"><source src="/home/erik-portrait.mp4" type="video/mp4"></video>
+<figcaption>I run my own projects this way.</figcaption>
+</figure>
+</section>
+
+<!-- FIVE HANDOFFS -->
+<section class="cm-steps">
+<h2 class="h">One project, five handoffs.</h2>
+<p class="lede">Same campaign, two ways.</p>
+<div class="cm-labels" aria-hidden="true"><span></span><span>CONTEXT IN HEADS</span><span>CONTEXT WITH THE WORK</span></div>
+
+<div class="cm-row" data-fade>
+<span class="cm-step"><i>01</i>Brief</span>
+<div class="cm-cards">
+<div class="cm-card cm-off"><span class="cm-col">CONTEXT IN HEADS</span><p>Brief sits in a folder. Each person reads it once, then works from memory.</p></div>
+<div class="cm-card cm-on"><span class="cm-col">CONTEXT WITH THE WORK</span><p>Brief is one shared page. People and AI tools read it first.</p></div>
+</div>
+</div>
+
+<div class="cm-row" data-fade>
+<span class="cm-step"><i>02</i>Make</span>
+<div class="cm-cards">
+<div class="cm-card cm-off"><span class="cm-col">CONTEXT IN HEADS</span><p>Art director designs on a laptop. File holds pixels. Reasons stay in one head.</p></div>
+<div class="cm-card cm-on"><span class="cm-col">CONTEXT WITH THE WORK</span><p>Each decision lands on the shared page as it's made.</p></div>
+</div>
+</div>
+
+<div class="cm-row" data-fade>
+<span class="cm-step"><i>03</i>Handoff</span>
+<div class="cm-cards">
+<div class="cm-card cm-off"><span class="cm-col">CONTEXT IN HEADS</span><p>Flat file gets exported. Layers, options and reasons stay behind. AI tools get the file, not the reasons.</p></div>
+<div class="cm-card cm-on"><span class="cm-col">CONTEXT WITH THE WORK</span><p>File and its decisions travel together. Next person or AI tool starts with full context.</p></div>
+</div>
+</div>
+
+<div class="cm-row" data-fade>
+<span class="cm-step"><i>04</i>Review</span>
+<div class="cm-cards">
+<div class="cm-card cm-off"><span class="cm-col">CONTEXT IN HEADS</span><p>Review sees the file, not the reasons. Someone retells the brief.</p></div>
+<div class="cm-card cm-on"><span class="cm-col">CONTEXT WITH THE WORK</span><p>Review sees the work and why it looks that way. Nobody retells the brief.</p></div>
+</div>
+</div>
+
+<div class="cm-row" data-fade>
+<span class="cm-step"><i>05</i>Update</span>
+<div class="cm-cards">
+<div class="cm-card cm-off"><span class="cm-col">CONTEXT IN HEADS</span><p>Changes land in the file, not the brief. Next handoff starts from an older copy.</p></div>
+<div class="cm-card cm-on"><span class="cm-col">CONTEXT WITH THE WORK</span><p>Changes land on the shared page. Next handoff starts current.</p></div>
 </div>
 </div>
 </section>
 
-<!-- 2 SPLIT: the five handoff steps, legacy against agentic, starting below the headline -->
-<section class="act split" data-sc-act="pin" data-sc-span="5.5" aria-label="Legacy system compared with agentic system">
-<div data-sc-stage class="sp">
-<div class="sp-col sp-l">
-<div class="sp-in">
-<div class="sp-step sp-zero" data-sc-cue="0 0.08 0 0.02"><h3>Context degrades by hand.</h3></div>
-<div class="sp-step" data-sc-cue="0.07 0.21 0.02 0.02"><p class="mono tag">01 / 05 · Brief</p><h3>The brief sits in a server folder.</h3><p class="sub">Each person reads it once, then works from memory.</p></div>
-<div class="sp-step" data-sc-cue="0.19 0.32 0.02 0.02"><p class="mono tag">02 / 05 · Make</p><h3>The art director works in Photoshop.</h3><p class="sub">On his own machine. The file holds pixels. The reasons stay in his head.</p></div>
-<div class="sp-step" data-sc-cue="0.30 0.43 0.02 0.02"><p class="mono tag">03 / 05 · Handoff</p><h3>A person exports a flat file.</h3><p class="sub">The layers, the options and the reasons stay behind.</p></div>
-<div class="sp-step" data-sc-cue="0.41 0.54 0.02 0.02"><p class="mono tag">04 / 05 · Review</p><h3>Review sees the file, not the reasons.</h3><p class="sub">Someone retells the brief to explain it.</p></div>
-<div class="sp-step" data-sc-cue="0.52 1.000 0.02 0"><p class="mono tag">05 / 05 · Update</p><h3>Changes land in the file, not the brief.</h3><p class="sub">The next handoff starts from a staler copy.</p></div>
-<div class="sp-foot"><span class="mono">Legacy system</span></div>
-</div>
-</div>
-<div class="sp-col sp-r">
-<div class="sp-in">
-<div class="sp-step sp-zero" data-sc-cue="0 0.08 0 0.02"><h3>Context travels with the work.</h3></div>
-<div class="sp-step" data-sc-cue="0.07 0.21 0.02 0.02"><p class="mono tag">01 / 05 · Brief</p><h3>The brief is one working record.</h3><p class="sub">It is the surface everyone works on, open to people and agents.</p></div>
-<div class="sp-step" data-sc-cue="0.19 0.32 0.02 0.02"><p class="mono tag">02 / 05 · Make</p><h3>The work happens inside the record.</h3><p class="sub">Decisions land as lines in the same file the agents read.</p></div>
-<div class="sp-step" data-sc-cue="0.30 0.43 0.02 0.02"><p class="mono tag">03 / 05 · Handoff</p><h3>The decision record travels with the work.</h3><p class="sub">The next person or agent starts from the same context.</p></div>
-<div class="sp-step" data-sc-cue="0.41 0.54 0.02 0.02"><p class="mono tag">04 / 05 · Review</p><h3>Review sees the work and its decisions.</h3><p class="sub">No one has to retell the brief.</p></div>
-<div class="sp-step" data-sc-cue="0.52 1.000 0.02 0"><p class="mono tag">05 / 05 · Update</p><h3>The system updates daily.</h3><p class="sub">Each day&rsquo;s change is written into the record, so it stays current.</p></div>
-<div class="sp-foot"><span class="mono">Agentic system</span></div>
-</div>
-</div>
-<div class="sp-line" aria-hidden="true"><p class="sp-no mono" data-sc-cue="0.07 0.21 0.02 0.02">Step 01 of 05 · Brief</p>
-<p class="sp-no mono" data-sc-cue="0.19 0.32 0.02 0.02">Step 02 of 05 · Make</p>
-<p class="sp-no mono" data-sc-cue="0.30 0.43 0.02 0.02">Step 03 of 05 · Handoff</p>
-<p class="sp-no mono" data-sc-cue="0.41 0.54 0.02 0.02">Step 04 of 05 · Review</p>
-<p class="sp-no mono" data-sc-cue="0.52 0.80 0.02 0.02">Step 05 of 05 · Update</p></div>
-<div class="sp-top" aria-hidden="true"></div>
-</div>
+<!-- FOG SCAN ASK -->
+<section class="cm-ask">
+<h2 class="h">Where does context get lost in your day?</h2>
+<p class="lede">Digital Fog Scan shows where fog sits. Daily Friction Check clears one spot at a time.</p>
+<a class="btn btn--solid" href="/scan" data-haptic>Run the Fog Scan</a>
+<p class="cm-fine">8 questions. No charge.</p>
+<p class="cm-links"><a href="/contextmatters/sysml-v2/">Model behind this page</a> &nbsp;·&nbsp; <a href="/contextmatters/exhibits/">Decks and films</a></p>
 </section>
 
-<!-- 3 THE ASK: finding, then one button -->
-<section class="ev cm-ask" data-sc-act="flow" aria-label="Finding and next step">
-<div class="ev-in" data-sc-in data-sc-stagger="70">
-<p class="mono eyebrow">Finding</p>
-<p class="finding"><span>Context is the cost.</span> <span>Context is the quality.</span></p>
-<p class="lede">Find out what your handoffs are losing. Five minutes, no call.</p>
-<a class="cta-scan" href="/scan">Run the Fog Scan <span class="arr" aria-hidden="true"></span></a>
-<p class="ask-note">The measured record behind this story lives on <a href="/contextmatters/sysml-v2/">the SysML model page</a>. The decks and films are in <a href="/contextmatters/exhibits/">the exhibit wall</a>.</p>
-</div>
+<!-- OTHER SIDE -->
+<section class="cm-sides">
+<article class="pair">
+<p class="kick">Other side</p>
+<a href="/promptingcircumstance" data-haptic><b>Prompting Circumstance</b><span>How AI solves problems, and what that does to people.</span></a>
+</article>
+</section>
+
+</main>
+
 <footer class="foot">
-<a href="/scan">Fog Scan</a>
+<a href="/scan">Digital Fog Scan</a>
 <a href="/story">Story</a>
-<a href="/agentic-era">Agentic-Era Infra</a>
 <a href="/promptingcircumstance">Prompting Circumstance</a>
 <a href="/contextmatters">Context Matters</a>
+<a href="/brainbodyreboot">Body &amp; Brain Reboot</a>
 <a href="/thestorm">The Storm</a>
 <a href="/privacy">Privacy</a>
 <a href="/terms">Terms</a>
 <a href="https://www.linkedin.com/in/erik-h-bush/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 </footer>
-</section>
 
-</main>
-<script src="/agentic-era/sc/scrollcraft.js"></script>
-<script>ScrollCraft.mount(document.body);</script>
 <script>
 (function(){
-  var b=document.querySelector('.theme'),r=document.documentElement;
-  if(!b)return;
-  function isDark(){return r.getAttribute('data-theme')==='dark'}
-  function label(){b.setAttribute('aria-label',isDark()?'Switch to light mode':'Switch to dark mode')}
-  label();
-  b.addEventListener('click',function(){
-    var next=isDark()?'light':'dark';
-    r.setAttribute('data-theme',next);
-    try{localStorage.setItem('ehb-theme',next)}catch(e){}
-    label();
-  });
+  var root=document.documentElement,nav=document.querySelector('.nav'),btn=document.querySelector('.ehb-btn'),line=document.getElementById('menu');
+  if(btn&&line){btn.addEventListener('click',function(){var o=!nav.classList.contains('menu-open');nav.classList.toggle('menu-open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu');});line.addEventListener('click',function(e){if(e.target.closest('a')){nav.classList.remove('menu-open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu');}});}
+  var tb=document.querySelector('.theme');
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+  function label(){if(tb)tb.setAttribute('aria-label',isDark()?'Switch to light mode':'Switch to dark mode');}
+  if(tb){label();tb.addEventListener('click',function(){var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('ehb-theme',n);}catch(e){}label();});}
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});document.querySelectorAll('[data-fade]').forEach(function(el){io.observe(el);});}
 })();
 </script>
 </body>
