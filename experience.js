@@ -72,7 +72,7 @@ function syncMark(best){
 
 const SOUND_FILM={
   'b2b-task-1-world.mp4':'b2b-task-1.mp4',
-  'b2b-task-2-world.mp4':'b2b-task-2.mp4',
+  'hero-site.mp4':'hero-site.mp4',
   'b2b-task-4-world.mp4':'b2b-task-4.mp4',
   'b2b-task-5-world.mp4':'b2b-task-5.mp4',
   'b2b-task-6-world.mp4':'b2b-task-6.mp4',

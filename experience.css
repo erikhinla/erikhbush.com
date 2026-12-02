@@ -35,8 +35,8 @@ h1,h2{font-weight:800;letter-spacing:-.02em;text-wrap:balance;text-transform:upp
 .action span{background:var(--cta);color:#101111}
 .action:hover{color:var(--cta)}
 #world video{object-position:var(--crop,50% 42%)}
-#world[data-scene="b2b-task-2-world.mp4"]{--crop:28% 58%}
-#world[data-scene="b2b-task-2-world.mp4"] .world-shade{background:linear-gradient(90deg,rgba(8,10,11,.92) 0%,rgba(8,10,11,.55) 24%,transparent 52%),linear-gradient(180deg,rgba(8,10,11,.82) 0%,transparent 22%),linear-gradient(0deg,rgba(8,10,11,.7) 0%,transparent 28%)}
+#world[data-scene="hero-site.mp4"]{--crop:28% 58%}
+#world[data-scene="hero-site.mp4"] .world-shade{background:linear-gradient(90deg,rgba(8,10,11,.92) 0%,rgba(8,10,11,.55) 24%,transparent 52%),linear-gradient(180deg,rgba(8,10,11,.82) 0%,transparent 22%),linear-gradient(0deg,rgba(8,10,11,.7) 0%,transparent 28%)}
 #world[data-scene="erik-portrait.mp4"]{--crop:50% 18%}
 .lane-life{--cta:var(--c-life)}
 .lane-biz{--cta:var(--c-biz)}
@@ -253,7 +253,7 @@ body.lane-biz #daily{display:none!important}
 .daily-inside{margin-top:8px;font-size:15px;color:#c8c3bd}
 .daily-inside:hover{color:var(--c-daily)}
 @media(max-width:800px){
-  #world[data-scene="b2b-task-2-world.mp4"]{--crop:22% 52%}
+  #world[data-scene="hero-site.mp4"]{--crop:22% 52%}
   .arrival{justify-content:space-between;padding-top:88px;padding-bottom:28px}
   .arrival h1.job-lockup{width:min(78vw,9ch);max-width:9ch;font-size:clamp(22px,6vw,36px)}
   .job-lockup .job-ai{font-size:clamp(72px,22vw,140px)}
@@ -913,7 +913,7 @@ body:before{
 .brand-now:after{content:none!important;mask:none!important;-webkit-mask:none!important}
 
 @media(max-width:800px){
-  #world[data-scene="b2b-task-2-world.mp4"] .world-shade{
+  #world[data-scene="hero-site.mp4"] .world-shade{
     background:
       linear-gradient(90deg,#101111f6 0%,#101111e0 48%,#10111188 68%,transparent 88%),
       linear-gradient(180deg,#101111 0%,#101111cc 14%,transparent 32%)!important;
