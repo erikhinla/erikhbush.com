@@ -1,0 +1,52 @@
+/* Context Matters, light-first. Default is light; data-theme="dark" opts into the dark build.
+   Only overrides: the dark build hardcodes white ink on ~14 selectors, plus new hero/video/CTA parts. */
+:root:not([data-theme="dark"]){
+  --sc-canvas:#f4f2ee; --sc-surface:#e9e6df;
+  --sc-ink:#171614; --sc-ink-soft:#57534a;
+  --sc-accent:#8f5136; --sc-accent-ink:#f4f2ee;
+  --pink:#a91570; --mint:#0d7d5f; --copper:#8f5136; --copper-t:#8f5136;
+  --rule:#d8d3c9; --soft:#57534a;
+}
+:root:not([data-theme="dark"]) .cmsc .site-nav{border-bottom-color:#1716141f}
+:root:not([data-theme="dark"]) .cmsc .site-nav a[aria-current]{color:var(--sc-ink)}
+:root:not([data-theme="dark"]) .film{color:var(--sc-ink)}
+:root:not([data-theme="dark"]) .nest a,:root:not([data-theme="dark"]) .lede a{color:var(--sc-ink)}
+:root:not([data-theme="dark"]) .nest a:hover,:root:not([data-theme="dark"]) .lede a:hover{text-decoration-color:var(--sc-ink)}
+:root:not([data-theme="dark"]) .eyebrow{color:var(--sc-ink)}
+:root:not([data-theme="dark"]) .sp-step .tag{color:var(--sc-ink)}
+:root:not([data-theme="dark"]) .sp-step h3{color:var(--sc-ink)}
+:root:not([data-theme="dark"]) .sp-foot .mono:first-child{color:var(--sc-ink)}
+:root:not([data-theme="dark"]) .sp-line{background:#17161433}
+:root:not([data-theme="dark"]) .sp-no{color:var(--sc-ink);background:var(--sc-canvas)}
+:root:not([data-theme="dark"]) .rs-copy .tag{color:var(--sc-ink)}
+:root:not([data-theme="dark"]) .finding{color:var(--sc-ink)}
+:root:not([data-theme="dark"]) .foot a{color:var(--soft)}
+:root:not([data-theme="dark"]) .foot a:hover{color:var(--sc-ink)}
+:root:not([data-theme="dark"]) .sc-grain{opacity:.22;mix-blend-mode:multiply}
+:root:not([data-theme="dark"]) .sp-scrim{background:linear-gradient(180deg,#f4f2eecc,#f4f2ee88 30%,#f4f2eea0)}
+:root:not([data-theme="dark"]) .sp-col{background:var(--sc-surface)}
+:root:not([data-theme="dark"]) .sp-l .sp-in h3{color:var(--sc-ink)}
+::selection{background:var(--copper);color:#fff}
+
+/* hero */
+.cm-hero{padding:calc(var(--navh) + clamp(28px,7vh,72px)) var(--pad) clamp(24px,5vh,56px)}
+.cm-hero .film--title{max-width:22ch}
+.cm-problem{margin:1.4rem 0 0;font-size:clamp(1.2rem,1rem + 1vw,1.75rem);line-height:1.25;max-width:30ch;font-weight:600;color:var(--sc-ink)}
+.cm-video-wrap{margin:clamp(24px,4.5vh,48px) 0 0;max-width:min(100%,640px)}
+.cm-video-wrap video{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--rule);background:var(--sc-surface)}
+.cm-video-wrap .mono{display:block;margin-top:.7rem;color:var(--soft)}
+
+/* the one ask */
+.cm-ask{padding-block:clamp(56px,12vh,120px);max-width:52ch}
+.cta-scan{display:inline-flex;align-items:center;gap:.8rem;margin-top:2.4rem;padding:1.15rem 2.4rem;background:var(--sc-ink);color:var(--sc-canvas);font:600 clamp(1.15rem,1rem + .5vw,1.4rem)/1 var(--sc-font-display);letter-spacing:-.02em;text-decoration:none;border:0}
+.cta-scan:hover{background:var(--pink)}
+.cta-scan .arr{border-color:currentColor}
+.ask-note{margin-top:1.6rem;color:var(--soft)}
+.ask-note a{color:var(--sc-ink);text-decoration:underline;text-decoration-color:var(--copper);text-underline-offset:.22em}
+
+/* theme toggle (tokens named for this page) */
+.theme{position:absolute;right:var(--pad);top:12px;width:40px;height:40px;border-radius:50%;border:1px solid var(--rule);background:var(--sc-surface);cursor:pointer;display:grid;place-items:center}
+.theme:active{transform:scale(.92)}
+.sun{width:14px;height:14px;border-radius:50%;background:var(--sc-ink);box-shadow:inset -5px -2px 0 0 var(--sc-surface)}
+[data-theme="dark"] .sun{box-shadow:inset 0 0 0 0 var(--sc-surface);background:#f5c86b;transform:rotate(90deg)}
+.cmsc .site-nav{position:relative}

@@ -1,34 +1,34 @@
 <!doctype html>
 <html lang="en">
 <head>
-
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0c0c">
+<meta name="theme-color" content="#f4f2ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0c0c" media="(prefers-color-scheme: dark)">
 <title>Context Matters · Erik Bush</title>
-<meta name="description" content="Clinical evidence from the Agentic-Era: how context degrades through manual handoffs in a legacy system, how it travels in an agentic one, and the record from my own agents.">
+<meta name="description" content="Context gets lost at every handoff. Five steps, two systems, and the difference: a decision record that travels with the work.">
 <meta name="author" content="Erik Bush">
 <link rel="canonical" href="https://erikhbush.com/contextmatters">
 <meta property="og:site_name" content="Erik Bush">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Context Matters">
-<meta property="og:description" content="Legacy system versus agentic system, and the record from my own agents.">
+<meta property="og:description" content="Context gets lost at every handoff. That wastes time and money.">
 <meta property="og:url" content="https://erikhbush.com/contextmatters">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://erikhbush.com/contextmatters/img/hero.webp">
 <meta property="og:image:alt" content="Context Matters">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Context Matters">
-<meta name="twitter:description" content="Legacy system versus agentic system, and the record from my own agents.">
+<meta name="twitter:description" content="Context gets lost at every handoff. That wastes time and money.">
 <meta name="twitter:image" content="https://erikhbush.com/contextmatters/img/hero.webp">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%230b0c0c%27/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23f4f2ee%27/%3E%3C/svg%27">
+<script>try{var t=localStorage.getItem('ehb-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap">
-<link rel="preload" as="image" href="/contextmatters/img/constraint.webp">
-<link rel="preload" as="image" href="/contextmatters/img/close.webp">
+<link rel="preload" as="video" href="/home/erik-portrait.mp4">
 <link rel="stylesheet" href="/agentic-era/sc/scrollcraft.css">
 <link rel="stylesheet" href="/pages.css">
-<link rel="stylesheet" href="/arrows.css">
 <link rel="stylesheet" href="/contextmatters/cmsc.css">
+<link rel="stylesheet" href="/contextmatters/cm-light.css">
 </head>
 <body class="cmsc">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,233 +40,65 @@
 <a href="/agentic-era">Agentic-Era Infra</a>
 <a href="/contextmatters" aria-current="page">Context Matters</a>
 </nav>
+<button class="theme" type="button" aria-label="Switch to dark mode"><span class="sun" aria-hidden="true"></span></button>
 </header>
 
 <main id="main">
 
-<!-- 1 SPLIT STAGE: legacy against agentic, same five steps, held in tension, resolved by the collapse -->
-<section class="act split" data-sc-act="pin" data-sc-span="7.4" aria-label="Legacy system compared with agentic system">
+<!-- 1 HERO: name the problem, show the person, no gears -->
+<section class="ev cm-hero" data-sc-act="flow" aria-labelledby="cm-h">
+<div class="ev-in" data-sc-in>
+<h1 id="cm-h" class="film film--title" data-sc-kinetic="lines">Context Matters</h1>
+<p class="cm-problem">Context gets lost at every handoff. That wastes time and money.</p>
+<div class="cm-video-wrap">
+<video src="/home/erik-portrait.mp4" autoplay muted loop playsinline preload="auto" aria-label="Erik Bush"></video>
+<span class="mono">I run the system below on my own work first.</span>
+</div>
+</div>
+</section>
+
+<!-- 2 SPLIT: the five handoff steps, legacy against agentic, starting below the headline -->
+<section class="act split" data-sc-act="pin" data-sc-span="5.5" aria-label="Legacy system compared with agentic system">
 <div data-sc-stage class="sp">
 <div class="sp-col sp-l">
-<img class="sp-bg" src="/contextmatters/img/constraint.webp" alt="" width="1800" height="639" fetchpriority="high">
-<div class="sp-scrim" aria-hidden="true"></div>
 <div class="sp-in">
-<div class="sp-step sp-zero" data-sc-cue="0 0.09 0 0.02"><h3>Context degrades by hand.</h3></div>
-<div class="sp-step" data-sc-cue="0.075 0.225 0.02 0.02"><p class="mono tag">01 / 05 · Brief</p><h3>The brief sits in a server folder.</h3><p class="sub">Each person reads it once, then works from memory.</p></div>
-<div class="sp-step" data-sc-cue="0.205 0.345 0.02 0.02"><p class="mono tag">02 / 05 · Make</p><h3>The art director works in Photoshop.</h3><p class="sub">On his own machine. The file holds pixels. The reasons stay in his head.</p></div>
-<div class="sp-step" data-sc-cue="0.325 0.465 0.02 0.02"><p class="mono tag">03 / 05 · Handoff</p><h3>A person exports a flat file.</h3><p class="sub">The layers, the options and the reasons stay behind.</p></div>
-<div class="sp-step" data-sc-cue="0.445 0.585 0.02 0.02"><p class="mono tag">04 / 05 · Review</p><h3>Review sees the file, not the reasons.</h3><p class="sub">Someone retells the brief to explain it.</p></div>
-<div class="sp-step" data-sc-cue="0.565 1.000 0.02 0"><p class="mono tag">05 / 05 · Update</p><h3>Changes land in the file, not the brief.</h3><p class="sub">The next handoff starts from a staler copy.</p></div>
-<div class="sp-foot"><span class="mono">Legacy system</span><span class="meter" aria-hidden="true"><i></i></span><span class="mono soft">Context carried</span></div>
+<div class="sp-step sp-zero" data-sc-cue="0 0.08 0 0.02"><h3>Context degrades by hand.</h3></div>
+<div class="sp-step" data-sc-cue="0.07 0.21 0.02 0.02"><p class="mono tag">01 / 05 · Brief</p><h3>The brief sits in a server folder.</h3><p class="sub">Each person reads it once, then works from memory.</p></div>
+<div class="sp-step" data-sc-cue="0.19 0.32 0.02 0.02"><p class="mono tag">02 / 05 · Make</p><h3>The art director works in Photoshop.</h3><p class="sub">On his own machine. The file holds pixels. The reasons stay in his head.</p></div>
+<div class="sp-step" data-sc-cue="0.30 0.43 0.02 0.02"><p class="mono tag">03 / 05 · Handoff</p><h3>A person exports a flat file.</h3><p class="sub">The layers, the options and the reasons stay behind.</p></div>
+<div class="sp-step" data-sc-cue="0.41 0.54 0.02 0.02"><p class="mono tag">04 / 05 · Review</p><h3>Review sees the file, not the reasons.</h3><p class="sub">Someone retells the brief to explain it.</p></div>
+<div class="sp-step" data-sc-cue="0.52 1.000 0.02 0"><p class="mono tag">05 / 05 · Update</p><h3>Changes land in the file, not the brief.</h3><p class="sub">The next handoff starts from a staler copy.</p></div>
+<div class="sp-foot"><span class="mono">Legacy system</span></div>
 </div>
 </div>
 <div class="sp-col sp-r">
-<img class="sp-bg" src="/contextmatters/img/close.webp" alt="" width="1500" height="1484" fetchpriority="high">
-<div class="sp-scrim" aria-hidden="true"></div>
 <div class="sp-in">
-<div class="sp-step sp-zero" data-sc-cue="0 0.09 0 0.02"><h3>Context travels with the work.</h3></div>
-<div class="sp-step" data-sc-cue="0.075 0.225 0.02 0.02"><p class="mono tag">01 / 05 · Brief</p><h3>The brief is a markdown keystone.</h3><p class="sub">It is the working surface, open to people and agents.</p></div>
-<div class="sp-step" data-sc-cue="0.205 0.345 0.02 0.02"><p class="mono tag">02 / 05 · Make</p><h3>The work happens inside the keystone.</h3><p class="sub">Decisions land as lines in the same file the agents read.</p></div>
-<div class="sp-step" data-sc-cue="0.325 0.465 0.02 0.02"><p class="mono tag">03 / 05 · Handoff</p><h3>The keystone travels with the work.</h3><p class="sub">The next person or agent starts from the same context.</p></div>
-<div class="sp-step" data-sc-cue="0.445 0.585 0.02 0.02"><p class="mono tag">04 / 05 · Review</p><h3>Review sees the work and its decisions.</h3><p class="sub">No one has to retell the brief.</p></div>
-<div class="sp-step" data-sc-cue="0.565 1.000 0.02 0"><p class="mono tag">05 / 05 · Update</p><h3>The system updates daily.</h3><p class="sub">Each day's change is written into the keystone, so the record stays current.</p></div>
-<div class="sp-foot"><span class="mono">Agentic system</span><span class="meter" aria-hidden="true"><i></i></span><span class="mono soft">Context carried</span></div>
+<div class="sp-step sp-zero" data-sc-cue="0 0.08 0 0.02"><h3>Context travels with the work.</h3></div>
+<div class="sp-step" data-sc-cue="0.07 0.21 0.02 0.02"><p class="mono tag">01 / 05 · Brief</p><h3>The brief is one working record.</h3><p class="sub">It is the surface everyone works on, open to people and agents.</p></div>
+<div class="sp-step" data-sc-cue="0.19 0.32 0.02 0.02"><p class="mono tag">02 / 05 · Make</p><h3>The work happens inside the record.</h3><p class="sub">Decisions land as lines in the same file the agents read.</p></div>
+<div class="sp-step" data-sc-cue="0.30 0.43 0.02 0.02"><p class="mono tag">03 / 05 · Handoff</p><h3>The decision record travels with the work.</h3><p class="sub">The next person or agent starts from the same context.</p></div>
+<div class="sp-step" data-sc-cue="0.41 0.54 0.02 0.02"><p class="mono tag">04 / 05 · Review</p><h3>Review sees the work and its decisions.</h3><p class="sub">No one has to retell the brief.</p></div>
+<div class="sp-step" data-sc-cue="0.52 1.000 0.02 0"><p class="mono tag">05 / 05 · Update</p><h3>The system updates daily.</h3><p class="sub">Each day&rsquo;s change is written into the record, so it stays current.</p></div>
+<div class="sp-foot"><span class="mono">Agentic system</span></div>
 </div>
 </div>
-<div class="sp-line" aria-hidden="true"><p class="sp-no mono" data-sc-cue="0.075 0.225 0.02 0.02">Step 01 of 05 · Brief</p>
-<p class="sp-no mono" data-sc-cue="0.205 0.345 0.02 0.02">Step 02 of 05 · Make</p>
-<p class="sp-no mono" data-sc-cue="0.325 0.465 0.02 0.02">Step 03 of 05 · Handoff</p>
-<p class="sp-no mono" data-sc-cue="0.445 0.585 0.02 0.02">Step 04 of 05 · Review</p>
-<p class="sp-no mono" data-sc-cue="0.565 0.840 0.02 0.02">Step 05 of 05 · Update</p></div>
+<div class="sp-line" aria-hidden="true"><p class="sp-no mono" data-sc-cue="0.07 0.21 0.02 0.02">Step 01 of 05 · Brief</p>
+<p class="sp-no mono" data-sc-cue="0.19 0.32 0.02 0.02">Step 02 of 05 · Make</p>
+<p class="sp-no mono" data-sc-cue="0.30 0.43 0.02 0.02">Step 03 of 05 · Handoff</p>
+<p class="sp-no mono" data-sc-cue="0.41 0.54 0.02 0.02">Step 04 of 05 · Review</p>
+<p class="sp-no mono" data-sc-cue="0.52 0.80 0.02 0.02">Step 05 of 05 · Update</p></div>
 <div class="sp-top" aria-hidden="true"></div>
-<div class="sp-title" data-sc-cue="0 0.09 0 0.02">
-<h1 class="film film--title" data-sc-kinetic="lines">Context Matters</h1>
-<p class="lede">Same work, two systems. The difference is how context moves.</p>
-<dl class="defs mono"><div><dt>matters, v.</dt><dd>has an effect on the result</dd></div><div><dt>matters, n.</dt><dd>the cases and exhibits on file here</dd></div></dl>
-</div>
 </div>
 </section>
 
-<!-- 2 RESOLVE: the agentic column holds the whole frame -->
-<section class="act resolve" data-sc-act="pin" data-sc-span="1.5">
-<div data-sc-stage class="rs">
-<img class="rs-bg" src="/contextmatters/img/close.webp" alt="" width="1500" height="1484" loading="lazy">
-<div class="sp-scrim" aria-hidden="true"></div>
-<div class="rs-copy" data-sc-cue="0 0.82 0">
-<p class="mono tag">Agentic system</p>
-<h2 class="film">Context travels with the work.</h2>
-<p class="lede">The system carries the context, so a person does not have to.</p>
-<p class="nest">I run it on my own work first, and keep the record.</p>
-<a class="goline" href="#record">Open the record <i class="arr arr-down" aria-hidden="true"></i></a>
-</div>
-</div>
-</section>
-
-<!-- 3 THE RECORD -->
-<section class="ev ev--head" id="record" data-sc-act="flow" aria-labelledby="rec-h">
-<div class="ev-in" data-sc-in data-sc-stagger="70">
-<p class="mono eyebrow">The record</p>
-<h2 id="rec-h" class="film">I run it on my own agents first.</h2>
-<p class="lede">Two agents run my sites, drafts and social. I measure what each one costs and update the setup as I learn.</p>
-<p class="nest">Agent A runs sites and social scheduling. Agent B drafts and handles Drive.</p>
-<div class="facts">
-<div class="fact"><b>$13</b><span class="mono soft">Total budget</span></div>
-<div class="fact"><b>$5</b><span class="mono soft">Cap per day</span></div>
-<div class="fact"><b>~23M</b><span class="mono soft">Cached tokens reread per day</span></div>
-<div class="fact gapf"><b>~$364</b><span class="mono soft">Est. per month, Opus as default</span></div>
-</div>
-</div>
-</section>
-
-<!-- 4 REREAD: signature. Scroll sets the reply number. -->
-<section class="act reread" id="reread" data-sc-act="pin" data-sc-span="2.6" aria-labelledby="rr-h">
-<div data-sc-stage class="rr">
-<div class="rr-head">
-<p class="mono eyebrow">The cost</p>
-<h2 id="rr-h" class="film">Old text is reread on every reply.</h2>
-<p class="lede">About 95% of the tokens were cache reads: old text sent again.</p>
-</div>
-<div class="rr-dots" id="dots" aria-hidden="true"></div>
-<div class="rr-read">
-<p class="say" id="say-out" aria-live="off">Reply <em>328</em> rereads the <em>327</em> before it.</p>
-<p class="mono soft key"><i class="k r"></i>Reread <i class="k n"></i>New · one thread, 41 × 8 = 328 messages</p>
-</div>
-</div>
-</section>
-
-<!-- 5 CAUSES -->
-<section class="ev" data-sc-act="flow" aria-labelledby="c-h">
-<div class="ev-in" data-sc-in data-sc-stagger="60">
-<p class="mono eyebrow">Cause and effect</p>
-<h2 id="c-h" class="film">Four causes, one volume.</h2>
-<p class="lede">Each one put old text in front of the model again.</p>
-<ul class="causes">
-<li><span class="mono id">C1</span><b>Threads never closed</b><span class="d">Longest Telegram thread, in messages</span><span class="n">328</span></li>
-<li><span class="mono id">C2</span><b>Late compression</b><span class="d">Old chat summarized only at this size, in tokens</span><span class="n">~500k</span></li>
-<li><span class="mono id">C3</span><b>Router skill on every call</b><span class="d">~21k tokens each time</span><span class="n">85KB</span></li>
-<li><span class="mono id">C4</span><b>Paid background review</b><span class="d">Runs per day</span><span class="n">~14x</span></li>
-</ul>
-</div>
-</section>
-
-<!-- 6 PRICE TAGS -->
-<section class="ev" data-sc-act="flow" aria-labelledby="p-h">
-<div class="ev-in" data-sc-in data-sc-stagger="60">
-<p class="mono eyebrow">Estimate</p>
-<h2 id="p-h" class="film">Same volume, three price tags.</h2>
-<p class="lede">Agent A at its measured daily volume, priced by model.</p>
-<ul class="bars" aria-label="Estimated monthly cost by model">
-<li style="--w:3.43%;--c:#69f2c4"><span class="nm">Qwen 3.8 Flash</span><span class="trk"><span class="fill"></span></span><span class="val">$17 to $25</span></li>
-<li style="--w:50%;--c:#b37157"><span class="nm">Claude Opus 5.5</span><span class="trk"><span class="fill"></span></span><span class="val">~$364</span></li>
-<li style="--w:100%;--c:#d01e98"><span class="nm">GPT-6.2 Astra</span><span class="trk"><span class="fill"></span></span><span class="val">~$728</span></li>
-</ul>
-<p class="note">Per month. Qwen 3.8 Flash is the running default. Claude Pro covers the Claude app. An agent calling Claude on its own is billed per token.</p>
-</div>
-</section>
-
-<!-- 7 ARCHITECTURE -->
-<section class="ev" data-sc-act="flow" aria-labelledby="a-h">
-<div class="ev-in" data-sc-in data-sc-stagger="60">
-<p class="mono eyebrow">Applied 2026-11-28</p>
-<h2 id="a-h" class="film">Six stages limit what the model reads.</h2>
-<p class="lede">Agent A, left to right, from message to answer.</p>
-<ol class="stages">
-<li><p class="mono tag">S1 · Intake</p><h3>Sessions</h3><p>Idle reset <b>8 hours</b>. <b>102</b> Telegram sessions rotated.</p></li>
-<li><p class="mono tag">S2 · Build</p><h3>Prompt</h3><p>Base prompt <b>40.5k to 19.8k</b> tokens. The 85 KB router loads for content tasks only.</p></li>
-<li><p class="mono tag">S3 · Trim</p><h3>Compression</h3><p>Starts at <b>48k</b> tokens. Idle chat compacts after <b>30 minutes</b>.</p></li>
-<li class="added"><p class="mono tag">S4 · Added</p><h3>RTK</h3><p>Version <b>1.2.1</b>. Compresses command output before the model reads it.</p></li>
-<li><p class="mono tag">S5 · Answer</p><h3>Model</h3><p>Default <b>Qwen 3.8 Flash</b>, reasoning <b>low</b>. Opus 5.5 for fresh sessions only.</p></li>
-<li><p class="mono tag">S6 · Helpers</p><h3>Side jobs</h3><p>Helpers on <b>gemini-2.5-flash-lite</b>. Background review <b>off</b>.</p></li>
-</ol>
-<p class="mono tag cloudtag">Agent B · Hermes Cloud · Nous Portal Plus</p>
-<ul class="cloudl">
-<li><b>Main and vision</b><span>Qwen 3.8 Flash</span></li>
-<li><b>10 helper jobs</b><span>DeepSeek V4.1 Flash 1017</span></li>
-<li><b>Limits</b><span>Compression at 48k tokens, background review off</span></li>
-<li><b>Specialists</b><span>Gemini 4 Carbon for fresh web and brand, Gemini 3.8 Flash for video review</span></li>
-</ul>
-</div>
-</section>
-
-<!-- 8 RESULTS -->
-<section class="ev" data-sc-act="flow" aria-labelledby="r-h">
-<div class="ev-in" data-sc-in data-sc-stagger="50">
-<p class="mono eyebrow">Results · Agent A</p>
-<h2 id="r-h" class="film">What changed, and how we know.</h2>
-<div class="rt">
-<div class="rw head"><span class="mono soft">Parameter</span><span class="mono soft">Before</span><span class="mono soft">After</span><span class="mono soft">Status</span></div>
-<div class="rw"><span class="p">Base prompt size</span><span class="b">40,529 tokens</span><span class="a">19,764 tokens</span><span class="s"><i class="pill m">Measured</i></span></div>
-<div class="rw"><span class="p">Command output, ls</span><span class="b">Raw</span><span class="a">81% fewer bytes with RTK</span><span class="s"><i class="pill m">Measured</i></span></div>
-<div class="rw"><span class="p">Compression starts</span><span class="b">~500k tokens</span><span class="a">48k tokens</span><span class="s"><i class="pill ap">Applied</i></span></div>
-<div class="rw"><span class="p">Idle chat</span><span class="b">Never compacted</span><span class="a">Compacts after 30 min</span><span class="s"><i class="pill ap">Applied</i></span></div>
-<div class="rw"><span class="p">Router skill, 85 KB</span><span class="b">Every call, ~21k tokens</span><span class="a">Content tasks only</span><span class="s"><i class="pill ap">Applied</i></span></div>
-<div class="rw"><span class="p">Telegram sessions</span><span class="b">102 open, longest 328 messages</span><span class="a">102 rotated, reset after 8 h idle</span><span class="s"><i class="pill ap">Applied</i></span></div>
-<div class="rw"><span class="p">Helper jobs</span><span class="b">gemini-2.5-flash</span><span class="a">gemini-2.5-flash-lite</span><span class="s"><i class="pill ap">Applied</i></span></div>
-<div class="rw"><span class="p">Background review</span><span class="b">~14x a day, paid</span><span class="a">Off</span><span class="s"><i class="pill ap">Applied</i></span></div>
-<div class="rw"><span class="p">Reasoning effort</span><span class="b">Unset</span><span class="a">Low</span><span class="s"><i class="pill ap">Applied</i></span></div>
-</div>
-<div class="costs">
-<div><span class="mono soft">Before, last 7 days</span><b>~$0.80/day</b><p>Qwen 3.8 Flash default.</p></div>
-<div class="proj"><span class="mono soft">Projected</span><b>$0.35 to $0.50/day</b><p>Estimate from the changes above.</p></div>
-<div><span class="mono soft">Measured · pending</span><b>To be added</b><p>Filled in after the 48-hour usage check.</p></div>
-</div>
-</div>
-</section>
-
-<!-- 9 TRANSFER -->
-<section class="ev" data-sc-act="flow" aria-labelledby="t-h">
-<div class="ev-in" data-sc-in data-sc-stagger="60">
-<p class="mono eyebrow">Transfer</p>
-<h2 id="t-h" class="film">What a business gets.</h2>
-<p class="lede">The five steps I ran on my own agents, run on theirs.</p>
-<ol class="offer">
-<li><span class="mono id">01</span><b>Measure</b><span class="d">Tokens reread per day and what each call carries.</span></li>
-<li><span class="mono id">02</span><b>Assign</b><span class="d">One model per job, the expensive one only for hard work.</span></li>
-<li><span class="mono id">03</span><b>Trim</b><span class="d">Earlier compression, session rotation, skills on demand, compact command output.</span></li>
-<li><span class="mono id">04</span><b>Cap</b><span class="d">Daily and total spend limits.</span></li>
-<li><span class="mono id">05</span><b>Verify</b><span class="d">A measured result after 48 hours, against the projection.</span></li>
-</ol>
-<p class="mono tag rejtag">Tested and rejected</p>
-<ul class="rej">
-<li><b>Radium, Inworld, Factory, GPTProto</b><span>Not lower once caching was counted.</span></li>
-<li><b>Caveman-style skills</b><span>They shorten what the model writes. The cost sat in what it rereads.</span></li>
-</ul>
-</div>
-</section>
-
-<!-- 10 EXHIBITS -->
-<section class="ev" id="exhibits" data-sc-act="flow" aria-labelledby="x-h">
-<div class="ev-in">
-<div data-sc-in data-sc-stagger="60">
-<p class="mono eyebrow">Exhibits</p>
-<h2 id="x-h" class="film">The decks and films behind it.</h2>
-<p class="lede">Open one to read it page by page or play it.</p>
-</div>
-<p class="mono tag figtag" id="figures">Figures · 4 slides from the decks</p>
-<div class="ex-grid">
-<figure class="ex"><a href="#hang-context-architecture-p3" data-open="context-architecture-p3"><img src="/contextmatters/img/slides/context-architecture/03.webp" alt="Chart of AI output speed against legacy context structure, with the gap shaded" width="1600" height="893" loading="lazy"></a><figcaption><span class="mono">Fig. A</span><span class="mono lbl soft">Context Architecture · p. 3</span></figcaption></figure>
-<figure class="ex"><a href="#hang-context-architecture-p9" data-open="context-architecture-p9"><img src="/contextmatters/img/slides/context-architecture/09.webp" alt="Context repair cost formula" width="1600" height="893" loading="lazy"></a><figcaption><span class="mono">Fig. B</span><span class="mono lbl soft">Context Architecture · p. 9</span></figcaption></figure>
-<figure class="ex"><a href="#hang-closing-the-context-gap-p6" data-open="closing-the-context-gap-p6"><img src="/contextmatters/img/slides/closing-the-context-gap/06.webp" alt="Chart of wait time friction against system utilization" width="1600" height="893" loading="lazy"></a><figcaption><span class="mono">Fig. C</span><span class="mono lbl soft">Closing the Context Gap · p. 6</span></figcaption></figure>
-<figure class="ex"><a href="#hang-why-businesses-need-context-architecture-p2" data-open="why-businesses-need-context-architecture-p2"><img src="/contextmatters/img/slides/why-businesses-need-context-architecture/02.webp" alt="Chart of capability against time and effort with a vertical leap" width="1600" height="893" loading="lazy"></a><figcaption><span class="mono">Fig. D</span><span class="mono lbl soft">Why Businesses Need Context Architecture · p. 2</span></figcaption></figure>
-</div>
-
-<div class="grp"><h3 class="mono lbl">Group A · Context decks</h3><span class="mono lbl soft">3 decks</span></div><div class="tiles t3"><button type="button" class="tile " id="hang-context-architecture" data-id="context-architecture"><span class="tf"><img src="/contextmatters/img/thumbs/context-architecture/01.webp" alt="" width="480" height="267" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 01</span><span class="mono lbl soft">Deck · 18 pp</span></span><b>Context Architecture</b></button><button type="button" class="tile " id="hang-closing-the-context-gap" data-id="closing-the-context-gap"><span class="tf"><img src="/contextmatters/img/thumbs/closing-the-context-gap/01.webp" alt="" width="480" height="267" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 02</span><span class="mono lbl soft">Deck · 12 pp</span></span><b>Closing the Context Gap</b></button><button type="button" class="tile " id="hang-why-businesses-need-context-architecture" data-id="why-businesses-need-context-architecture"><span class="tf"><img src="/contextmatters/img/thumbs/why-businesses-need-context-architecture/01.webp" alt="" width="480" height="267" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 03</span><span class="mono lbl soft">Deck · 15 pp</span></span><b>Why Businesses Need Context Architecture</b></button></div>
-<div class="grp"><h3 class="mono lbl">Group B · The origin</h3><span class="mono lbl soft">1 deck</span></div><div class="tiles t1"><button type="button" class="tile wide" id="hang-fog" data-id="fog"><span class="tf"><img src="/assets/studio/5/page-01.jpg" alt="" width="1400" height="781" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 04</span><span class="mono lbl soft">Deck · 15 pp · Origin</span></span><b>Tools multiply faster than context.</b><em>Managing Digital Fog · the piece everything else answers to</em></button></div>
-<div class="grp"><h3 class="mono lbl">Group C · The studio, three brands, one person, AI on the crew</h3><span class="mono lbl soft">4 films</span></div><div class="tiles t4"><button type="button" class="tile " id="hang-conflict" data-id="conflict"><span class="tf"><img src="/assets/b2b-task-3.jpg" alt="" width="600" height="336" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 05</span><span class="mono lbl soft">Film · Process</span></span><b>What two AI agents disagreeing looks like</b><em>Conflicting outputs</em></button><button type="button" class="tile " id="hang-logo" data-id="logo"><span class="tf"><img src="/assets/b2b-task-4.jpg" alt="" width="600" height="336" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 06</span><span class="mono lbl soft">Film · Process</span></span><b>Picking a logo without a design team</b><em>Choosing a logo</em></button><button type="button" class="tile " id="hang-handoff" data-id="handoff"><span class="tf"><img src="/assets/proof-mood-3.jpg" alt="" width="600" height="336" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 07</span><span class="mono lbl soft">Film · Process</span></span><b>Where the context actually drops</b><em>The handoff</em></button><button type="button" class="tile " id="hang-code" data-id="code"><span class="tf"><img src="/assets/b2b-task-1.jpg" alt="" width="600" height="336" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 08</span><span class="mono lbl soft">Film · Process</span></span><b>Auditing code nobody on staff wrote</b><em>Checking the code</em></button></div>
-<div class="grp"><h3 class="mono lbl">Group D · The studio, continued</h3><span class="mono lbl soft">8 films</span></div><div class="tiles t4"><button type="button" class="tile " id="hang-created" data-id="created"><span class="tf"><img src="/assets/ai-created-a-job.jpg" alt="" width="600" height="336" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 09</span><span class="mono lbl soft">Film · Campaign</span></span><b>AI created a job. Nobody wanted it.</b><em>The origin lockup</em></button><button type="button" class="tile " id="hang-desk" data-id="desk"><span class="tf"><img src="/assets/desk-fog-loop.jpg" alt="" width="600" height="336" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 10</span><span class="mono lbl soft">Film · Process</span></span><b>The leftover job, looping</b><em>Desk fog</em></button><button type="button" class="tile " id="hang-spine" data-id="spine"><span class="tf"><img src="/assets/proof-to-architecture.jpg" alt="" width="600" height="336" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 11</span><span class="mono lbl soft">Film · PROOF</span></span><b>From fog to architecture</b><em>Fog and friction, then a spine</em></button><button type="button" class="tile " id="hang-repair" data-id="repair"><span class="tf"><img src="/assets/hidden-repair-load.jpg" alt="" width="600" height="336" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 12</span><span class="mono lbl soft">Film · PROOF</span></span><b>The repair nobody named</b><em>Hidden human repair</em></button><button type="button" class="tile " id="hang-bbai" data-id="bbai"><span class="tf"><img src="/assets/bbai-momentum-loop.jpg" alt="" width="600" height="336" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 13</span><span class="mono lbl soft">Film · BizBuilders</span></span><b>Where the fix lives</b><em>BBAI momentum</em></button><button type="button" class="tile " id="hang-kit" data-id="kit"><span class="tf"><img src="/assets/fog-lift-kit.jpg" alt="" width="600" height="336" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 14</span><span class="mono lbl soft">Film · Campaign</span></span><b>A kit that lifts the fog</b><em>Fog Lift Kit</em></button><button type="button" class="tile " id="hang-explodes" data-id="explodes"><span class="tf"><img src="/assets/computer-explodes.jpg" alt="" width="600" height="336" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 15</span><span class="mono lbl soft">Film · Process</span></span><b>What happens when the glue snaps</b><em>Computer explodes</em></button><button type="button" class="tile " id="hang-satire" data-id="satire"><span class="tf"><img src="/assets/satire-digital-fog.jpg" alt="" width="600" height="336" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 16</span><span class="mono lbl soft">Film · Satire</span></span><b>The fog, with the joke left in</b><em>Digital Fog satire</em></button></div>
-<div class="grp"><h3 class="mono lbl">Group E · The rooms, newest first</h3><span class="mono lbl soft">13 decks</span></div><div class="tiles t4"><button type="button" class="tile " id="hang-architecting" data-id="architecting"><span class="tf"><img src="/assets/studio/14/cover.jpg" alt="" width="600" height="335" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 17</span><span class="mono lbl soft">Deck · 14 pp · Sept 2026</span></span><b>AI Created a Job. (Nobody wanted.)</b><em>Architecting Momentum</em></button><button type="button" class="tile " id="hang-momentum" data-id="momentum"><span class="tf"><img src="/assets/studio/0/cover.jpg" alt="" width="600" height="335" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 18</span><span class="mono lbl soft">Deck · 15 pp · Sept 2026</span></span><b>Where work gets a spine</b><em>Architecting AI Momentum</em></button><button type="button" class="tile " id="hang-agentic" data-id="agentic"><span class="tf"><img src="/assets/studio/12/cover.jpg" alt="" width="600" height="335" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 19</span><span class="mono lbl soft">Deck · 13 pp · Sept 2026</span></span><b>Vercel executes. FLOW dictates the rules.</b><em>The Enterprise Agentic OS</em></button><button type="button" class="tile " id="hang-shadow" data-id="shadow"><span class="tf"><img src="/assets/studio/3/cover.jpg" alt="" width="600" height="335" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 20</span><span class="mono lbl soft">Deck · 15 pp · Sept 2026</span></span><b>What people carry</b><em>Governing AI Shadow Work</em></button><button type="button" class="tile " id="hang-governed" data-id="governed"><span class="tf"><img src="/assets/studio/2/cover.jpg" alt="" width="600" height="335" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 21</span><span class="mono lbl soft">Deck · 15 pp · July 2026</span></span><b>The path to done</b><em>Governed Execution</em></button><button type="button" class="tile " id="hang-architecture" data-id="architecture"><span class="tf"><img src="/assets/studio/4/cover.jpg" alt="" width="600" height="335" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 22</span><span class="mono lbl soft">Deck · 13 pp · July 2026</span></span><b>From fog to governed execution</b><em>The Architecture of AI-Native Operations</em></button><button type="button" class="tile " id="hang-backbone" data-id="backbone"><span class="tf"><img src="/assets/studio/11/cover.jpg" alt="" width="600" height="335" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 23</span><span class="mono lbl soft">Deck · 14 pp · 2026</span></span><b>The spine under the work</b><em>The Operating Backbone</em></button><button type="button" class="tile " id="hang-flow" data-id="flow"><span class="tf"><img src="/assets/studio/10/cover.jpg" alt="" width="600" height="335" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 24</span><span class="mono lbl soft">Deck · 15 pp · 2026</span></span><b>The path the work takes</b><em>Engineering Operational Flow</em></button><button type="button" class="tile " id="hang-operator" data-id="operator"><span class="tf"><img src="/assets/studio/1/cover.jpg" alt="" width="600" height="335" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 25</span><span class="mono lbl soft">Deck · 13 pp · 2026</span></span><b>How the work keeps moving</b><em>The operator archive</em></button><button type="button" class="tile " id="hang-ops" data-id="ops"><span class="tf"><img src="/assets/studio/7/cover.jpg" alt="" width="600" height="335" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 26</span><span class="mono lbl soft">Deck · 13 pp · 2026</span></span><b>Most systems generate. Few govern what happens next.</b><em>AI Operational Architecture</em></button><button type="button" class="tile " id="hang-order" data-id="order"><span class="tf"><img src="/assets/studio/8/cover.jpg" alt="" width="600" height="335" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 27</span><span class="mono lbl soft">Deck · 15 pp · 2026</span></span><b>Your tools didn’t remove the work.</b><em>Architecting Digital Order</em></button><button type="button" class="tile " id="hang-overview" data-id="overview"><span class="tf"><img src="/assets/studio/6/cover.jpg" alt="" width="600" height="335" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 28</span><span class="mono lbl soft">Deck · 3 pp · 2026</span></span><b>PROOF, in three pages</b><em>Proof Overview</em></button><button type="button" class="tile " id="hang-forensic" data-id="forensic"><span class="tf"><img src="/assets/studio/9/cover.jpg" alt="" width="600" height="335" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Ex. 29</span><span class="mono lbl soft">Deck · 12 pp · 2026</span></span><b>Most AI programs fail in the handoff.</b><em>The Forensic Instrument</em></button></div>
-
-<div class="grp"><h3 class="mono lbl">Group F · The formal model</h3><span class="mono lbl soft">1 spec</span></div><div class="tiles t1"><a class="tile wide" href="/contextmatters/sysml-v2/"><span class="tf"><img src="/contextmatters/img/thumbs/context-architecture/01.webp" alt="" width="480" height="267" loading="lazy" decoding="async"></span><span class="tm"><span class="mono">Model</span><span class="mono lbl soft">Spec · SysML v2 / KerML</span></span><b>Applied SysML v2: Systems Architecture for TransformBy10X</b><em>The business canon as a machine-readable model</em></a></div>
-</div>
-</section>
-
-<!-- 11 COLOPHON -->
-<section class="colophon" data-sc-act="flow" aria-label="Finding and next step">
+<!-- 3 THE ASK: finding, then one button -->
+<section class="ev cm-ask" data-sc-act="flow" aria-label="Finding and next step">
 <div class="ev-in" data-sc-in data-sc-stagger="70">
 <p class="mono eyebrow">Finding</p>
 <p class="finding"><span>Context is the cost.</span> <span>Context is the quality.</span></p>
-<p class="lede">To run this measurement on another setup, start at <a href="https://transformby10x.com">transformby10x.com</a>.</p>
-<p class="nest">Also in Agentic-Era Infra: <a href="/promptingcircumstance">Prompting Circumstance</a>, the social and emotional lens.</p>
+<p class="lede">Find out what your handoffs are losing. Five minutes, no call.</p>
+<a class="cta-scan" href="/scan">Run the Fog Scan <span class="arr" aria-hidden="true"></span></a>
+<p class="ask-note">The measured record behind this story lives on <a href="/contextmatters/sysml-v2/">the SysML model page</a>. The decks and films are in <a href="/contextmatters/exhibits/">the exhibit wall</a>.</p>
 </div>
 <footer class="foot">
 <a href="/scan">Fog Scan</a>
@@ -282,18 +114,22 @@
 </section>
 
 </main>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-cap" hidden>
-<div class="lb-top"><span class="mono" id="lb-cap"></span><span class="lb-tools"><a class="mono" id="lb-pdf" href="#" download hidden>PDF</a><button type="button" id="lb-zoom" aria-pressed="false" hidden>Zoom</button><button type="button" id="lb-close" aria-label="Close viewer">Close</button></span></div>
-<div class="lb-stage" id="lb-stage"><img id="lb-img" alt=""><video id="lb-vid" controls playsinline preload="none" hidden></video></div>
-<p class="lb-note" id="lb-note"></p>
-<div class="lb-nav" id="lb-nav"><button type="button" id="lb-prev" aria-label="Previous page">Prev</button><span class="mono lbl soft" id="lb-pos"></span><button type="button" id="lb-next" aria-label="Next page">Next</button></div>
-</div>
-
 <script src="/agentic-era/sc/scrollcraft.js"></script>
 <script>ScrollCraft.mount(document.body);</script>
-<script src="/media.js"></script>
-<script src="/contextmatters/exhibits-data.js"></script>
-<script src="/contextmatters/cmsc.js"></script>
-<script src="/contextmatters/exhibits.js"></script>
+<script>
+(function(){
+  var b=document.querySelector('.theme'),r=document.documentElement;
+  if(!b)return;
+  function isDark(){return r.getAttribute('data-theme')==='dark'}
+  function label(){b.setAttribute('aria-label',isDark()?'Switch to light mode':'Switch to dark mode')}
+  label();
+  b.addEventListener('click',function(){
+    var next=isDark()?'light':'dark';
+    r.setAttribute('data-theme',next);
+    try{localStorage.setItem('ehb-theme',next)}catch(e){}
+    label();
+  });
+})();
+</script>
 </body>
 </html>

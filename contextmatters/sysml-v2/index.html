@@ -757,5 +757,143 @@
       navigator.clipboard.writeText(text);
     }
   </script>
+
+<!-- moved 2026-12-02 from /contextmatters: the token-economics record belongs to this system's story -->
+<link rel="stylesheet" href="/contextmatters/cmsc.css">
+<link rel="stylesheet" href="/contextmatters/appendix.css">
+<section class="ev cm-appendix" id="therecord"><div class="ev-in"><!-- 3 THE RECORD -->
+<section class="ev ev--head" id="record" data-sc-act="flow" aria-labelledby="rec-h">
+<div class="ev-in" data-sc-in data-sc-stagger="70">
+<p class="mono eyebrow">The record</p>
+<h2 id="rec-h" class="film">I run it on my own agents first.</h2>
+<p class="lede">Two agents run my sites, drafts and social. I measure what each one costs and update the setup as I learn.</p>
+<p class="nest">Agent A runs sites and social scheduling. Agent B drafts and handles Drive.</p>
+<div class="facts">
+<div class="fact"><b>$13</b><span class="mono soft">Total budget</span></div>
+<div class="fact"><b>$5</b><span class="mono soft">Cap per day</span></div>
+<div class="fact"><b>~23M</b><span class="mono soft">Cached tokens reread per day</span></div>
+<div class="fact gapf"><b>~$364</b><span class="mono soft">Est. per month, Opus as default</span></div>
+</div>
+</div>
+</section>
+
+<!-- 4 REREAD: signature. Scroll sets the reply number. -->
+<section class="act reread" id="reread" data-sc-act="pin" data-sc-span="2.6" aria-labelledby="rr-h">
+<div data-sc-stage class="rr">
+<div class="rr-head">
+<p class="mono eyebrow">The cost</p>
+<h2 id="rr-h" class="film">Old text is reread on every reply.</h2>
+<p class="lede">About 95% of the tokens were cache reads: old text sent again.</p>
+</div>
+<div class="rr-dots" id="dots" aria-hidden="true"></div>
+<div class="rr-read">
+<p class="say" id="say-out" aria-live="off">Reply <em>328</em> rereads the <em>327</em> before it.</p>
+<p class="mono soft key"><i class="k r"></i>Reread <i class="k n"></i>New · one thread, 41 × 8 = 328 messages</p>
+</div>
+</div>
+</section>
+
+
+<section class="ev" data-sc-act="flow" aria-labelledby="c-h">
+<div class="ev-in" data-sc-in data-sc-stagger="60">
+<p class="mono eyebrow">Cause and effect</p>
+<h2 id="c-h" class="film">Four causes, one volume.</h2>
+<p class="lede">Each one put old text in front of the model again.</p>
+<ul class="causes">
+<li><span class="mono id">C1</span><b>Threads never closed</b><span class="d">Longest Telegram thread, in messages</span><span class="n">328</span></li>
+<li><span class="mono id">C2</span><b>Late compression</b><span class="d">Old chat summarized only at this size, in tokens</span><span class="n">~500k</span></li>
+<li><span class="mono id">C3</span><b>Router skill on every call</b><span class="d">~21k tokens each time</span><span class="n">85KB</span></li>
+<li><span class="mono id">C4</span><b>Paid background review</b><span class="d">Runs per day</span><span class="n">~14x</span></li>
+</ul>
+</div>
+</section>
+
+<!-- 6 PRICE TAGS -->
+<section class="ev" data-sc-act="flow" aria-labelledby="p-h">
+<div class="ev-in" data-sc-in data-sc-stagger="60">
+<p class="mono eyebrow">Estimate</p>
+<h2 id="p-h" class="film">Same volume, three price tags.</h2>
+<p class="lede">Agent A at its measured daily volume, priced by model.</p>
+<ul class="bars" aria-label="Estimated monthly cost by model">
+<li style="--w:3.43%;--c:#69f2c4"><span class="nm">Qwen 3.8 Flash</span><span class="trk"><span class="fill"></span></span><span class="val">$17 to $25</span></li>
+<li style="--w:50%;--c:#b37157"><span class="nm">Claude Opus 5.5</span><span class="trk"><span class="fill"></span></span><span class="val">~$364</span></li>
+<li style="--w:100%;--c:#d01e98"><span class="nm">GPT-6.2 Astra</span><span class="trk"><span class="fill"></span></span><span class="val">~$728</span></li>
+</ul>
+<p class="note">Per month. Qwen 3.8 Flash is the running default. Claude Pro covers the Claude app. An agent calling Claude on its own is billed per token.</p>
+</div>
+</section>
+
+
+<section class="ev" data-sc-act="flow" aria-labelledby="a-h">
+<div class="ev-in" data-sc-in data-sc-stagger="60">
+<p class="mono eyebrow">Applied 2026-11-28</p>
+<h2 id="a-h" class="film">Six stages limit what the model reads.</h2>
+<p class="lede">Agent A, left to right, from message to answer.</p>
+<ol class="stages">
+<li><p class="mono tag">S1 · Intake</p><h3>Sessions</h3><p>Idle reset <b>8 hours</b>. <b>102</b> Telegram sessions rotated.</p></li>
+<li><p class="mono tag">S2 · Build</p><h3>Prompt</h3><p>Base prompt <b>40.5k to 19.8k</b> tokens. The 85 KB router loads for content tasks only.</p></li>
+<li><p class="mono tag">S3 · Trim</p><h3>Compression</h3><p>Starts at <b>48k</b> tokens. Idle chat compacts after <b>30 minutes</b>.</p></li>
+<li class="added"><p class="mono tag">S4 · Added</p><h3>RTK</h3><p>Version <b>1.2.1</b>. Compresses command output before the model reads it.</p></li>
+<li><p class="mono tag">S5 · Answer</p><h3>Model</h3><p>Default <b>Qwen 3.8 Flash</b>, reasoning <b>low</b>. Opus 5.5 for fresh sessions only.</p></li>
+<li><p class="mono tag">S6 · Helpers</p><h3>Side jobs</h3><p>Helpers on <b>gemini-2.5-flash-lite</b>. Background review <b>off</b>.</p></li>
+</ol>
+<p class="mono tag cloudtag">Agent B · Hermes Cloud · Nous Portal Plus</p>
+<ul class="cloudl">
+<li><b>Main and vision</b><span>Qwen 3.8 Flash</span></li>
+<li><b>10 helper jobs</b><span>DeepSeek V4.1 Flash 1017</span></li>
+<li><b>Limits</b><span>Compression at 48k tokens, background review off</span></li>
+<li><b>Specialists</b><span>Gemini 4 Carbon for fresh web and brand, Gemini 3.8 Flash for video review</span></li>
+</ul>
+</div>
+</section>
+
+
+<section class="ev" data-sc-act="flow" aria-labelledby="r-h">
+<div class="ev-in" data-sc-in data-sc-stagger="50">
+<p class="mono eyebrow">Results · Agent A</p>
+<h2 id="r-h" class="film">What changed, and how we know.</h2>
+<div class="rt">
+<div class="rw head"><span class="mono soft">Parameter</span><span class="mono soft">Before</span><span class="mono soft">After</span><span class="mono soft">Status</span></div>
+<div class="rw"><span class="p">Base prompt size</span><span class="b">40,529 tokens</span><span class="a">19,764 tokens</span><span class="s"><i class="pill m">Measured</i></span></div>
+<div class="rw"><span class="p">Command output, ls</span><span class="b">Raw</span><span class="a">81% fewer bytes with RTK</span><span class="s"><i class="pill m">Measured</i></span></div>
+<div class="rw"><span class="p">Compression starts</span><span class="b">~500k tokens</span><span class="a">48k tokens</span><span class="s"><i class="pill ap">Applied</i></span></div>
+<div class="rw"><span class="p">Idle chat</span><span class="b">Never compacted</span><span class="a">Compacts after 30 min</span><span class="s"><i class="pill ap">Applied</i></span></div>
+<div class="rw"><span class="p">Router skill, 85 KB</span><span class="b">Every call, ~21k tokens</span><span class="a">Content tasks only</span><span class="s"><i class="pill ap">Applied</i></span></div>
+<div class="rw"><span class="p">Telegram sessions</span><span class="b">102 open, longest 328 messages</span><span class="a">102 rotated, reset after 8 h idle</span><span class="s"><i class="pill ap">Applied</i></span></div>
+<div class="rw"><span class="p">Helper jobs</span><span class="b">gemini-2.5-flash</span><span class="a">gemini-2.5-flash-lite</span><span class="s"><i class="pill ap">Applied</i></span></div>
+<div class="rw"><span class="p">Background review</span><span class="b">~14x a day, paid</span><span class="a">Off</span><span class="s"><i class="pill ap">Applied</i></span></div>
+<div class="rw"><span class="p">Reasoning effort</span><span class="b">Unset</span><span class="a">Low</span><span class="s"><i class="pill ap">Applied</i></span></div>
+</div>
+<div class="costs">
+<div><span class="mono soft">Before, last 7 days</span><b>~$0.80/day</b><p>Qwen 3.8 Flash default.</p></div>
+<div class="proj"><span class="mono soft">Projected</span><b>$0.35 to $0.50/day</b><p>Estimate from the changes above.</p></div>
+<div><span class="mono soft">Measured · pending</span><b>To be added</b><p>Filled in after the 48-hour usage check.</p></div>
+</div>
+</div>
+</section>
+
+
+<section class="ev" data-sc-act="flow" aria-labelledby="t-h">
+<div class="ev-in" data-sc-in data-sc-stagger="60">
+<p class="mono eyebrow">Transfer</p>
+<h2 id="t-h" class="film">What a business gets.</h2>
+<p class="lede">The five steps I ran on my own agents, run on theirs.</p>
+<ol class="offer">
+<li><span class="mono id">01</span><b>Measure</b><span class="d">Tokens reread per day and what each call carries.</span></li>
+<li><span class="mono id">02</span><b>Assign</b><span class="d">One model per job, the expensive one only for hard work.</span></li>
+<li><span class="mono id">03</span><b>Trim</b><span class="d">Earlier compression, session rotation, skills on demand, compact command output.</span></li>
+<li><span class="mono id">04</span><b>Cap</b><span class="d">Daily and total spend limits.</span></li>
+<li><span class="mono id">05</span><b>Verify</b><span class="d">A measured result after 48 hours, against the projection.</span></li>
+</ol>
+<p class="mono tag rejtag">Tested and rejected</p>
+<ul class="rej">
+<li><b>Radium, Inworld, Factory, GPTProto</b><span>Not lower once caching was counted.</span></li>
+<li><b>Caveman-style skills</b><span>They shorten what the model writes. The cost sat in what it rereads.</span></li>
+</ul>
+</div>
+</section>
+
+</div></section>
+<script src="/contextmatters/cmsc.js"></script>
 </body>
 </html>
