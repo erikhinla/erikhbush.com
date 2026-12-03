@@ -76,7 +76,7 @@
 <section class="c4-sec c4-why">
 <div class="c4-why-copy">
 <h2 class="h2x">AI is fast.<br>AI can't read your mind.</h2>
-<p class="lede" id="whyline">The details that mattered stayed in your head. Add those three details and watch the answer change.</p>
+<p class="lede" id="whyline">Tap the button to add three details only you know. Watch the answer go from wrong to right.</p>
 <button class="btn c4-add" id="addctx" type="button" aria-pressed="false" data-haptic>Add what you know</button>
 </div>
 <div class="c4-chat" aria-live="polite">
@@ -165,7 +165,7 @@
   var add=document.getElementById('addctx'),chat=document.querySelector('.c4-chat'),ans=document.getElementById('ans'),why=document.getElementById('whyline');
   add.addEventListener('click',function(){var on=add.getAttribute('aria-pressed')!=='true';add.setAttribute('aria-pressed',on);chat.classList.toggle('on',on);buzz();
     ans.textContent=on?'Green Table, vegetarian menu, 6:30 pm. About $55.':'Steakhouse at 8 pm. $$$.';
-    why.textContent=on?'Same ask, three details added. Right answer, first try.':'The details that mattered stayed in your head. Add those three details and watch the answer change.';
+    why.textContent=on?'Add the details only you know: who it\'s for, the budget, the time. Get the right answer on the first try, with no back-and-forth.':'Tap the button to add three details only you know. Watch the answer go from wrong to right.';
     add.textContent=on?'Take it back out':'Add what you know';});
 })();
 </script>
