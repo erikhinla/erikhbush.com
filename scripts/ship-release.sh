@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # Ship this branch live on erikhbush.com as a new release, keeping the old one for rollback.
 # Run as root on the VPS:  curl -fsSL <raw url of this file> | bash -s <release-id> [branch]
-# The live folders are chattr-locked (immutable). The lock is lifted only on the
-# folders that need a new entry, only for this run, and put back on exit, even on failure.
+# The live folders are chattr-locked (immutable). This run checks and unlocks first,
+# prints every lock it lifts, and puts each one back on exit, even on failure.
 set -euo pipefail
 ID="${1:?release id}"
 BRANCH="${2:-claude/project-thread-p18359}"
@@ -10,26 +10,41 @@ ROOT=/srv/www/erikhbush
 RAW="https://raw.githubusercontent.com/erikhinla/erikhbush.com/$BRANCH"
 OLD=$(readlink -f "$ROOT/current")
 NEW="$ROOT/releases/$ID"
-[ -e "$NEW" ] && { echo "$NEW already exists"; exit 1; }
+locked() { lsattr -d "$1" 2>/dev/null | awk '{print $1}' | grep -q '[ia]'; }
+echo "lock check:"; lsattr -d "$ROOT" "$ROOT/releases" "$OLD" 2>/dev/null | sed 's/^/  /'
+[ -e "$NEW" ] && lsattr -d "$NEW" | sed 's/^/  /'
 
-locked() { lsattr -d "$1" 2>/dev/null | awk '{print $1}' | grep -q i; }
+# Unlock first: every folder this run writes to, plus a leftover copy of this release.
 RELOCK=()
-for d in "$ROOT" "$ROOT/releases"; do
-  if locked "$d"; then chattr -i "$d"; RELOCK+=("$d"); echo "unlocked for this run: $d"; fi
+for d in "$ROOT" "$ROOT/releases" "$OLD"; do
+  if locked "$d"; then chattr -i -a "$d"; RELOCK+=("$d"); echo "unlocked for this run: $d"; fi
 done
-OLD_LOCKED=0; locked "$OLD" && OLD_LOCKED=1
+OLD_LOCKED=0; printf '%s\n' "${RELOCK[@]:-}" | grep -qx "$OLD" && OLD_LOCKED=1
 restore() {
-  for d in "${RELOCK[@]:-}"; do [ -n "$d" ] && chattr +i "$d" && echo "locked again: $d"; done
+  for d in "${RELOCK[@]:-}"; do [ -n "$d" ] && [ -e "$d" ] && chattr +i "$d" && echo "locked again: $d"; done
+  return 0
 }
 trap restore EXIT
 
-# Hardlinked copy when the old files allow it; a full copy otherwise.
-if ! cp -al "$OLD" "$NEW" 2>/dev/null; then
+if [ -e "$NEW" ]; then
+  [ "$(readlink -f "$NEW")" = "$OLD" ] && { echo "$NEW is the live release already; pick a new release id"; exit 1; }
+  KEEP="$NEW.kept-$(date +%Y%m%d%H%M%S)"
+  mv "$NEW" "$KEEP"; echo "kept earlier copy of this release id as $KEEP (not deleted)"
+fi
+
+# Hardlinked copy, unless some live file is itself locked: a hardlink shares the
+# lock, so those files could not be replaced. Then a full copy (locks are not copied).
+LOCKED_FILES=$(lsattr -R "$OLD" 2>/dev/null | awk 'length($1) >= 10 && $1 ~ /^[-A-Za-z]+$/ && $1 ~ /[ia]/ {n++} END{print n+0}')
+echo "locked files inside the live release: $LOCKED_FILES"
+if [ "$LOCKED_FILES" = 0 ] && cp -al "$OLD" "$NEW" 2>/dev/null; then
+  echo "copy: hardlinked"
+else
   rm -rf "$NEW"
   NEED=$(du -sk "$OLD" | cut -f1); FREE=$(df -Pk "$ROOT/releases" | awk 'NR==2{print $4}')
   [ "$FREE" -gt $((NEED + 512000)) ] || { echo "not enough disk for a full copy: need ${NEED}K, free ${FREE}K (live untouched)"; exit 1; }
   cp -a "$OLD" "$NEW"
-  lsattr -R "$NEW" 2>/dev/null | awk '$1 ~ /i/ {print $2}' | while read -r p; do chattr -i "$p"; done
+  chattr -R -i -a "$NEW" 2>/dev/null || true
+  echo "copy: full"
 fi
 
 for f in MANIFEST.json agentic-era/ae.css agentic-era/aec.css agentic-era/aec.js agentic-era/aesc.css agentic-era/index.html agentic-era/sc/LICENSE.txt agentic-era/sc/scrollcraft.css agentic-era/sc/scrollcraft.js arrows.css benefit-track.css benefit-track.js benefit-track.json brainbodyreboot/index.html contextmatters/appendix.css contextmatters/cm-light.css contextmatters/cm3.css contextmatters/cmsc.css contextmatters/cmsc.js contextmatters/exhibits-data.js contextmatters/exhibits.js contextmatters/exhibits/index.html contextmatters/fonts/OFL-JetBrainsMono.txt contextmatters/index.html contextmatters/sysml-v2/index.html ddd.js experience.css experience.js hang.html home/home.css home/home.js index.html media.js method.js pages.css privacy.html promptingcircumstance/build-off-the-foundation/index.html promptingcircumstance/index.html promptingcircumstance/just-stay-silent/index.html promptingcircumstance/passing-notes/index.html promptingcircumstance/rss.xml promptingcircumstance/send-me-the-link/index.html question-notes.js questions.js reading.js robots.txt scan.html scrollcraft.css scrollcraft.js sitemap.xml story.css story.html story.js terms.html thestorm.html typeset.js ; do
