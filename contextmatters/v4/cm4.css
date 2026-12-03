@@ -76,3 +76,5 @@
 .c4-film video{aspect-ratio:1/1;max-height:46vh}
 .c4-moments,.c4-cards{grid-template-columns:1fr}
 }
+.c4-why .h2x{font-size:clamp(1.7rem,1.1rem + 1.7vw,2.5rem);max-width:none}
+.c4-add{border-color:var(--clear);color:var(--clear)}
