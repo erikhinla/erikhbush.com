@@ -57,8 +57,8 @@
 
 <!-- 2 MIRROR: SOUND FAMILIAR -->
 <section class="c4-sec c4-fam" id="familiar">
-<h2 class="h2x">Which of these happened this week?</h2>
-<p class="c4-q">What do you use AI tools for? Select all that apply.</p>
+<h2 class="h2x">What do you use AI tools for?</h2>
+<p class="c4-q">Select all that apply.</p>
 <div class="c4-chips" role="group" aria-label="What do you use AI tools for? Select all that apply.">
 <button type="button" aria-pressed="true" data-set="write">Writing, marketing</button>
 <button type="button" aria-pressed="false" data-set="design">Design, video</button>
@@ -67,24 +67,16 @@
 <button type="button" aria-pressed="false" data-set="life">Trips, meals, gifts</button>
 <button type="button" aria-pressed="false" data-set="all">Everything, plus arguing with it</button>
 </div>
-<p class="c4-q">Tap every one that happened.</p>
+<p class="c4-q">Tap any that happened this week.</p>
 <div class="c4-moments" id="moments"></div>
 <p class="c4-count" id="count" aria-live="polite"></p>
 </section>
 
-<!-- 3+4 UNDERSTAND + SOLVE -->
-<section class="c4-sec c4-why">
-<div class="c4-why-copy">
-<h2 class="h2x">AI is fast.<br>AI can't read your mind.</h2>
-<p class="lede" id="whyline">Three details only the asker knows are missing. Adding them turns the wrong answer into the right one.</p>
-<button class="btn c4-add" id="addctx" type="button" aria-pressed="false" data-haptic>Add what you know</button>
-</div>
-<div class="c4-chat" aria-live="polite">
-<p class="b me" id="ask">Plan dinner for Saturday.</p>
-<div class="notes" id="notes"><span>She's vegetarian</span><span>Budget $60</span><span>Sitter leaves at 9</span></div>
-<p class="b ai" id="ans">Steakhouse at 8 pm. $$$.</p>
-</div>
-</section>
+
+
+
+
+
 
 <!-- SOLVE -->
 <section class="c4-sec c4-moves">
@@ -98,18 +90,39 @@
 <p class="c4-pay">Result: less back-and-forth, less time and money wasted.</p>
 </section>
 
-<!-- TRANSFORM -->
+<!-- UNDERSTAND: SCENARIO -->
+<section class="c4-sec c4-why">
+<div class="c4-why-copy">
+<h2 class="h2x">AI is fast.<br>AI can't read minds.</h2>
+<p class="lede" id="whyline">&ldquo;Plan dinner for Saturday&rdquo; sounds clear. The vegetarian guest, the $60 budget and the sitter leaving at 9 stayed in the asker&rsquo;s head, so the answer misses all three.</p>
+<button class="btn c4-add" id="addctx" type="button" aria-pressed="false" data-haptic>Add the 3 missing details</button>
+</div>
+<div class="c4-chat" aria-live="polite">
+<p class="kick">Example: planning a dinner with AI</p>
+<p class="b me" id="ask">Plan dinner for Saturday.</p>
+<div class="notes" id="notes"><span>She's vegetarian</span><span>Budget $60</span><span>Sitter leaves at 9</span></div>
+<p class="b ai" id="ans">Steakhouse at 8 pm. $$$.</p>
+</div>
+</section>
+
+<!-- TRANSFORM: PEOPLE -->
 <section class="c4-sec c4-scan">
 <div>
-<h2 class="h2x">The same 3 steps work with people too.</h2>
-<p class="lede">Asking a coworker, a peer, a partner or even a child for something works the same way: goal, reason, limits. The result is what was asked for, with fewer arguments and less redoing. The free Fog Scan shows where unclear asks cost time each day.</p>
-<div class="c4-cta"><a class="btn btn--solid" href="/scan" data-haptic>Free Fog Scan</a><span>8 questions. No charge.</span></div>
+<h2 class="h2x">The same 3 steps to being understood work with people too.</h2>
+<p class="lede">A coworker, a peer, a partner or even a child needs the same three things: the goal, the reason and the limits. Clear asks get the right result, with fewer arguments and less redoing.</p>
 </div>
 <div class="c4-chat c4-text" aria-hidden="true">
 <p class="kick">Example: a text to a partner</p>
 <p class="b me">Dinner Saturday? Want to celebrate your new job. Somewhere quiet, home by 9.</p>
 <p class="b ai">Yes. Booking the place by the park.</p>
 </div>
+</section>
+
+<!-- CTA -->
+<section class="c4-sec c4-end">
+<h2 class="h2x h2s">Where do unclear asks cost time each day?</h2>
+<p class="lede">The free Digital Fog Scan finds them in 8 questions.</p>
+<div class="c4-cta"><a class="btn btn--solid" href="/scan" data-haptic>Free Fog Scan</a><span>8 questions. No charge.</span></div>
 </section>
 
 <!-- 6 GO DEEPER -->
@@ -156,18 +169,19 @@
   };
   var box=document.getElementById('moments'),count=document.getElementById('count'),chips=document.querySelectorAll('.c4-chips button');
   function picked(){var a=[];chips.forEach(function(c){if(c.getAttribute('aria-pressed')==='true')a.push(c.dataset.set);});return a;}
-  function draw(){var sets=picked(),list=[],max=sets.length>1?8:4;box.innerHTML='';
+  var on={};
+  function draw(){var sets=picked(),list=[],max=sets.length>1?8:4;box.querySelectorAll('.m').forEach(function(b){on[b.textContent]=b.getAttribute('aria-pressed')==='true';});box.innerHTML='';
     for(var i=0;i<4&&list.length<max;i++){sets.forEach(function(k){if(list.length<max)list.push(SETS[k][i]);});}
-    list.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='m';b.setAttribute('aria-pressed','false');b.textContent=t;b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);buzz();tally();});box.appendChild(b);});tally();}
+    list.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='m';b.setAttribute('aria-pressed',on[t]?'true':'false');b.textContent=t;b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);buzz();tally();});box.appendChild(b);});tally();}
   function tally(){var all=box.querySelectorAll('.m').length,n=box.querySelectorAll('[aria-pressed="true"]').length;count.innerHTML=n?'<b>'+n+' of '+all+' this week.</b> The Digital Fog Scan shows where they start. <a href="/scan?via=cm_'+picked().join('-')+'">Run the scan</a>':'';}
   chips.forEach(function(c){c.addEventListener('click',function(){var on=c.getAttribute('aria-pressed')!=='true';if(!on&&picked().length===1)return;c.setAttribute('aria-pressed',on);buzz();draw();});});
   draw();
 
-  var add=document.getElementById('addctx'),chat=document.querySelector('.c4-chat'),ans=document.getElementById('ans'),why=document.getElementById('whyline');
+  var add=document.getElementById('addctx'),chat=document.querySelector('.c4-why .c4-chat'),ans=document.getElementById('ans'),why=document.getElementById('whyline');
   add.addEventListener('click',function(){var on=add.getAttribute('aria-pressed')!=='true';add.setAttribute('aria-pressed',on);chat.classList.toggle('on',on);buzz();
     ans.textContent=on?'Green Table, vegetarian menu, 6:30 pm. About $55.':'Steakhouse at 8 pm. $$$.';
-    why.textContent=on?'Same ask, now with who it\'s for, the budget and the time. The right answer comes back the first time, with no back-and-forth.':'Three details only the asker knows are missing. Adding them turns the wrong answer into the right one.';
-    add.textContent=on?'Take it back out':'Add what you know';});
+    why.innerHTML=on?'Same request with the 3 details added: a vegetarian guest, under $60, home by 9. The answer fits on the first try.':'&ldquo;Plan dinner for Saturday&rdquo; sounds clear. The vegetarian guest, the $60 budget and the sitter leaving at 9 stayed in the asker&rsquo;s head, so the answer misses all three.';
+    add.textContent=on?'Show the original request':'Add the 3 missing details';});
 })();
 </script>
 </body>
