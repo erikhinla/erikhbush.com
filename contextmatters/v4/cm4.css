@@ -86,3 +86,7 @@
 @media (max-width:860px){.c4-three{grid-template-columns:1fr}}
 .c4-text .kick{margin:0 0 .2rem}
 @media (max-width:600px){.c4-chips{gap:8px}.c4-chips button{font-size:.86rem;padding:.5rem .85rem}}
+.c4-moves .lede{margin-top:.8rem}
+.c4-three em{font-style:normal;font-size:.92rem;color:var(--soft);border-left:2px solid var(--line);padding-left:.6rem;margin-top:.2rem}
+.c4-three strong{font-size:.95rem;color:var(--clear);margin-top:.3rem}
+.c4-pay{margin:1.2rem 0 0;font-size:1.1rem;font-weight:600;color:var(--ink)}
