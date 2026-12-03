@@ -26,9 +26,9 @@
 .h2x{margin:0;font-family:var(--sc-font-display);font-weight:700;letter-spacing:-.04em;line-height:1.02;font-size:clamp(1.8rem,1.2rem + 2vw,3rem);text-wrap:balance;max-width:22ch}
 .h2s{font-size:clamp(1.4rem,1.1rem + 1vw,2rem)}
 .c4-q{margin:1.6rem 0 .7rem;font-family:var(--sc-font-mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
-.c4-chips{display:flex;flex-wrap:wrap;gap:10px}
+.c4-chips{display:flex;flex-wrap:wrap;gap:8px}
 .c4-chips button,.c4-moments .m{font:inherit;cursor:pointer;color:var(--ink);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .15s,background-color .2s,border-color .2s}
-.c4-chips button{border-radius:999px;padding:.6rem 1.05rem;font-weight:600;font-size:.95rem}
+.c4-chips button{border-radius:999px;padding:.55rem .9rem;font-weight:600;font-size:.9rem;white-space:nowrap}
 .c4-chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .c4-moments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .c4-moments .m{text-align:left;border-radius:14px;padding:1rem 1.1rem 1rem 3rem;font-size:1rem;line-height:1.4;position:relative}
