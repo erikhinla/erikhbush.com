@@ -1,141 +1,1173 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Context Matters · erik h bush</title>
-<meta name="description" content="Files get handed off. Reasons get left behind. One project, five handoffs, shown two ways. From erik h bush.">
-<meta name="theme-color" content="#f3f3f1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0e0f0f" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141516%27/%3E%3C/svg%3E">
-<script>try{var t=localStorage.getItem('ehb-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,400&display=swap">
-<link rel="stylesheet" href="/agentic-era/sc/scrollcraft.css">
-<link rel="stylesheet" href="/home/home.css">
-<link rel="stylesheet" href="/contextmatters/cm3.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Context Matters · erik h bush</title>
+  <meta name="description" content="Be understood the first time, by people and by AI. Goal, reason, and limits clear context for both. From erik h bush." />
+  <meta name="theme-color" content="#f3f3f1" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0e0f0f" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141516%27/%3E%3C/svg%3E" />
+  <script>try{var t=localStorage.getItem('ehb-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f3f1;
+      --surface: #fafaf8;
+      --surface-recessed: #eaeae6;
+      --text: #141516;
+      --soft-text: #5d6064;
+      --faint-text: #75787c;
+      --clay: #a8603f;
+      --clay-text: #fafaf8;
+      --clear: #1f7a62;
+      --clear-tint: rgba(31, 122, 98, 0.06);
+      --fog: #6d7378;
+      --fog-tint: rgba(109, 115, 120, 0.08);
+      --line: rgba(20, 21, 22, 0.12);
+      --line-strong: rgba(20, 21, 22, 0.22);
+      --header-bg: rgba(243, 243, 241, 0.88);
+      --font-sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      --radius: 10px;
+      --header-h: 60px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0e0f0f;
+      --surface: #161718;
+      --surface-recessed: #121314;
+      --text: #f2f1ee;
+      --soft-text: #a9abae;
+      --faint-text: #8c8f93;
+      --clay: #d08a66;
+      --clay-text: #0e0f0f;
+      --clear: #5fd3ae;
+      --clear-tint: rgba(95, 211, 174, 0.08);
+      --fog: #9aa0a6;
+      --fog-tint: rgba(154, 160, 166, 0.08);
+      --line: rgba(255, 255, 255, 0.11);
+      --line-strong: rgba(255, 255, 255, 0.22);
+      --header-bg: rgba(14, 15, 15, 0.88);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--clay);
+      outline-offset: 2px;
+    }
+
+    /* Sticky Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      max-width: 780px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      display: block;
+      width: 40px;
+      height: 22px;
+      background: var(--text);
+      -webkit-mask: url(/home/ehb.png) center/contain no-repeat;
+      mask: url(/home/ehb.png) center/contain no-repeat;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.85rem;
+      color: var(--soft-text);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .theme-toggle {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.92);
+    }
+
+    .theme-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--clay);
+    }
+
+    /* Main Container & Section Rhythm */
+    main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 40px 0;
+      scroll-margin-top: calc(var(--header-h) + 20px);
+    }
+
+    section + section {
+      border-top: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--faint-text);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(2.15rem, 7.5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      color: var(--text);
+    }
+
+    h2 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.5rem, 5vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    h1, h2 {
+      text-wrap: balance;
+    }
+
+    .subhead {
+      margin-top: 16px;
+      font-size: clamp(1.02rem, 2.8vw, 1.18rem);
+      line-height: 1.48;
+      color: var(--soft-text);
+      max-width: 54ch;
+    }
+
+    .subhead strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* 1. Hero */
+    .hero {
+      padding-top: 36px;
+      padding-bottom: 36px;
+    }
+
+    .hero-line-2 {
+      display: block;
+      margin-top: 4px;
+      color: var(--soft-text);
+    }
+
+    /* 2. Three Parts Hairline Grid (Interactive) */
+    .parts-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .part-card {
+      background: var(--surface);
+      padding: 16px 18px;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 32px 1fr auto;
+      align-items: start;
+      gap: 12px;
+      transition: background 0.18s ease;
+    }
+
+    .part-card:hover {
+      background: var(--surface-recessed);
+    }
+
+    .part-card:active {
+      background: var(--clear-tint);
+    }
+
+    .part-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--clear);
+      padding-top: 3px;
+    }
+
+    .part-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .part-desc {
+      margin-top: 2px;
+      font-size: 0.9rem;
+      color: var(--soft-text);
+      line-height: 1.4;
+    }
+
+    .part-hint {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--faint-text);
+      padding-top: 4px;
+      white-space: nowrap;
+    }
+
+    /* 3. Interactive Proof Simulator */
+    .sim-controls {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .segmented {
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 1fr;
+      background: var(--surface-recessed);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      border-radius: 6px;
+      color: var(--soft-text);
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:active {
+      transform: scale(0.97);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    .seg-btn[data-state="clear"][aria-pressed="true"] {
+      background: var(--clear);
+      color: #0e0f0f;
+      font-weight: 600;
+    }
+
+    /* Clarity Meter */
+    .meter-row {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .meter-label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint-text);
+      white-space: nowrap;
+    }
+
+    .meter-track {
+      flex: 1;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--line);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 18%;
+      background: var(--fog);
+      border-radius: 999px;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+    }
+
+    .sim-stage[data-mode="clear"] .meter-fill {
+      width: 100%;
+      background: var(--clear);
+    }
+
+    .meter-val {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--fog);
+      min-width: 72px;
+      text-align: right;
+    }
+
+    .sim-stage[data-mode="clear"] .meter-val {
+      color: var(--clear);
+    }
+
+    /* Simulator Card */
+    .sim-card {
+      margin-top: 12px;
+      border-radius: var(--radius);
+      padding: 18px;
+      background: var(--surface-recessed);
+      border: 1px dashed var(--fog);
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+
+    .sim-stage[data-mode="clear"] .sim-card {
+      background: var(--surface);
+      border: 1.5px solid var(--clear);
+      box-shadow: inset 0 0 0 1000px var(--clear-tint);
+    }
+
+    .sim-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--fog);
+    }
+
+    .sim-stage[data-mode="clear"] .status-badge {
+      color: var(--clear);
+    }
+
+    .ask-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .ask-vague {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .ask-structured {
+      display: grid;
+      gap: 10px;
+    }
+
+    .ask-row {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 10px;
+      align-items: baseline;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: background 0.25s ease;
+    }
+
+    .ask-row.is-highlighted {
+      background: var(--clear-tint);
+      outline: 1px solid var(--clear);
+    }
+
+    .ask-tag {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--clear);
+    }
+
+    .ask-val {
+      font-size: 0.94rem;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .result-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px dashed var(--line-strong);
+      background: var(--fog-tint);
+    }
+
+    .sim-stage[data-mode="clear"] .result-box {
+      border: 1px solid var(--clear);
+      background: var(--bg);
+    }
+
+    .result-label {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint-text);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .result-text {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--soft-text);
+      filter: blur(0.4px);
+      transition: filter 0.25s ease, color 0.25s ease;
+    }
+
+    .result-box:hover .result-text,
+    .sim-stage[data-mode="clear"] .result-text {
+      filter: blur(0);
+      color: var(--text);
+    }
+
+    .sim-caption {
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--faint-text);
+    }
+
+    /* 4. Compact Outcome Strip */
+    .outcome-strip {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .outcome-item {
+      background: var(--surface);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .outcome-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .outcome-desc {
+      font-size: 0.88rem;
+      color: var(--soft-text);
+    }
+
+    /* 5. Compact Game Emblem + 3-Chip Micro-Demo & Primary CTA */
+    .game-emblem {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius);
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .game-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .game-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .game-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      border: 1.5px solid var(--clear);
+      background: var(--clear-tint);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--clear);
+    }
+
+    .game-title {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .game-badge {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      color: var(--soft-text);
+    }
+
+    .game-prompt {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--soft-text);
+    }
+
+    .chip-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .game-chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 7px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+      color: var(--text);
+      transition: transform 0.14s ease, opacity 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .game-chip:active {
+      transform: scale(0.95);
+    }
+
+    .game-chip[data-kind="clear"].is-picked {
+      border-color: var(--clear);
+      background: var(--clear-tint);
+      color: var(--clear);
+    }
+
+    .game-chip[data-kind="fog"] {
+      border-style: dashed;
+      color: var(--soft-text);
+    }
+
+    .game-chip[data-kind="fog"].is-dismissed {
+      opacity: 0.32;
+      text-decoration: line-through;
+    }
+
+    .game-feedback {
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--clear);
+      min-height: 1.2em;
+    }
+
+    /* Primary CTA Block */
+    .cta-block {
+      margin-top: 28px;
+    }
+
+    .cta-actions {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 8px;
+      background: var(--clay);
+      color: var(--clay-text);
+      font-weight: 600;
+      font-size: 0.94rem;
+      letter-spacing: -0.01em;
+      transition: opacity 0.18s ease, transform 0.12s ease;
+    }
+
+    .cta-btn:hover {
+      opacity: 0.92;
+    }
+
+    .cta-btn:active {
+      transform: scale(0.97);
+    }
+
+    .cta-note {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--faint-text);
+    }
+
+    /* Related Links */
+    .related-list {
+      margin-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .related-link {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      transition: color 0.15s ease;
+    }
+
+    .related-link:hover .related-title {
+      color: var(--clay);
+    }
+
+    .related-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .related-desc {
+      font-size: 0.86rem;
+      color: var(--soft-text);
+      margin-top: 2px;
+    }
+
+    .related-arrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--faint-text);
+    }
+
+    /* 6. Clean 2-Column Mobile Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      margin-top: 16px;
+      padding: 28px 0 40px;
+    }
+
+    .footer-inner {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 24px;
+      list-style: none;
+    }
+
+    .footer-grid a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--faint-text);
+      transition: color 0.15s ease;
+    }
+
+    .footer-grid a:hover {
+      color: var(--text);
+    }
+
+    @media (min-width: 640px) {
+      .nav-links {
+        display: flex;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .parts-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .part-card {
+        grid-template-columns: 1fr;
+        gap: 6px;
+        padding: 20px;
+      }
+
+      .part-hint {
+        margin-top: 8px;
+      }
+
+      .outcome-strip {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(3, auto);
+        justify-content: start;
+        gap: 12px 32px;
+      }
+    }
+  </style>
+<script src="/typeset.js" defer></script>
 </head>
 <body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="/" class="brand" aria-label="erik h bush, home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>erik h bush</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/contextmatters/" aria-current="page">Context matters</a>
+        <a href="/#scan">Free scan</a>
+        <a href="/#think">Frameworks</a>
+        <a href="/#work">Builds</a>
+        <a href="/#story">My story</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark mode">
+        <span class="theme-dot"></span>
+      </button>
+    </div>
+  </header>
 
-<header class="nav">
-<button class="ehb-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-haptic><i class="ehb" aria-hidden="true"></i></button>
-<a class="mark" href="/" aria-label="erik h bush, home">erik h bush</a>
-<nav class="line" id="menu" aria-label="Site">
-<span class="line-grow" aria-hidden="true"></span>
-<a href="/#fog">Fog</a>
-<a href="/#scan">Free scan</a>
-<a href="/#think">Frameworks</a>
-<a href="/#work">Builds</a>
-<a href="/#story">My story</a>
-<a href="/#contact">Contact</a>
-<span class="line-dot" aria-hidden="true"></span>
-</nav>
-<button class="theme" type="button" aria-label="Switch to dark mode" data-haptic><span class="sun" aria-hidden="true"></span></button>
-</header>
+  <main>
+    <!-- 1. HERO -->
+    <section class="hero" id="top">
+      <span class="eyebrow">Context Matters</span>
+      <h1>
+        Be understood the first time.
+        <span class="hero-line-2">By people. By AI.</span>
+      </h1>
+      <p class="subhead">
+        Both guess when context is missing. <strong>Goal, reason, and limits</strong> clear it for both.
+      </p>
+    </section>
 
-<main id="main">
+    <!-- 2. THE THREE PARTS -->
+    <section id="three-parts">
+      <span class="eyebrow">How</span>
+      <h2>Three parts make context clear.</h2>
+      <div class="parts-grid">
+        <button type="button" class="part-card" data-jump="goal">
+          <span class="part-num">01</span>
+          <div>
+            <div class="part-title">Goal</div>
+            <p class="part-desc">What done looks like. What should exist at the end?</p>
+          </div>
+          <span class="part-hint">See it &darr;</span>
+        </button>
+        <button type="button" class="part-card" data-jump="reason">
+          <span class="part-num">02</span>
+          <div>
+            <div class="part-title">Reason</div>
+            <p class="part-desc">Why it matters. Who is it for? Why now?</p>
+          </div>
+          <span class="part-hint">See it &darr;</span>
+        </button>
+        <button type="button" class="part-card" data-jump="limits">
+          <span class="part-num">03</span>
+          <div>
+            <div class="part-title">Limits</div>
+            <p class="part-desc">What it can't be. Budget, time, must-nots.</p>
+          </div>
+          <span class="part-hint">See it &darr;</span>
+        </button>
+      </div>
+    </section>
 
-<!-- HERO -->
-<section class="cm-hero">
-<div class="cm-hero-copy">
-<p class="kick">Context Matters</p>
-<h1 class="h">Files get handed off. Reasons get left behind.</h1>
-<p class="lede">Lost context wastes time and money, for people and for AI tools.</p>
-</div>
-<figure class="hero-film">
-<video autoplay muted loop playsinline poster="/home/erik-portrait.jpg" aria-hidden="true"><source src="/home/erik-portrait.webm" type="video/webm"><source src="/home/erik-portrait.mp4" type="video/mp4"></video>
-<figcaption>I run my own projects this way.</figcaption>
-</figure>
-</section>
+    <!-- 3. THE PROOF SIMULATOR -->
+    <section id="proof">
+      <span class="eyebrow">What it looks like</span>
+      <h2>Same ask. Two ways.</h2>
+      <p class="subhead">AI and people read an ask the same way: through the context they already hold.</p>
 
-<!-- FIVE HANDOFFS -->
-<section class="cm-steps">
-<h2 class="h">One project, five handoffs.</h2>
-<p class="lede">Same campaign, two ways.</p>
-<div class="cm-labels" aria-hidden="true"><span></span><span>CONTEXT IN HEADS</span><span>CONTEXT WITH THE WORK</span></div>
+      <div class="sim-stage" id="simStage" data-mode="unclear" data-audience="ai">
+        <div class="sim-controls">
+          <div class="segmented" role="group" aria-label="Context state">
+            <button type="button" class="seg-btn" data-state="unclear" aria-pressed="true">Unclear // Fog</button>
+            <button type="button" class="seg-btn" data-state="clear" aria-pressed="false">Clear // 3 Parts</button>
+          </div>
+          <div class="segmented" role="group" aria-label="Audience">
+            <button type="button" class="seg-btn" data-aud="ai" aria-pressed="true">To an AI</button>
+            <button type="button" class="seg-btn" data-aud="friend" aria-pressed="false">To a friend</button>
+          </div>
+        </div>
 
-<div class="cm-row" data-fade>
-<span class="cm-step"><i>01</i>Brief</span>
-<div class="cm-cards">
-<div class="cm-card cm-off"><span class="cm-col">CONTEXT IN HEADS</span><p>Brief sits in a folder. Each person reads it once, then works from memory.</p></div>
-<div class="cm-card cm-on"><span class="cm-col">CONTEXT WITH THE WORK</span><p>Brief is one shared page. People and AI tools read it first.</p></div>
-</div>
-</div>
+        <div class="meter-row">
+          <span class="meter-label">Signal</span>
+          <div class="meter-track"><div class="meter-fill"></div></div>
+          <span class="meter-val" id="meterVal">18% FOG</span>
+        </div>
 
-<div class="cm-row" data-fade>
-<span class="cm-step"><i>02</i>Make</span>
-<div class="cm-cards">
-<div class="cm-card cm-off"><span class="cm-col">CONTEXT IN HEADS</span><p>Art director designs on a laptop. File holds pixels. Reasons stay in one head.</p></div>
-<div class="cm-card cm-on"><span class="cm-col">CONTEXT WITH THE WORK</span><p>Each decision lands on the shared page as it's made.</p></div>
-</div>
-</div>
+        <div class="sim-card">
+          <div class="sim-card-head">
+            <span class="status-badge" id="statusBadge">UNCLEAR // FOG &middot; TO AN AI TOOL</span>
+          </div>
+          <div class="ask-box" id="askBox"></div>
+          <div class="result-box">
+            <span class="result-label">What you get back</span>
+            <p class="result-text" id="resultText"></p>
+          </div>
+        </div>
+        <p class="sim-caption">Same three parts. Same result on both sides.</p>
+      </div>
+    </section>
 
-<div class="cm-row" data-fade>
-<span class="cm-step"><i>03</i>Handoff</span>
-<div class="cm-cards">
-<div class="cm-card cm-off"><span class="cm-col">CONTEXT IN HEADS</span><p>Flat file gets exported. Layers, options and reasons stay behind. AI tools get the file, not the reasons.</p></div>
-<div class="cm-card cm-on"><span class="cm-col">CONTEXT WITH THE WORK</span><p>File and its decisions travel together. Next person or AI tool starts with full context.</p></div>
-</div>
-</div>
+    <!-- 4. THE OUTCOME -->
+    <section id="outcome">
+      <span class="eyebrow">What changes</span>
+      <div class="outcome-strip">
+        <div class="outcome-item">
+          <div class="outcome-title">Heard.</div>
+          <p class="outcome-desc">Your point lands on the first try.</p>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-title">Fewer redos.</div>
+          <p class="outcome-desc">The right result on the first ask.</p>
+        </div>
+        <div class="outcome-item">
+          <div class="outcome-title">Less friction.</div>
+          <p class="outcome-desc">No guessing at what was meant.</p>
+        </div>
+      </div>
+    </section>
 
-<div class="cm-row" data-fade>
-<span class="cm-step"><i>04</i>Review</span>
-<div class="cm-cards">
-<div class="cm-card cm-off"><span class="cm-col">CONTEXT IN HEADS</span><p>Review sees the file, not the reasons. Someone retells the brief.</p></div>
-<div class="cm-card cm-on"><span class="cm-col">CONTEXT WITH THE WORK</span><p>Review sees the work and why it looks that way. Nobody retells the brief.</p></div>
-</div>
-</div>
+    <!-- 5. GAME EMBLEM + PRIMARY CTA -->
+    <section id="next">
+      <div class="game-emblem">
+        <div class="game-top">
+          <div class="game-lockup">
+            <span class="game-icon">CC</span>
+            <span class="game-title">Clear Context</span>
+          </div>
+          <span class="game-badge">Game &middot; Coming soon</span>
+        </div>
+        <p class="game-prompt">Tap to keep clear context and dismiss the fog:</p>
+        <div class="chip-row" id="chipRow">
+          <button type="button" class="game-chip" data-kind="clear">+ Goal: PM Role</button>
+          <button type="button" class="game-chip" data-kind="fog">~ "Make it pop"</button>
+          <button type="button" class="game-chip" data-kind="clear">+ Limit: 1 Page</button>
+        </div>
+        <p class="game-feedback" id="gameFeedback" aria-live="polite"></p>
+      </div>
 
-<div class="cm-row" data-fade>
-<span class="cm-step"><i>05</i>Update</span>
-<div class="cm-cards">
-<div class="cm-card cm-off"><span class="cm-col">CONTEXT IN HEADS</span><p>Changes land in the file, not the brief. Next handoff starts from an older copy.</p></div>
-<div class="cm-card cm-on"><span class="cm-col">CONTEXT WITH THE WORK</span><p>Changes land on the shared page. Next handoff starts current.</p></div>
-</div>
-</div>
-</section>
+      <div class="cta-block">
+        <h2>Where does context get lost in a day?</h2>
+        <p class="subhead">Digital Fog Scan finds the spots. Daily Friction Check clears one at a time.</p>
+        <div class="cta-actions">
+          <a href="/scan" class="cta-btn">Run the Fog Scan</a>
+          <span class="cta-note">8 questions. No charge.</span>
+        </div>
+      </div>
 
-<!-- FOG SCAN ASK -->
-<section class="cm-ask">
-<h2 class="h">Where does context get lost in your day?</h2>
-<p class="lede">Digital Fog Scan shows where fog sits. Daily Friction Check clears one spot at a time.</p>
-<a class="btn btn--solid" href="/scan" data-haptic>Run the Fog Scan</a>
-<p class="cm-fine">8 questions. No charge.</p>
-<p class="cm-links"><a href="/contextmatters/sysml-v2/">Model behind this page</a> &nbsp;·&nbsp; <a href="/contextmatters/exhibits/">Decks and films</a></p>
-</section>
+      <div class="related-list">
+        <a href="/promptingcircumstance" class="related-link">
+          <div>
+            <div class="related-title">Prompting Circumstance</div>
+            <div class="related-desc">How AI solves problems, and what that does to people.</div>
+          </div>
+          <span class="related-arrow">&rarr;</span>
+        </a>
+        <a href="/contextmatters/exhibits/" class="related-link">
+          <div>
+            <div class="related-title">Decks and films</div>
+            <div class="related-desc">Short slides and films on clear asks.</div>
+          </div>
+          <span class="related-arrow">&rarr;</span>
+        </a>
+        <a href="/contextmatters/sysml-v2/" class="related-link">
+          <div>
+            <div class="related-title">Context model</div>
+            <div class="related-desc">The whole system as one model any AI tool can read.</div>
+          </div>
+          <span class="related-arrow">&rarr;</span>
+        </a>
+      </div>
+    </section>
+  </main>
 
-<!-- OTHER SIDE -->
-<section class="cm-sides">
-<article class="pair">
-<p class="kick">Other side</p>
-<a href="/promptingcircumstance" data-haptic><b>Prompting Circumstance</b><span>How AI solves problems, and what that does to people.</span></a>
-</article>
-</section>
+  <!-- 6. CLEAN 2-COLUMN MOBILE FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <ul class="footer-grid">
+        <li><a href="/scan">Digital Fog Scan</a></li>
+        <li><a href="/story">Story</a></li>
+        <li><a href="/promptingcircumstance">Prompting Circumstance</a></li>
+        <li><a href="/contextmatters">Context Matters</a></li>
+        <li><a href="/brainbodyreboot">Body &amp; Brain Reboot</a></li>
+        <li><a href="/thestorm">The Storm</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="https://www.linkedin.com/in/erik-h-bush/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
 
-</main>
+  <script>
+    (function () {
+      const haptic = (ms = 8) => {
+        if (navigator.vibrate) navigator.vibrate(ms);
+      };
 
-<footer class="foot">
-<a href="/scan">Digital Fog Scan</a>
-<a href="/story">Story</a>
-<a href="/promptingcircumstance">Prompting Circumstance</a>
-<a href="/contextmatters">Context Matters</a>
-<a href="/brainbodyreboot">Body &amp; Brain Reboot</a>
-<a href="/thestorm">The Storm</a>
-<a href="/privacy">Privacy</a>
-<a href="/terms">Terms</a>
-<a href="https://www.linkedin.com/in/erik-h-bush/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-</footer>
+      // Theme toggle
+      const themeBtn = document.getElementById("themeToggle");
+      const root = document.documentElement;
+      const labelTheme = () =>
+        themeBtn.setAttribute("aria-label", root.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+      labelTheme();
+      themeBtn.addEventListener("click", () => {
+        haptic(8);
+        root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+        try { localStorage.setItem("ehb-theme", root.dataset.theme); } catch (e) {}
+        labelTheme();
+      });
 
-<script>
-(function(){
-  var root=document.documentElement,nav=document.querySelector('.nav'),btn=document.querySelector('.ehb-btn'),line=document.getElementById('menu');
-  if(btn&&line){btn.addEventListener('click',function(){var o=!nav.classList.contains('menu-open');nav.classList.toggle('menu-open',o);btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Close menu':'Open menu');});line.addEventListener('click',function(e){if(e.target.closest('a')){nav.classList.remove('menu-open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu');}});}
-  var tb=document.querySelector('.theme');
-  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
-  function label(){if(tb)tb.setAttribute('aria-label',isDark()?'Switch to light mode':'Switch to dark mode');}
-  if(tb){label();tb.addEventListener('click',function(){var n=isDark()?'light':'dark';root.setAttribute('data-theme',n);try{localStorage.setItem('ehb-theme',n);}catch(e){}label();});}
-  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12});document.querySelectorAll('[data-fade]').forEach(function(el){io.observe(el);});}
-})();
-</script>
+      // Simulator data
+      const data = {
+        unclear: {
+          ai: {
+            badge: "UNCLEAR // FOG · TO AN AI TOOL",
+            ask: "Make my resume better.",
+            result: "Polished wording. Same resume."
+          },
+          friend: {
+            badge: "UNCLEAR // FOG · TO A FRIEND",
+            ask: "Can you look at my resume?",
+            result: "Fixed two typos. Looks good!"
+          }
+        },
+        clear: {
+          ai: {
+            badge: "CLEAR // 3 PARTS · TO AN AI TOOL",
+            parts: {
+              goal: "A resume that gets interviews for project manager roles.",
+              reason: "Switching from retail; hiring managers skim fast.",
+              limits: "One page. Real job titles. No buzzwords."
+            },
+            result: "Store wins rewritten as projects with results. One page."
+          },
+          friend: {
+            badge: "CLEAR // 3 PARTS · TO A FRIEND",
+            parts: {
+              goal: "Interviews for project manager roles.",
+              reason: "Leaving retail; this resume gets skipped.",
+              limits: "One page, nothing made up."
+            },
+            result: "Lead with the store remodel. That was a project."
+          }
+        }
+      };
+
+      const stage = document.getElementById("simStage");
+      const askBox = document.getElementById("askBox");
+      const resultText = document.getElementById("resultText");
+      const statusBadge = document.getElementById("statusBadge");
+      const meterVal = document.getElementById("meterVal");
+
+      let currentMode = "unclear";
+      let currentAud = "ai";
+      let highlightKey = null;
+
+      function renderSim() {
+        stage.dataset.mode = currentMode;
+        stage.dataset.audience = currentAud;
+        meterVal.textContent = currentMode === "clear" ? "100% CLEAR" : "18% FOG";
+
+        document.querySelectorAll("[data-state]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.state === currentMode));
+        });
+        document.querySelectorAll("[data-aud]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.aud === currentAud));
+        });
+
+        const entry = data[currentMode][currentAud];
+        statusBadge.textContent = entry.badge;
+        resultText.textContent = entry.result;
+
+        if (currentMode === "unclear") {
+          askBox.innerHTML = `<p class="ask-vague">${entry.ask}</p>`;
+        } else {
+          askBox.innerHTML = `
+            <div class="ask-structured">
+              ${["goal", "reason", "limits"]
+                .map(
+                  (key) => `
+                <div class="ask-row ${highlightKey === key ? "is-highlighted" : ""}">
+                  <span class="ask-tag">${key}</span>
+                  <span class="ask-val">${entry.parts[key]}</span>
+                </div>`
+                )
+                .join("")}
+            </div>`;
+        }
+      }
+
+      document.querySelectorAll("[data-state]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          haptic(10);
+          currentMode = btn.dataset.state;
+          highlightKey = null;
+          renderSim();
+        });
+      });
+
+      document.querySelectorAll("[data-aud]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          haptic(8);
+          currentAud = btn.dataset.aud;
+          renderSim();
+        });
+      });
+
+      // Framework card -> jump & highlight in simulator
+      document.querySelectorAll("[data-jump]").forEach((card) => {
+        card.addEventListener("click", () => {
+          haptic(12);
+          currentMode = "clear";
+          highlightKey = card.dataset.jump;
+          renderSim();
+          document.getElementById("proof").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // 3-chip Clear Context micro-demo
+      const chips = document.querySelectorAll(".game-chip");
+      const feedback = document.getElementById("gameFeedback");
+      chips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          haptic(10);
+          if (chip.dataset.kind === "clear") {
+            chip.classList.toggle("is-picked");
+          } else {
+            chip.classList.toggle("is-dismissed");
+          }
+          const clearPicked = document.querySelectorAll('.game-chip[data-kind="clear"].is-picked').length;
+          const fogDismissed = document.querySelectorAll('.game-chip[data-kind="fog"].is-dismissed').length;
+          if (clearPicked === 2 && fogDismissed === 1) {
+            feedback.textContent = "Fog cleared. Full game playable here soon.";
+          } else {
+            feedback.textContent = `${clearPicked}/2 clear kept · ${fogDismissed}/1 fog dismissed`;
+          }
+        });
+      });
+
+      renderSim();
+    })();
+  </script>
 </body>
 </html>
