@@ -49,4 +49,8 @@ for u in / /scan /story /contextmatters/ /contextmatters/exhibits/ /contextmatte
 done
 printf 'fog links on home: %s\n' "$(curl -s https://erikhbush.com/ | grep -c '#fog' || true)"
 printf 'new headline: %s\n' "$(curl -s https://erikhbush.com/agentic-era/ | grep -c 'Context shifts at every handoff' || true)"
-echo "ROLLBACK: chattr -i $ROOT; ln -sfn $OLD $ROOT/current; chattr +i $ROOT"
+if locked "$ROOT" || printf '%s\n' "${RELOCK[@]:-}" | grep -qx "$ROOT"; then
+  echo "ROLLBACK: chattr -i $ROOT; ln -sfn $OLD $ROOT/current; chattr +i $ROOT"
+else
+  echo "ROLLBACK: ln -sfn $OLD $ROOT/current"
+fi
