@@ -29,7 +29,7 @@
 .c4-chips{display:flex;flex-wrap:wrap;gap:10px}
 .c4-chips button,.c4-moments .m{font:inherit;cursor:pointer;color:var(--ink);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .15s,background-color .2s,border-color .2s}
 .c4-chips button{border-radius:999px;padding:.6rem 1.05rem;font-weight:600;font-size:.95rem}
-.c4-chips button[aria-checked="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.c4-chips button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .c4-moments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .c4-moments .m{text-align:left;border-radius:14px;padding:1rem 1.1rem 1rem 3rem;font-size:1rem;line-height:1.4;position:relative}
 .c4-moments .m::before{content:"";position:absolute;left:1.05rem;top:1.15rem;width:18px;height:18px;border-radius:6px;border:1.5px solid var(--faint)}
@@ -85,3 +85,4 @@
 .c4-three span{color:var(--soft)}
 @media (max-width:860px){.c4-three{grid-template-columns:1fr}}
 .c4-text .kick{margin:0 0 .2rem}
+@media (max-width:600px){.c4-chips{gap:8px}.c4-chips button{font-size:.86rem;padding:.5rem .85rem}}

@@ -57,15 +57,17 @@
 
 <!-- 2 MIRROR: SOUND FAMILIAR -->
 <section class="c4-sec c4-fam" id="familiar">
-<h2 class="h2x">Sound familiar?</h2>
-<p class="c4-q">What do you mostly use AI tools for?</p>
-<div class="c4-chips" role="radiogroup" aria-label="What do you mostly use AI tools for?">
-<button type="button" role="radio" aria-checked="true" data-set="write">Writing and marketing</button>
-<button type="button" role="radio" aria-checked="false" data-set="design">Design and video</button>
-<button type="button" role="radio" aria-checked="false" data-set="code">Code and automation</button>
-<button type="button" role="radio" aria-checked="false" data-set="biz">Running the business</button>
+<h2 class="h2x">Which of these happened this week?</h2>
+<p class="c4-q">What do you use AI tools for? Select all that apply.</p>
+<div class="c4-chips" role="group" aria-label="What do you use AI tools for? Select all that apply.">
+<button type="button" aria-pressed="true" data-set="write">Writing and marketing</button>
+<button type="button" aria-pressed="false" data-set="design">Design and video</button>
+<button type="button" aria-pressed="false" data-set="code">Code and automation</button>
+<button type="button" aria-pressed="false" data-set="biz">Running the business</button>
+<button type="button" aria-pressed="false" data-set="life">Plans, trips, meals, gifts</button>
+<button type="button" aria-pressed="false" data-set="all">Everything, including arguing with it</button>
 </div>
-<p class="c4-q">Tap what happened this week.</p>
+<p class="c4-q">Tap every one that happened.</p>
 <div class="c4-moments" id="moments"></div>
 <p class="c4-count" id="count" aria-live="polite"></p>
 </section>
@@ -145,12 +147,17 @@
     write:["Pasted the brand voice into a new AI chat. Again.","Two drafts out, nobody sure which got approved.","Edits came back that undid last week's decision.","Searched old threads for why a headline changed."],
     design:["Exported v23 and couldn't say what changed since v22.","Feedback lived in three different apps.","Rebuilt a file because the layered version was lost.","Explained the look to an AI tool from scratch."],
     code:["Pasted the same project setup into a new AI chat.","Fixed a bug that had been fixed before.","Couldn't remember why a setting changed.","An automation broke and nobody knew what fed it."],
-    biz:["Answered the same customer question twice.","Hunted email for a price already agreed.","Redid a task someone had already done.","Couldn't find the latest version of a doc."]
+    biz:["Answered the same customer question twice.","Hunted email for a price already agreed.","Redid a task someone had already done.","Couldn't find the latest version of a doc."],
+    life:["Asked for a trip plan, got places nobody can afford.","Got a recipe with the one thing someone can't eat.","Retyped the family schedule into a new chat.","Asked for gift ideas, got gifts for a stranger."],
+    all:["Explained the same thing three times in one chat.","Asked for short, got an essay.","Started over because the old chat got lost.","Got a confident answer to the wrong question."]
   };
-  var box=document.getElementById('moments'),count=document.getElementById('count'),cur='write';
-  function draw(){box.innerHTML='';SETS[cur].forEach(function(t){var b=document.createElement('button');b.type='button';b.className='m';b.setAttribute('aria-pressed','false');b.textContent=t;b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);buzz();tally();});box.appendChild(b);});tally();}
-  function tally(){var n=box.querySelectorAll('[aria-pressed="true"]').length;count.innerHTML=n?'<b>'+n+' of 4 this week.</b> The Digital Fog Scan shows where they start. <a href="/scan?via=cm_'+cur+'">Run the scan</a>':'';}
-  document.querySelectorAll('.c4-chips button').forEach(function(c){c.addEventListener('click',function(){document.querySelectorAll('.c4-chips button').forEach(function(x){x.setAttribute('aria-checked','false');});c.setAttribute('aria-checked','true');cur=c.dataset.set;buzz();draw();});});
+  var box=document.getElementById('moments'),count=document.getElementById('count'),chips=document.querySelectorAll('.c4-chips button');
+  function picked(){var a=[];chips.forEach(function(c){if(c.getAttribute('aria-pressed')==='true')a.push(c.dataset.set);});return a;}
+  function draw(){var sets=picked(),list=[],max=sets.length>1?8:4;box.innerHTML='';
+    for(var i=0;i<4&&list.length<max;i++){sets.forEach(function(k){if(list.length<max)list.push(SETS[k][i]);});}
+    list.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='m';b.setAttribute('aria-pressed','false');b.textContent=t;b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);buzz();tally();});box.appendChild(b);});tally();}
+  function tally(){var all=box.querySelectorAll('.m').length,n=box.querySelectorAll('[aria-pressed="true"]').length;count.innerHTML=n?'<b>'+n+' of '+all+' this week.</b> The Digital Fog Scan shows where they start. <a href="/scan?via=cm_'+picked().join('-')+'">Run the scan</a>':'';}
+  chips.forEach(function(c){c.addEventListener('click',function(){var on=c.getAttribute('aria-pressed')!=='true';if(!on&&picked().length===1)return;c.setAttribute('aria-pressed',on);buzz();draw();});});
   draw();
 
   var add=document.getElementById('addctx'),chat=document.querySelector('.c4-chat'),ans=document.getElementById('ans'),why=document.getElementById('whyline');
