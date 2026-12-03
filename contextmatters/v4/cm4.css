@@ -78,3 +78,10 @@
 }
 .c4-why .h2x{font-size:clamp(1.7rem,1.1rem + 1.7vw,2.5rem);max-width:none}
 .c4-add{border-color:var(--clear);color:var(--clear)}
+.c4-three{list-style:none;margin:1.4rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;counter-reset:m}
+.c4-three li{counter-increment:m;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.3rem;box-shadow:var(--shadow);display:grid;gap:.4rem}
+.c4-three li::before{content:"0" counter(m);font-family:var(--sc-font-mono);font-size:.72rem;letter-spacing:.12em;color:var(--accent)}
+.c4-three b{font-size:1.2rem;letter-spacing:-.02em}
+.c4-three span{color:var(--soft)}
+@media (max-width:860px){.c4-three{grid-template-columns:1fr}}
+.c4-text .kick{margin:0 0 .2rem}
