@@ -111,7 +111,7 @@
       if (e.target.closest('a')) { nav.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Open menu'); }
     });
     var links = [].slice.call(line.querySelectorAll('a')), dot = line.querySelector('.line-dot');
-    var targets = links.map(function (l) { return document.querySelector(l.getAttribute('href')); });
+    var targets = links.map(function (l) { var h = l.getAttribute('href'); return h.charAt(0) === '#' ? document.querySelector(h) : null; });
     function spy() {
       var y = innerHeight * 0.4, cur = -1;
       targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top < y) cur = i; });
