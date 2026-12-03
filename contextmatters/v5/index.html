@@ -43,13 +43,37 @@
 
 <main id="main">
 
-<section class="w hero5">
-<div>
-<h1 class="d d1 rise"><span>AI does exactly what you say.</span><span>Not what you meant.</span></h1>
-<p class="lede5">The gap between the two wastes time and money. Closing the gap works with AI and with people.</p>
-<div class="cta5"><a class="btn5" href="/scan" data-haptic>Free Fog Scan</a><span>Digital Fog Scan. 8 questions.</span></div>
+<section class="pin" id="steps">
+<div class="pin-in">
+<h1 class="d d1 rise"><span>AI does exactly what you say.</span> <span>Not what you meant.</span></h1>
+<div class="chat big" id="chat" data-s="0" aria-live="polite">
+<p class="chat-l">Example: planning a dinner with AI</p>
+<p class="ask">Plan dinner for Saturday.<i data-i="1">Dinner for two.</i><i data-i="2">First night out in a month.</i><i data-i="3">No meat. Under $60. Home by 9.</i></p>
+<p class="ans" id="ans">Steakhouse at 8 pm. $$$.</p>
+<p class="tags" aria-hidden="true"><i data-i="1">Goal</i><i data-i="2">Reason</i><i data-i="3">Limits</i></p>
 </div>
-<figure><video autoplay muted loop playsinline poster="/home/erik-portrait.jpg" aria-hidden="true"><source src="/home/erik-portrait.webm" type="video/webm"><source src="/home/erik-portrait.mp4" type="video/mp4"></video></figure>
+<div class="caps">
+<div class="cap" data-s="0"><p>Sounds clear. The details stayed in the asker&rsquo;s head, so AI guessed.</p><p class="hint">Scroll to add the 3 missing details</p></div>
+<div class="cap" data-s="1"><p class="num">Step 1</p><h2>State the goal.</h2><p>What done looks like. No guessing.</p></div>
+<div class="cap" data-s="2"><p class="num">Step 2</p><h2>Give the reason.</h2><p>Why it matters. Right tone, right priorities.</p></div>
+<div class="cap" data-s="3"><p class="num">Step 3</p><h2>Name the limits.</h2><p>Budget, time, must-nots. Right answer, first try.</p><a class="btn5" href="/scan" data-haptic>Free Fog Scan</a></div>
+</div>
+</div>
+</section>
+
+<section class="w people">
+<div>
+<h2 class="d d2">The same 3 steps to being understood work with people too.</h2>
+<p class="lede5">A coworker, a peer, a partner or even a child needs the same three things: the goal, the reason and the limits. Clear asks get the right result, with fewer arguments and less redoing.</p>
+</div>
+<figure>
+<video autoplay muted loop playsinline poster="b2c-couple.jpg" aria-hidden="true"><source src="/assets/b2c-couple.mp4" type="video/mp4"></video>
+<div class="chat" aria-hidden="true">
+<p class="chat-l">Example: a text to a partner</p>
+<p class="ask">Dinner Saturday? Want to celebrate your new job. Somewhere quiet, home by 9.</p>
+<p class="ans">Yes. Booking the place by the park.</p>
+</div>
+</figure>
 </section>
 
 <section class="w use" id="familiar">
@@ -68,46 +92,6 @@
 <p class="note">Tap any that happened this week.</p>
 <div class="moments" id="moments"></div>
 <p class="count" id="count" aria-live="polite"></p>
-</section>
-
-<section class="w scene" id="steps">
-<div class="scene-head">
-<h2 class="d d2">Get the right answer on the first try.</h2>
-<p class="lede5">AI is fast. AI can't read minds. Every clear ask, to AI or to a person, carries three things.</p>
-</div>
-<div class="scene-grid">
-<ol class="ladder">
-<li class="step" data-s="0"><p class="num">The ask as it was typed</p><h3>&ldquo;Plan dinner for Saturday.&rdquo;</h3><p>Sounds clear. The details that matter stayed in the asker&rsquo;s head, so the answer is a guess.</p></li>
-<li class="step" data-s="1"><p class="num">Step 1</p><h3>State the goal.</h3><p>What the finished result looks like.</p><p class="ex">&ldquo;Dinner for two this Saturday.&rdquo;</p><p class="pay">No guessing what done means.</p></li>
-<li class="step" data-s="2"><p class="num">Step 2</p><h3>Give the reason.</h3><p>Why the result matters.</p><p class="ex">&ldquo;First night out in a month.&rdquo;</p><p class="pay">The right tone and priorities.</p></li>
-<li class="step" data-s="3"><p class="num">Step 3</p><h3>Name the limits.</h3><p>What to avoid: budget, time, must-nots.</p><p class="ex">&ldquo;No meat. Under $60. Home by 9.&rdquo;</p><p class="pay">No wrong answers to throw away.</p></li>
-</ol>
-<div class="stage">
-<div class="chat" id="chat" data-s="0" aria-live="polite">
-<p class="chat-l">Example: planning a dinner with AI</p>
-<p class="ask">Plan dinner for Saturday.<i data-i="1">Dinner for two.</i><i data-i="2">First night out in a month.</i><i data-i="3">No meat. Under $60. Home by 9.</i></p>
-<p class="ans" id="ans">Steakhouse at 8 pm. $$$.</p>
-<div class="meter" aria-hidden="true"><i data-i="1"></i><i data-i="2"></i><i data-i="3"></i></div>
-<p class="meter-l" id="meterl">0 of 3 details given</p>
-</div>
-</div>
-</div>
-<div class="result"><p>Result: less back-and-forth, less time and money wasted.</p></div>
-</section>
-
-<section class="w people">
-<div>
-<h2 class="d d2">The same 3 steps to being understood work with people too.</h2>
-<p class="lede5">A coworker, a peer, a partner or even a child needs the same three things: the goal, the reason and the limits. Clear asks get the right result, with fewer arguments and less redoing.</p>
-</div>
-<figure>
-<video autoplay muted loop playsinline poster="b2c-couple.jpg" aria-hidden="true"><source src="/assets/b2c-couple.mp4" type="video/mp4"></video>
-<div class="chat" aria-hidden="true">
-<p class="chat-l">Example: a text to a partner</p>
-<p class="ask">Dinner Saturday? Want to celebrate your new job. Somewhere quiet, home by 9.</p>
-<p class="ans">Yes. Booking the place by the park.</p>
-</div>
-</figure>
 </section>
 
 <section class="band" id="scan">
@@ -173,18 +157,18 @@
   draw();
 
   var ANS=['Steakhouse at 8 pm. $$$.','Steakhouse for two at 8 pm. About $140.','Candlelit steakhouse for two, 8 pm. About $140.','Green Table, vegetarian menu, 6:30 pm. About $55.'];
-  var chat=document.getElementById('chat'),ans=document.getElementById('ans'),ml=document.getElementById('meterl'),cur=-1;
-  function set(s){if(s===cur)return;cur=s;chat.dataset.s=s;
+  var pin=document.getElementById('steps'),chat=document.getElementById('chat'),ans=document.getElementById('ans'),cur=-1;
+  function set(s){if(s===cur)return;cur=s;chat.dataset.s=s;pin.dataset.s=s;
     chat.querySelectorAll('[data-i]').forEach(function(e){e.classList.toggle('on',+e.dataset.i<=s);});
     ans.textContent=ANS[s];ans.classList.remove('flip');void ans.offsetWidth;ans.classList.add('flip');
-    ml.textContent=s===3?'3 of 3 details given. Right answer, first try.':s+' of 3 details given';
-    document.querySelectorAll('.step').forEach(function(e){e.classList.toggle('on',+e.dataset.s===s);});
+    pin.querySelectorAll('.cap').forEach(function(e){e.classList.toggle('on',+e.dataset.s===s);});
     if(s)buzz();}
-  set(0);
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(+e.target.dataset.s);});},{rootMargin:'-45% 0px -45% 0px'});
-    document.querySelectorAll('.step').forEach(function(e){io.observe(e);});
-  }else{set(3);}
+  var tick=false;
+  function onScroll(){tick=false;var r=pin.getBoundingClientRect(),run=pin.offsetHeight-innerHeight,p=run>0?-r.top/run:1;
+    set(Math.max(0,Math.min(3,Math.floor(p*4.4-.2))));}
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll);}},{passive:true});
+  addEventListener('resize',onScroll);
+  onScroll();
 })();
 </script>
 </body>

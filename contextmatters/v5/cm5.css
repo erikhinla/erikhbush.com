@@ -28,17 +28,34 @@ main{overflow-x:clip}
 .cc-soon{white-space:nowrap;opacity:.7}
 @keyframes cc-run{to{transform:translateX(-50%)}}
 
-/* Hero */
-.hero5{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,5vw,5rem);align-items:end;padding-top:clamp(3rem,10vh,7rem);padding-bottom:clamp(4rem,12vh,8rem)}
-.hero5 .d1 span{display:block}
-.hero5 figure{margin:0;align-self:stretch}
-.hero5 video{display:block;width:100%;height:100%;min-height:420px;max-height:78vh;object-fit:cover;object-position:50% 22%;border-radius:4px}
-.rise span{opacity:0;transform:translateY(.35em);animation:rise .9s var(--ease) forwards}
-.rise span:nth-child(2){animation-delay:.14s}
+/* Hero: one object, pinned. The ask card is the page's main component; scrolling adds the
+   three details and the answer changes from a guess to the right one. */
+.pin{height:420vh;position:relative}
+.pin-in{position:sticky;top:calc(var(--navh) + var(--tick));height:calc(100svh - var(--navh) - var(--tick));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1rem,3.2vh,2.2rem);padding:0 var(--g);text-align:center}
+.pin .d1{font-size:clamp(2.1rem,min(4.4vw,6.4vh),4.4rem);max-width:24ch}
+.pin .d1 span{display:block}
+.rise span{display:inline-block;opacity:0;transform:translateY(.35em);animation:rise .9s var(--ease) forwards}
+.rise span:nth-child(2){animation-delay:.14s;color:var(--soft)}
 @keyframes rise{to{opacity:1;transform:none}}
+.chat.big{width:min(100%,600px);text-align:left;box-shadow:0 30px 80px -40px #0003}
+.tags{display:flex;gap:8px;margin:.2rem 0 0;flex-wrap:wrap}
+.tags i{font-style:normal;font-size:.85rem;font-weight:600;padding:.35rem .8rem;border-radius:999px;border:1px dashed var(--faint);color:var(--faint);transition:all .4s var(--ease)}
+.tags i::before{content:"? "}
+.tags i.on{border:1px solid var(--clear);background:var(--clear);color:var(--bg)}
+.tags i.on::before{content:"\2713  "}
+.caps{display:grid;width:min(100%,600px);min-height:8.5rem}
+.cap{grid-area:1/1;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
+.cap.on{opacity:1;transform:none;pointer-events:auto}
+.cap p{margin:.3rem 0 0;font-size:1.1rem;color:var(--soft)}
+.cap .num{margin:0;font-weight:600;font-size:.95rem;color:var(--clear)}
+.cap h2{margin:.2rem 0 0;font-weight:700;font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem);letter-spacing:-.03em;line-height:1.05}
+.cap .hint{margin-top:.9rem;font-size:.92rem;color:var(--faint)}
+.cap .hint::after{content:"";display:block;width:1px;height:28px;margin:.6rem auto 0;background:var(--faint);animation:hint 1.6s var(--ease) infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.cap .btn5{margin-top:.8rem;min-height:46px}
 
 /* What do you use AI tools for */
-.use{padding-top:clamp(3rem,10vh,7rem);padding-bottom:clamp(3rem,10vh,7rem);border-top:1px solid var(--line)}
+.use{padding-top:clamp(4rem,12vh,8rem);padding-bottom:clamp(4rem,12vh,8rem);border-top:1px solid var(--line)}
 .use-h{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem 2rem;margin-bottom:2.2rem}
 .use-h .note{margin:0}
 .chiprow{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:2.6rem}
@@ -55,19 +72,7 @@ main{overflow-x:clip}
 .count b{color:var(--ink);font-weight:600}
 .count a{color:var(--clear);font-weight:600;margin-left:.3rem;text-underline-offset:3px}
 
-/* The scene: framework + example, scroll driven */
-.scene{padding-top:clamp(4rem,12vh,8rem);border-top:1px solid var(--line)}
-.scene-head{max-width:46rem}
-.scene-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);margin-top:clamp(2rem,6vh,4rem)}
-.ladder{list-style:none;margin:0;padding:0 0 18vh}
-.step{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding:2rem 0;opacity:.28;transition:opacity .5s var(--ease)}
-.step.on{opacity:1}
-.step .num{font-family:var(--serif);font-weight:600;font-size:1rem;color:var(--clear);margin:0 0 .6rem}
-.step h3{margin:0;font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,1.3rem + 1.8vw,3rem);letter-spacing:-.02em;line-height:1.05}
-.step p{margin:.9rem 0 0;font-size:1.1rem;color:var(--soft);max-width:34ch}
-.step .ex{color:var(--ink)}
-.step .pay{margin-top:1.2rem;font-weight:600;color:var(--clear)}
-.stage{position:sticky;top:calc(var(--navh) + var(--tick) + 6vh);align-self:start;margin-top:12vh}
+/* Chat card */
 .chat{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(1.2rem,2.4vw,2rem);display:grid;gap:1rem}
 .chat-l{margin:0;font-size:.9rem;color:var(--faint)}
 .ask{justify-self:end;max-width:88%;margin:0;padding:1rem 1.2rem;border-radius:22px 22px 6px 22px;background:var(--ink);color:var(--bg);font-size:1.05rem;line-height:1.45}
@@ -79,12 +84,6 @@ main{overflow-x:clip}
 .ans.flip{animation:flip .45s var(--ease)}
 @keyframes flip{from{opacity:.2;transform:translateY(6px)}}
 .chat[data-s="3"] .ans{border-color:var(--clear);background:color-mix(in srgb,var(--clear) 10%,var(--surface))}
-.meter{display:flex;gap:6px;margin-top:.2rem}
-.meter i{flex:1;height:4px;border-radius:2px;background:var(--line);transition:background-color .4s}
-.meter i.on{background:var(--clear)}
-.meter-l{margin:0;font-size:.9rem;color:var(--soft)}
-.result{padding:2rem 0 clamp(4rem,12vh,8rem)}
-.result p{margin:0;font-family:var(--serif);font-weight:600;letter-spacing:-.02em;font-size:clamp(1.4rem,1.1rem + 1vw,2rem);line-height:1.25;max-width:30ch}
 
 /* People */
 .people{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(2rem,6vw,6rem);align-items:center;padding-top:clamp(4rem,12vh,8rem);padding-bottom:clamp(4rem,12vh,8rem);border-top:1px solid var(--line)}
@@ -114,23 +113,22 @@ main{overflow-x:clip}
 .res a:hover b{color:var(--clear)}
 
 @media (max-width:860px){
-  .hero5,.people,.scene-grid{grid-template-columns:1fr}
-  .hero5 video{min-height:0;aspect-ratio:4/5;max-height:62vh}
+  .people{grid-template-columns:1fr}
+  .pin-in{justify-content:flex-start;padding-top:1.4rem;gap:1.1rem}
+  .caps{min-height:9.5rem}
+  .cap p{font-size:1rem}
   .use-h{grid-template-columns:1fr}
   .moments{grid-template-columns:1fr}
   .chiprow{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1 * var(--g));margin-right:calc(-1 * var(--g));padding:0 var(--g) 4px;scrollbar-width:none}
-  .scene-grid{display:flex;flex-direction:column-reverse;gap:0}
-  .stage{margin-top:0;top:calc(var(--navh) + 64px);z-index:5;padding:.6rem 0;background:var(--bg)}
-  .stage .chat{gap:.6rem;padding:1rem}
+  .chat.big{gap:.6rem;padding:1rem}
   .ask,.ans{font-size:.92rem;padding:.7rem .9rem}
-  .chat-l,.meter-l{font-size:.8rem}
-  .step{min-height:56vh}
+  .chat-l{font-size:.8rem}
   .people .chat{position:relative;left:auto;bottom:auto;width:auto;margin:-2.5rem 1rem 0}
   .res a{grid-template-columns:110px minmax(0,1fr)}
   .cc{height:auto;flex-wrap:wrap;padding:8px var(--g);gap:6px 14px}
   .cc-track{flex-basis:100%;order:3}
 }
 @media (prefers-reduced-motion:reduce){
-  .cc-run,.rise span,.ans.flip{animation:none;opacity:1;transform:none}
-  .step{transition:none}
+  .cc-run,.rise span,.ans.flip,.cap .hint::after{animation:none;opacity:1;transform:none}
+  .cap{transition:none}
 }
