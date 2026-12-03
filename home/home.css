@@ -237,10 +237,16 @@ img,video{max-width:100%;display:block}
 .doc{background:#fffdf8;color:#1d1c1a;border-radius:6px;padding:1.2rem 1.3rem;box-shadow:var(--shadow);border-top:5px solid #ff4500;display:grid;gap:.75rem}
 .doc-k{margin:0;font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
 .doc-for{margin:-.5rem 0 0;font-size:.78rem;color:#7a766e}
-.doc-sec{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;opacity:.15;transition:opacity .5s}
+.doc-sec{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;opacity:.12;transform:translateY(8px);transition:opacity .5s,transform .5s}
 .doc-sec b{width:100%;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:#ff4500}
 .doc-sec span{font-size:.8rem;padding:.2rem .5rem;border-radius:6px;background:#f1ece2}
-.doc-sec.on{opacity:1}
+.doc-sec.on{opacity:1;transform:none}
+.doc-sec span{opacity:0;transform:scale(.92);transition:opacity .35s,transform .35s}
+.doc-sec.on span{opacity:1;transform:none}
+.doc-sec.on span:nth-of-type(2){transition-delay:.15s}.doc-sec.on span:nth-of-type(3){transition-delay:.3s}
+.kit .pipe li.on{box-shadow:0 0 0 3px color-mix(in oklab,var(--clear) 22%,transparent)}
+.kit-bar{height:3px;border-radius:2px;background:var(--line);overflow:hidden}
+.kit-bar i{display:block;height:100%;width:100%;background:var(--clear);transform-origin:left;transform:scaleX(var(--p,0));transition:transform .9s linear}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem;width:100%}
 .cal i{height:1.1rem;border-radius:4px;background:#f1ece2}.cal i.x{background:#ff4500}
 .kit .pipe{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;background:none;border:0;box-shadow:none;counter-reset:p}
@@ -250,6 +256,10 @@ img,video{max-width:100%;display:block}
 .kit .pipe li.done{opacity:1}
 .kit-t{margin:0;font-family:var(--sc-font-mono);font-size:.72rem;color:var(--faint)}
 .more2{max-width:calc(var(--maxw) - 2 * var(--g));margin:clamp(2.5rem,7vh,4rem) auto 0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(.8rem,2vw,1.2rem)}
+.more2 > .story{grid-column:1/-1}
+.more2{align-items:start}
+.build--sysml .build-body{grid-template-columns:1fr}
+.build--sysml .build-copy p{max-width:44ch}
 @media (max-width:1240px){.more2{margin-inline:max(var(--g),env(safe-area-inset-left,0px))}}
 .pair{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.3rem 1.3rem .4rem;box-shadow:var(--shadow)}
 .pair .kick{margin:0 0 .4rem}

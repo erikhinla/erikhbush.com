@@ -98,6 +98,18 @@
     new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }, { threshold: 0.5 }).observe(el);
   }
 
+  // ---- email links: open mail and copy the address, since a Mac without a mail app does nothing on mailto
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var addr = a.getAttribute('href').slice(7).split('?')[0], go = a.querySelector('.go');
+      if (navigator.clipboard) navigator.clipboard.writeText(addr).then(function () {
+        if (!go) return;
+        var was = go.textContent; go.textContent = 'Copied: ' + addr;
+        setTimeout(function () { go.textContent = was; }, 2600);
+      }).catch(function () {});
+    });
+  });
+
   // ---- trailer ------------------------------------------------------------
   document.querySelectorAll('.film16').forEach(function (f) {
     var v = f.querySelector('video'), b = f.querySelector('.play');
@@ -111,10 +123,11 @@
     if (!el || !('IntersectionObserver' in window)) { if (el) start(); return; }
     new IntersectionObserver(function (es) { es[0].isIntersecting ? start() : stop(); }, { threshold: 0.35 }).observe(el);
   }
-  function loop(steps, ms, onTick) {
+  /* always: highlight-only demos (no movement) keep running under reduced motion */
+  function loop(steps, ms, onTick, always) {
     var t = null, i = 0;
     return {
-      start: function () { if (t) return; if (reduce) { onTick(steps - 1, true); return; } i = 0; onTick(0); t = setInterval(function () { i = (i + 1) % steps; onTick(i); }, ms); },
+      start: function () { if (t) return; if (reduce && !always) { onTick(steps - 1, true); return; } i = 0; onTick(0); t = setInterval(function () { i = (i + 1) % steps; onTick(i); }, ms); },
       stop: function () { clearInterval(t); t = null; }
     };
   }
@@ -149,11 +162,12 @@
   var kit = document.querySelector('.kit');
   if (kit) {
     var ps = kit.querySelectorAll('.pipe li'), secs = kit.querySelectorAll('.doc-sec');
-    var l4 = loop(ps.length + 2, 1000, function (i, all) {
-      if (all) i = ps.length;
+    var bar = kit.querySelector('.kit-bar');
+    var l4 = loop(ps.length + 2, 1100, function (i) {
       ps.forEach(function (x, k) { x.classList.toggle('on', k === i); x.classList.toggle('done', k < i); });
       secs.forEach(function (x, k) { x.classList.toggle('on', i >= 1 + k); });
-    });
+      if (bar) bar.style.setProperty('--p', Math.min(1, i / (ps.length - 1)).toFixed(3));
+    }, true);
     whileVisible(kit, l4.start, l4.stop);
   }
 })();
