@@ -109,6 +109,7 @@ img,video{max-width:100%;display:block}
 .ic.msg{border-radius:7px 7px 7px 2px;height:12px}.ic.tab{height:11px;border-radius:3px 3px 0 0}
 .ic.ai{border-radius:50%;width:14px;height:14px;border-color:var(--accent)}
 .ic.dir{height:11px;border-radius:2px;border-color:var(--clear)}.ic.md{border-color:var(--clear)}
+.ic.doc{background:none;padding:0;box-shadow:none;border:1.5px solid var(--soft);border-radius:2px;display:block;gap:0}
 .root .n{color:var(--clear)}
 .desk-foot{margin:0;padding:.75rem 1rem;border-top:1px solid var(--line);color:var(--faint);font-size:.76rem}
 @media (max-width:860px){
@@ -372,17 +373,6 @@ p,li,.pair a span,.why{text-wrap:pretty}
 .creds{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;padding:0;margin:1.6rem 0 0;font-size:.9rem;color:var(--soft)}
 .creds b{color:var(--ink);font-weight:650;margin-right:.25rem}
 
-/* fog intro */
-.fog-intro{position:relative;min-height:88svh;display:grid;align-items:end;overflow:hidden;color:#f4f5f3;margin-top:clamp(2rem,6vh,4rem)}
-.fog-intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.fog-intro::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0f1500 30%,#0b0f15d9 88%)}
-.fi-copy{position:relative;z-index:1;max-width:var(--maxw);width:100%;margin:0 auto;padding:0 max(var(--g),env(safe-area-inset-right,0px)) clamp(2.5rem,8vh,5rem) max(var(--g),env(safe-area-inset-left,0px))}
-.fi-copy .kick,.fi-copy .lede{color:#dfe4ea}
-.fi-copy .h{color:#fff;max-width:18ch}
-.fi-copy .h .s2{color:#c9d2dc}
-.cue{margin:1.4rem 0 0;font-family:var(--sc-font-mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#c9d2dc;display:flex;align-items:center;gap:.6rem}
-.cue::after{content:"";width:1px;height:2rem;background:currentColor;animation:cue 1.8s ease-in-out infinite;transform-origin:top}
-@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* context crash card with its own film */
 .crash{display:flex;align-items:center;gap:.9rem}
@@ -442,7 +432,7 @@ p,li,.pair a span,.why{text-wrap:pretty}
 .door--proof .go{display:inline-block;justify-self:start;padding:.55rem 1rem;border-radius:999px;background:var(--bg);color:var(--ink)}
 @media (max-width:1000px){.doors{grid-template-columns:1fr 1fr}.door--proof{grid-column:1/-1}}
 @media (max-width:600px){.doors{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){.cue::after{animation:none}.fw.run .fw-tabs button[aria-selected="true"] i{animation:none;width:100%}}
+@media (prefers-reduced-motion:reduce){.fw.run .fw-tabs button[aria-selected="true"] i{animation:none;width:100%}}
 .nw{white-space:nowrap}
 .nav .line::before,.nav .line a::before{display:none}
 .nav .line{gap:0}
