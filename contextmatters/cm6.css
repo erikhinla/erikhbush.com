@@ -87,3 +87,12 @@
 /* Footer sits outside main on this page, so it takes the page gutter */
 .foot{max-width:var(--c6-max);margin:0 auto;padding-left:var(--c6-pad);padding-right:var(--c6-pad);box-sizing:border-box}
 .c6-gains b{color:var(--ink)}
+
+/* Game slot: holds the playable Clear Context canvas once built */
+.c6-game{padding-top:clamp(40px,7vh,80px)}
+.cc-slot{min-height:clamp(320px,52vh,560px);border-radius:24px;border:1px dashed color-mix(in oklab,var(--ink) 28%,transparent);background:linear-gradient(160deg,color-mix(in oklab,var(--fog) 22%,var(--bg)),var(--surface));display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(1.4rem,3vw,2.6rem)}
+.cc-title{margin:0;font-size:var(--t-head);font-weight:700;letter-spacing:-.045em;line-height:.98;text-transform:uppercase}
+.cc-soon{margin:.8rem 0 0;font-size:var(--t-lead);color:var(--soft)}
+.c6-gains-wrap{padding-top:clamp(40px,7vh,80px)}
+.c6-gains-wrap .c6-gains{margin-top:0}
+@media (max-width:900px){.cc-slot{min-height:300px}}
