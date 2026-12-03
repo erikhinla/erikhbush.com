@@ -44,61 +44,6 @@
     });
   }
 
-  // ---- the fog: one act, three states ----------------------------------
-  var fog = document.querySelector('[data-fog]');
-  if (fog) {
-    var tabs = fog.querySelectorAll('[data-go]');
-    var count = fog.querySelector('[data-count]'), unit = fog.querySelector('[data-unit]');
-    var cur = fog.querySelector('[data-current]'), foot = fog.querySelector('[data-foot]');
-    var STATES = [
-      { n: 4, unit: 'files', cur: 'Everything has a place', foot: 'Meaning kept with each file' },
-      { n: 31, unit: 'files', cur: 'Storage almost full. Which resume is current?', foot: 'Meaning lost as copies multiply' },
-      { n: 1, unit: 'folder', cur: 'Current: resume/v4, read by people and AI', foot: 'Read the folder first, write back after' }
-    ];
-    var phase = -1, shown = 4, raf = 0;
-    function setPhase(i) {
-      if (i === phase) return;
-      var first = phase === -1;
-      phase = i;
-      fog.setAttribute('data-phase', i);
-      tabs.forEach(function (t, k) { t.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
-      cur.textContent = STATES[i].cur; unit.textContent = STATES[i].unit; foot.textContent = STATES[i].foot;
-      animateCount(STATES[i].n);
-      if (!first) tick(i === 2 ? 14 : 9, false);
-    }
-    function animateCount(to) {
-      var from = shown, t0 = performance.now(), d = reduce ? 1 : 700;
-      (function step(t) {
-        var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
-        shown = Math.round(from + (to - from) * e); count.textContent = shown;
-        if (k < 1) requestAnimationFrame(step);
-      })(t0);
-    }
-    function progress() {
-      var r = fog.getBoundingClientRect(), travel = Math.max(1, fog.offsetHeight - innerHeight);
-      return Math.min(1, Math.max(0, -r.top / travel));
-    }
-    function frame() {
-      raf = 0;
-      var p = progress();
-      setPhase(p < 0.3 ? 0 : p < 0.64 ? 1 : 2);
-      // film: grey and still before AI, blurred fog in the middle, clear at the end
-      var fogAmt = Math.max(0, 1 - Math.abs(p - 0.47) / 0.25);
-      fog.style.setProperty('--blur', (reduce ? 0 : fogAmt * 6).toFixed(2) + 'px');
-      fog.style.setProperty('--gray', (p < 0.3 ? 1 : 0.6).toString());
-      fog.style.setProperty('--clear', Math.min(1, Math.max(0, (p - 0.6) / 0.15)).toFixed(3));
-    }
-    function req() { if (!raf) raf = requestAnimationFrame(frame); }
-    addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); req();
-    tabs.forEach(function (t) {
-      t.addEventListener('click', function () {
-        var i = +t.getAttribute('data-go'), travel = fog.offsetHeight - innerHeight;
-        var at = [0.12, 0.47, 0.85][i];
-        scrollTo({ top: fog.getBoundingClientRect().top + scrollY + travel * at, behavior: reduce ? 'auto' : 'smooth' });
-      });
-    });
-  }
-
   // ---- menu: ehb opens the line on small screens; a dot marks the section in view
   var nav = document.querySelector('.nav'), menuBtn = document.querySelector('.ehb-btn'), line = document.getElementById('menu');
   if (menuBtn && line) {
