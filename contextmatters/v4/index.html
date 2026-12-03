@@ -76,7 +76,7 @@
 <section class="c4-sec c4-why">
 <div class="c4-why-copy">
 <h2 class="h2x">AI is fast.<br>AI can't read your mind.</h2>
-<p class="lede" id="whyline">Tap the button to add three details only you know. Watch the answer go from wrong to right.</p>
+<p class="lede" id="whyline">Three details only the asker knows are missing. Adding them turns the wrong answer into the right one.</p>
 <button class="btn c4-add" id="addctx" type="button" aria-pressed="false" data-haptic>Add what you know</button>
 </div>
 <div class="c4-chat" aria-live="polite">
@@ -89,11 +89,11 @@
 <!-- SOLVE -->
 <section class="c4-sec c4-moves">
 <h2 class="h2x">Get the right answer on the first try.</h2>
-<p class="lede">Before sending any ask, to AI or to a person, add these three things.</p>
+<p class="lede">Every clear ask, to AI or to a person, carries three things.</p>
 <ol class="c4-three">
-<li><b>State the goal.</b><span>Say what the finished result looks like.</span><em>Example: "Dinner for two this Saturday."</em><strong>Payoff: no guessing what done means.</strong></li>
-<li><b>Give the reason.</b><span>Say why the result matters.</span><em>Example: "First night out in a month."</em><strong>Payoff: the right tone and priorities.</strong></li>
-<li><b>Name the limits.</b><span>Say what to avoid: budget, time, must-nots.</span><em>Example: "No meat. Under $60. Home by 9."</em><strong>Payoff: no wrong answers to throw away.</strong></li>
+<li><b>State the goal.</b><span>What the finished result looks like.</span><em>Example: "Dinner for two this Saturday."</em><strong>Payoff: no guessing what done means.</strong></li>
+<li><b>Give the reason.</b><span>Why the result matters.</span><em>Example: "First night out in a month."</em><strong>Payoff: the right tone and priorities.</strong></li>
+<li><b>Name the limits.</b><span>What to avoid: budget, time, must-nots.</span><em>Example: "No meat. Under $60. Home by 9."</em><strong>Payoff: no wrong answers to throw away.</strong></li>
 </ol>
 <p class="c4-pay">Result: less back-and-forth, less time and money wasted.</p>
 </section>
@@ -101,8 +101,8 @@
 <!-- TRANSFORM -->
 <section class="c4-sec c4-scan">
 <div>
-<h2 class="h2x">Use the same three steps with people.</h2>
-<p class="lede">When you ask a partner, a coworker or your kid for something, include the goal, the reason and the limits. You get what you asked for, with fewer arguments and less redoing. Take the free Fog Scan to find where unclear asks cost you time each day.</p>
+<h2 class="h2x">The same 3 steps work with people too.</h2>
+<p class="lede">Asking a coworker, a peer, a partner or even a child for something works the same way: goal, reason, limits. The result is what was asked for, with fewer arguments and less redoing. The free Fog Scan shows where unclear asks cost time each day.</p>
 <div class="c4-cta"><a class="btn btn--solid" href="/scan" data-haptic>Free Fog Scan</a><span>8 questions. No charge.</span></div>
 </div>
 <div class="c4-chat c4-text" aria-hidden="true">
@@ -114,11 +114,11 @@
 
 <!-- 6 GO DEEPER -->
 <section class="c4-sec">
-<h2 class="h2x h2s">Get AI doing more of the work, so you get your evenings back.</h2>
-<p class="lede">Free reading, slides and short films. Each one shows how to get what you mean out of AI and the people around you.</p>
+<h2 class="h2x h2s">Free reading, slides and films on getting AI to do more of the work.</h2>
+<p class="lede">Each one shows how clear asks get better results from AI and from people.</p>
 <div class="c4-cards">
 <a class="c4-card" href="/promptingcircumstance" data-haptic><img src="/promptingcircumstance/images/just-stay-silent.png" alt="" loading="lazy"><b>Prompting Circumstance</b><span>Read: how using AI tools changes the way people think and work.</span></a>
-<a class="c4-card" href="/contextmatters/exhibits/" data-haptic><img src="/contextmatters/img/thumbs/closing-the-context-gap/01.webp" alt="" loading="lazy"><b>Decks and films</b><span>Watch: short slides and films on getting AI to do what you mean, sorted by question.</span></a>
+<a class="c4-card" href="/contextmatters/exhibits/" data-haptic><img src="/contextmatters/img/thumbs/closing-the-context-gap/01.webp" alt="" loading="lazy"><b>Decks and films</b><span>Watch: short slides and films on getting AI to do what was meant, sorted by question.</span></a>
 <a class="c4-card" href="/contextmatters/sysml-v2/" data-haptic><img src="/contextmatters/img/thumbs/context-architecture/01.webp" alt="" loading="lazy"><b>Context model</b><span>See: the whole system as one model you can hand to any AI tool.</span></a>
 </div>
 </section>
@@ -166,7 +166,7 @@
   var add=document.getElementById('addctx'),chat=document.querySelector('.c4-chat'),ans=document.getElementById('ans'),why=document.getElementById('whyline');
   add.addEventListener('click',function(){var on=add.getAttribute('aria-pressed')!=='true';add.setAttribute('aria-pressed',on);chat.classList.toggle('on',on);buzz();
     ans.textContent=on?'Green Table, vegetarian menu, 6:30 pm. About $55.':'Steakhouse at 8 pm. $$$.';
-    why.textContent=on?'Add the details only you know: who it\'s for, the budget, the time. Get the right answer on the first try, with no back-and-forth.':'Tap the button to add three details only you know. Watch the answer go from wrong to right.';
+    why.textContent=on?'Same ask, now with who it\'s for, the budget and the time. The right answer comes back the first time, with no back-and-forth.':'Three details only the asker knows are missing. Adding them turns the wrong answer into the right one.';
     add.textContent=on?'Take it back out':'Add what you know';});
 })();
 </script>
