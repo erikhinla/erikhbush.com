@@ -28,8 +28,8 @@ trap restore EXIT
 
 if [ -e "$NEW" ]; then
   [ "$(readlink -f "$NEW")" = "$OLD" ] && { echo "$NEW is the live release already; pick a new release id"; exit 1; }
-  chattr -R -i "$NEW" 2>/dev/null || true
-  rm -rf "$NEW"; echo "removed leftover $NEW from an earlier attempt"
+  KEEP="$NEW.kept-$(date +%Y%m%d%H%M%S)"
+  mv "$NEW" "$KEEP"; echo "kept earlier copy of this release id as $KEEP (not deleted)"
 fi
 
 # Hardlinked copy, unless some live file is itself locked: a hardlink shares the
