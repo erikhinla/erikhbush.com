@@ -1,0 +1,157 @@
+/* Context Matters v5. Design pass on home.css tokens and brand type (Instrument Sans),
+   open whitespace, one accent (--clear), one orchestrated scroll scene. */
+:root{--serif:var(--sc-font-display);--tick:46px;--ease:cubic-bezier(.2,.7,.1,1)}
+body{font-size:18px}
+main{overflow-x:clip}
+.w{max-width:var(--maxw);margin:0 auto;padding-left:max(var(--g),env(safe-area-inset-left,0px));padding-right:max(var(--g),env(safe-area-inset-right,0px))}
+.d{margin:0;font-family:var(--serif);font-weight:700;letter-spacing:-.045em;line-height:1.02;text-wrap:balance}
+.d1{font-size:clamp(2.7rem,1.2rem + 5.4vw,6.4rem);line-height:.98}
+.d2{font-size:clamp(2.3rem,1.2rem + 3.6vw,5rem);letter-spacing:-.05em}
+.d3{font-size:clamp(1.6rem,1.1rem + 1.6vw,2.6rem)}
+.lede5{margin:1.4rem 0 0;font-size:clamp(1.08rem,1rem + .35vw,1.3rem);line-height:1.55;color:var(--soft);max-width:44ch}
+.note{margin:0 0 1.1rem;font-size:.95rem;color:var(--soft)}
+.cta5{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:2.2rem}
+.cta5 span{font-size:.92rem;color:var(--faint)}
+.btn5{display:inline-flex;align-items:center;min-height:52px;padding:0 1.6rem;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none;transition:transform .2s var(--ease),background-color .2s}
+.btn5:hover{background:var(--clear)}
+.btn5:active{transform:scale(.97)}
+.btn5:focus-visible,.chip:focus-visible,.mo:focus-visible,.res a:focus-visible{outline:2px solid var(--clear);outline-offset:3px}
+
+/* Context Collect ticker */
+.cc{position:sticky;top:var(--navh);z-index:40;display:flex;align-items:center;gap:18px;height:var(--tick);margin-top:var(--navh);padding:0 var(--g);background:var(--ink);color:var(--bg);text-decoration:none;overflow:hidden;font-size:.86rem}
+.cc b{white-space:nowrap;font-weight:600}
+.cc-track{flex:1;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.cc-run{display:inline-flex;gap:22px;white-space:nowrap;animation:cc-run 44s linear infinite}
+.cc .t{font-style:normal}
+.cc .k{color:var(--clear)}
+.cc .n{opacity:.45;text-decoration:line-through}
+.cc-soon{white-space:nowrap;opacity:.7}
+@keyframes cc-run{to{transform:translateX(-50%)}}
+
+/* Hero: one object, pinned. The ask card is the page's main component; scrolling adds the
+   three details and the answer changes from a guess to the right one. */
+.pin{height:420vh;position:relative}
+.pin-in{isolation:isolate;overflow:hidden;color:#f2f1ee;position:sticky;top:calc(var(--navh) + var(--tick));height:calc(100svh - var(--navh) - var(--tick));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(1rem,3.2vh,2.2rem);padding:0 var(--g);text-align:center}
+.pin-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%;z-index:-2}
+.pin-in::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 60% at 50% 55%,#08090bb8 0%,#08090b80 60%,#08090b55 100%)}
+.pin .d1{text-shadow:0 2px 30px #0008;font-size:clamp(2.1rem,min(4.4vw,6.4vh),4.4rem);max-width:24ch}
+.pin .d1 span{display:block}
+.rise span{display:inline-block;opacity:0;transform:translateY(.35em);animation:rise .9s var(--ease) forwards}
+.rise span:nth-child(2){animation-delay:.14s}
+.pin .rise span:nth-child(2){color:#ffffffa8}
+@keyframes rise{to{opacity:1;transform:none}}
+.chat.big{color:var(--ink);width:min(100%,600px);text-align:left;border-color:#ffffff22;box-shadow:0 40px 100px -30px #000a}
+.tags{display:flex;gap:8px;margin:.2rem 0 0;flex-wrap:wrap}
+.tags i{font-style:normal;font-size:.85rem;font-weight:600;padding:.35rem .8rem;border-radius:999px;border:1px dashed var(--faint);color:var(--faint);transition:all .4s var(--ease)}
+.tags i::before{content:"? "}
+.tags i.on{border:1px solid var(--clear);background:var(--clear);color:var(--bg)}
+.tags i.on::before{content:"\2713  "}
+.caps{display:grid;width:min(100%,600px);min-height:8.5rem}
+.cap{grid-area:1/1;opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease);pointer-events:none}
+.cap.on{opacity:1;transform:none;pointer-events:auto}
+.cap p{margin:.3rem 0 0;font-size:1.1rem;color:#d4d6d8}
+.cap .num{margin:0;font-weight:600;font-size:.95rem;color:#5fd3ae}
+.cap h2{margin:.2rem 0 0;font-weight:700;font-size:clamp(1.6rem,1.2rem + 1.2vw,2.3rem);letter-spacing:-.03em;line-height:1.05}
+.cap .hint{margin-top:.9rem;font-size:.92rem;color:#a9abae}
+.cap .hint::after{content:"";display:block;width:1px;height:28px;margin:.6rem auto 0;background:#a9abae;animation:hint 1.6s var(--ease) infinite}
+@keyframes hint{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.cap .btn5{margin-top:.8rem;min-height:46px;background:#f2f1ee;color:#141516}
+.cap .btn5:hover{background:#5fd3ae}
+
+/* What do you use AI tools for */
+.use{padding-top:clamp(4rem,12vh,8rem);padding-bottom:clamp(4rem,12vh,8rem);border-top:1px solid var(--line)}
+.use-h{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:1rem 2rem;margin-bottom:2.2rem}
+.use-h .note{margin:0}
+.chiprow{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:2.6rem}
+.chip{font:inherit;font-size:.98rem;font-weight:500;cursor:pointer;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:999px;padding:.62rem 1.1rem;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s,transform .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:active,.mo:active{transform:scale(.97)}
+.moments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(2rem,4vw,4rem);border-top:1px solid var(--line)}
+.mo{font:inherit;font-size:1.08rem;text-align:left;cursor:pointer;color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line);padding:1.15rem 0 1.15rem 2.4rem;position:relative;line-height:1.4;transition:color .2s}
+.mo::before{content:"";position:absolute;left:0;top:1.3rem;width:20px;height:20px;border-radius:50%;border:1.5px solid var(--faint);transition:background-color .2s,border-color .2s,box-shadow .2s}
+.mo[aria-pressed="true"]::before{background:var(--clear);border-color:var(--clear);box-shadow:inset 0 0 0 4px var(--bg)}
+.mo:hover::before{border-color:var(--ink)}
+.count{min-height:1.8em;margin:1.6rem 0 0;font-size:1.05rem;color:var(--soft)}
+.count b{color:var(--ink);font-weight:600}
+.count a{color:var(--clear);font-weight:600;margin-left:.3rem;text-underline-offset:3px}
+
+/* Chat card */
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:clamp(1.2rem,2.4vw,2rem);display:grid;gap:1rem}
+.chat-l{margin:0;font-size:.9rem;color:var(--faint)}
+.ask{justify-self:end;max-width:88%;margin:0;padding:1rem 1.2rem;border-radius:22px 22px 6px 22px;background:var(--ink);color:var(--bg);font-size:1.05rem;line-height:1.45}
+.ask i{font-style:normal;display:none}
+.ask i.on{display:inline;animation:fadein .5s var(--ease)}
+@keyframes fadein{from{opacity:0}}
+.ask i.on::before{content:" "}
+.ans{justify-self:start;max-width:88%;margin:0;padding:1rem 1.2rem;border-radius:22px 22px 22px 6px;border:1px solid var(--line);background:var(--bg);font-size:1.05rem;line-height:1.45;transition:border-color .4s,background-color .4s}
+.ans.flip{animation:flip .45s var(--ease)}
+@keyframes flip{from{opacity:.2;transform:translateY(6px)}}
+.chat[data-s="3"] .ans{border-color:var(--clear);background:color-mix(in srgb,var(--clear) 10%,var(--surface))}
+
+/* People: full-bleed pinned scene. The couple film fills the screen; the headline
+   sets in line by line, then the text that got the right answer slides in. */
+.dx{font-size:clamp(2.6rem,1.2rem + 5vw,6.6rem);line-height:.96;letter-spacing:-.05em}
+.people-stage{color:#f2f1ee;isolation:isolate}
+.people-bg{position:absolute;inset:-6% 0 0;width:100%;height:112%;object-fit:cover;z-index:-2}
+.people-veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08090bf2 0%,#08090bb0 42%,#08090b30 75%),linear-gradient(0deg,#08090bc0,transparent 50%)}
+.people-copy{position:absolute;left:max(var(--g),calc((100vw - var(--maxw))/2 + var(--g)));bottom:clamp(3rem,10vh,7rem);width:min(54vw,760px)}
+.people-copy .dx{font-size:clamp(2.4rem,1rem + 4.2vw,5.4rem);max-width:13ch}
+.people-copy .lede5{color:#c9cbce;max-width:40ch}
+.people-chat{position:absolute;right:max(var(--g),calc((100vw - var(--maxw))/2 + var(--g)));bottom:clamp(3rem,10vh,7rem);width:min(380px,40vw);color:var(--ink);gap:.7rem;padding:1.2rem;box-shadow:0 40px 100px -30px #000c}
+.people-chat .ask,.people-chat .ans{font-size:1rem;padding:.8rem 1rem}
+
+/* Fog Scan band */
+.band{position:relative;isolation:isolate;color:#f2f1ee;overflow:hidden;min-height:100svh;display:flex;align-items:center}
+.band video{position:absolute;inset:-8% 0 0;width:100%;height:116%;object-fit:cover;z-index:-2}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08090bf0 0%,#08090bc4 46%,#08090b55 100%)}
+.band .w{width:100%;padding-top:clamp(5rem,16vh,10rem);padding-bottom:clamp(5rem,16vh,10rem)}
+.band .dx{max-width:14ch}
+.band .lede5{color:#c9cbce}
+.band .btn5{background:#f2f1ee;color:#141516}
+.band .btn5:hover{background:#5fd3ae}
+.band .cta5 span{color:#a9abae}
+
+/* Resources: large image tiles that wipe in, image drifts inside its frame */
+.res{padding-top:clamp(5rem,14vh,9rem);padding-bottom:clamp(4rem,12vh,7rem)}
+.res-h .d2{max-width:20ch}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,24px);padding:clamp(2.5rem,6vh,4rem) max(var(--g),calc((100vw - var(--maxw))/2 + var(--g))) 0}
+.tile{position:relative;display:block;color:#f2f1ee;text-decoration:none;border-radius:6px;overflow:hidden;isolation:isolate;min-height:min(78vh,720px)}
+.tile:first-child{grid-column:1/-1;min-height:min(86vh,820px)}
+.tile-img{position:absolute;inset:0;z-index:-2;background:#111}
+.tile-img img{position:absolute;inset:-8% 0;width:100%;height:116%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.tile:first-child .tile-img img{object-position:50% 25%}
+.tile:hover .tile-img img{transform:scale(1.04)}
+.tile::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#08090be6 0%,#08090b80 34%,transparent 62%)}
+.tile-t{position:absolute;left:0;right:0;bottom:0;padding:clamp(1.4rem,3vw,3rem)}
+.tile-t p{margin:0 0 .5rem;font-family:var(--sc-font-mono);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#5fd3ae}
+.tile-t b{display:block;font-weight:700;letter-spacing:-.04em;line-height:1;font-size:clamp(2rem,1.2rem + 2.6vw,4.4rem)}
+.tile:first-child .tile-t b{font-size:clamp(2.4rem,1.2rem + 4.4vw,6.4rem)}
+.tile-t span{display:block;margin-top:.8rem;max-width:40ch;color:#d4d6d8;font-size:1.05rem}
+.tile:focus-visible{outline:2px solid var(--clear);outline-offset:3px}
+
+@media (max-width:860px){
+  .people{grid-template-columns:1fr}
+  .pin-in{justify-content:flex-start;padding-top:1.4rem;gap:1.1rem}
+  .caps{min-height:9.5rem}
+  .cap p{font-size:1rem}
+  .use-h{grid-template-columns:1fr}
+  .moments{grid-template-columns:1fr}
+  .chiprow{flex-wrap:nowrap;overflow-x:auto;margin-left:calc(-1 * var(--g));margin-right:calc(-1 * var(--g));padding:0 var(--g) 4px;scrollbar-width:none}
+  .chat.big{gap:.6rem;padding:1rem}
+  .ask,.ans{font-size:.92rem;padding:.7rem .9rem}
+  .chat-l{font-size:.8rem}
+  .people-copy{width:auto;right:var(--g);bottom:auto;top:calc(var(--navh) + 90px)}
+  .people-copy .dx{font-size:2.5rem}
+  .people-veil{background:linear-gradient(180deg,#08090bf0 0%,#08090b99 50%,#08090b40 100%)}
+  .people-chat{left:var(--g);right:var(--g);width:auto;bottom:1.4rem}
+  .people-copy .lede5{font-size:1rem}
+  .tiles{grid-template-columns:1fr}
+  .tile,.tile:first-child{min-height:72svh}
+  .cc{height:auto;flex-wrap:wrap;padding:8px var(--g);gap:6px 14px}
+  .cc-track{flex-basis:100%;order:3}
+}
+@media (prefers-reduced-motion:reduce){
+  .cc-run,.rise span,.ans.flip,.cap .hint::after{animation:none;opacity:1;transform:none}
+  .cap{transition:none}
+}
