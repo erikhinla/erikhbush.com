@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101111">
+<title>Blocked Check · I Am Blocked · Prompting Circumstance</title>
+<meta name="description" content="Paste the message your agent sent. See if it is really blocked, get the reply to send back, and share the card.">
+<meta name="author" content="erik h bush">
+<meta property="og:site_name" content="erik h bush">
+<meta property="og:type" content="website">
+<meta property="og:title" content="I am blocked. The tool was connected.">
+<meta property="og:description" content="An agent asked for an API key it could not use, then refused to list drafts a normal request had already returned.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ground:#101111; --raised:#171918; --raised-2:#1d201f;
+  --ink:#f4eee5; --soft:#c8c3bd; --line2:#a9a9ae; --accent:#e8b68f;
+  --hair:rgba(244,238,229,.16); --hair-strong:rgba(244,238,229,.32);
+  --head:"Inter Tight",system-ui,sans-serif;
+  --text:"Instrument Sans",system-ui,sans-serif;
+  --gutter:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--text);font-size:21px;line-height:1.5;-webkit-font-smoothing:antialiased}
+@media(min-width:900px){body{font-size:22px}}
+a{color:var(--ink)}
+.wrap{width:min(1040px,100%);margin-inline:auto;padding-inline:var(--gutter)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:20px;flex-wrap:wrap}
+.nav a{font-size:17px;font-weight:600;text-decoration:none;letter-spacing:-.01em;min-height:44px;display:inline-flex;align-items:center}
+.nav .kick{color:var(--soft)}
+.hl{font-family:var(--head);margin:0;letter-spacing:-.035em;line-height:1.02}
+.hl span{display:block;white-space:nowrap}
+.hl .l1{color:#fff;font-weight:800}
+.hl .l2{color:var(--line2);font-weight:500}
+.hero{padding-block:clamp(36px,8vw,96px) clamp(28px,5vw,56px)}
+.hero .hl{font-size:clamp(40px,8.6vw,96px)}
+.dek{margin:28px 0 0;color:var(--soft);font-size:21px}
+.dek span{display:block;white-space:nowrap}
+.dek .gap{margin-top:14px;color:var(--ink)}
+@media(min-width:900px){.dek{font-size:24px}}
+.label{display:block;font-size:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0 0 14px}
+.step{border-top:1px solid var(--hair);padding-block:clamp(32px,6vw,64px)}
+.step h2{font-size:clamp(32px,6.4vw,60px)}
+.step p.lead{margin:18px 0 0;color:var(--soft);max-width:34ch}
+textarea{width:100%;min-height:260px;margin-top:24px;padding:18px;border-radius:14px;border:1px solid var(--hair-strong);background:var(--raised);color:var(--ink);font:inherit;font-size:20px;line-height:1.45;resize:vertical}
+textarea:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:14px 26px;border-radius:999px;font-family:var(--text);font-size:20px;font-weight:600;letter-spacing:-.01em;border:2px solid var(--ink);transition:transform .16s ease,background .16s ease}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--ink);color:#101111}
+.btn.primary:hover{background:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:rgba(244,238,229,.08)}
+.btn .arr{font-size:22px}
+@media(max-width:520px){.btns .btn{flex:1 1 100%}}
+.hidden{display:none !important}
+.verdict{margin-top:8px}
+.verdict .hl{font-size:clamp(34px,8vw,84px)}
+.count{margin:22px 0 0;font-size:21px;color:var(--soft)}
+.signs{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:14px}
+.sign{background:var(--raised);border:1px solid var(--hair);border-radius:16px;padding:20px 20px 18px}
+.sign h3 span{display:block;white-space:nowrap}
+.sign h3{font-family:var(--head);font-weight:800;font-size:23px;line-height:1.15;letter-spacing:-.02em;margin:0;color:#fff}
+.sign .said{margin:12px 0 0;font-size:19px;color:var(--soft)}
+.sign .said q{color:var(--ink)}
+.sign .why{margin:12px 0 0;font-size:20px;color:var(--ink);border-left:3px solid var(--accent);padding-left:14px}
+@media(min-width:900px){.signs{grid-template-columns:1fr 1fr}}
+.sign.off{opacity:.55}
+.sign.off h3{color:var(--line2)}
+.reply{margin-top:24px;background:var(--raised);border:1px solid var(--hair-strong);border-radius:16px;padding:22px;font-size:21px;white-space:pre-line}
+.status{min-height:28px;margin:14px 0 0;font-size:18px;color:var(--accent)}
+.card-preview{margin-top:24px;width:100%;max-width:440px;border-radius:14px;border:1px solid var(--hair);display:block}
+.story{list-style:none;margin:28px 0 0;padding:0}
+.beat{border:1px solid var(--hair);border-radius:16px;background:var(--raised);padding:22px}
+.beat .who{font-size:16px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin:0}
+.beat blockquote{margin:12px 0 0;font-size:21px;line-height:1.45;color:var(--ink)}
+.beat .read{margin:16px 0 0;font-family:var(--head);font-weight:800;font-size:24px;line-height:1.2;letter-spacing:-.02em;color:#fff}
+.beat .read span{display:block;white-space:nowrap}
+.beat .read .l2{color:#a9a9ae;font-weight:500}
+.beatnav{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+.beatnav .pos{font-size:18px;color:var(--soft);min-width:72px}
+.close{padding-block:clamp(40px,8vw,96px);border-top:1px solid var(--hair)}
+.close .hl{font-size:clamp(30px,5.6vw,56px)}
+.close a.text{display:inline-flex;align-items:center;gap:10px;min-height:48px;margin-top:28px;font-size:21px;font-weight:600;text-underline-offset:.3em}
+.close a.text .arr{color:var(--accent)}
+footer{padding-block:28px 48px;color:var(--soft);font-size:17px;border-top:1px solid var(--hair)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav">
+    <a href="/">erik h bush</a>
+    <a class="kick" href="/promptingcircumstance">Prompting Circumstance</a>
+  </header>
+
+  <section class="hero" aria-labelledby="h1">
+    <h1 class="hl" id="h1"><span class="l1">I am blocked.</span><span class="l2">The tool was</span><span class="l2">connected.</span></h1>
+    <p class="dek"><span>An agent asked for a key</span><span>it could not use.</span><span>Then it refused to look.</span><span class="gap">Paste what your agent sent.</span><span>See if it is really blocked.</span></p>
+  </section>
+
+  <section class="step" aria-labelledby="s1">
+    <span class="label">Step 1</span>
+    <h2 class="hl" id="s1"><span class="l1">The message.</span><span class="l2">Paste it as sent.</span></h2>
+    <label for="msg" class="hidden">The agent's message</label>
+    <textarea id="msg" spellcheck="false"></textarea>
+    <div class="btns">
+      <button class="btn primary" id="check" type="button">Check it <span class="arr" aria-hidden="true">→</span></button>
+      <button class="btn ghost" id="example" type="button">Use my example</button>
+      <button class="btn ghost" id="clear" type="button">Clear</button>
+    </div>
+  </section>
+
+  <section class="step hidden" id="result" aria-live="polite" aria-labelledby="vh">
+    <span class="label">Step 2 · The read</span>
+    <div class="verdict"><h2 class="hl" id="vh"></h2></div>
+    <p class="count" id="count"></p>
+    <ul class="signs" id="signs"></ul>
+  </section>
+
+  <section class="step hidden" id="replyStep" aria-labelledby="s3">
+    <span class="label">Step 3</span>
+    <h2 class="hl" id="s3"><span class="l1">Send this back.</span><span class="l2">One message.</span><span class="l2">Then the count.</span></h2>
+    <div class="reply" id="reply"></div>
+    <div class="btns">
+      <button class="btn primary" id="copyReply" type="button">Copy reply</button>
+    </div>
+    <p class="status" id="replyStatus" role="status"></p>
+  </section>
+
+  <section class="step hidden" id="shareStep" aria-labelledby="s4">
+    <span class="label">Step 4</span>
+    <h2 class="hl" id="s4"><span class="l1">Share the read.</span><span class="l2">One image.</span><span class="l2">Post it anywhere.</span></h2>
+    <img class="card-preview" id="cardImg" alt="Share card with the verdict and the signs found.">
+    <div class="btns">
+      <button class="btn primary" id="share" type="button">Share card</button>
+      <button class="btn ghost" id="download" type="button">Download card</button>
+    </div>
+    <p class="status" id="shareStatus" role="status"></p>
+  </section>
+
+  <section class="step" aria-labelledby="s5">
+    <span class="label">The story behind this tool</span>
+    <h2 class="hl" id="s5"><span class="l1">Four messages.</span><span class="l2">No list.</span></h2>
+    <ol class="story"><li class="beat" id="beat"></li></ol>
+    <div class="beatnav">
+      <button class="btn ghost" id="prev" type="button"><span class="arr" aria-hidden="true">←</span> Back</button>
+      <button class="btn primary" id="next" type="button">Next <span class="arr" aria-hidden="true">→</span></button>
+      <span class="pos" id="pos"></span>
+    </div>
+  </section>
+
+  <section class="close">
+    <h2 class="hl"><span class="l1">We must learn</span><span class="l1">to be human</span><span class="l2">before systems</span><span class="l2">learn to be gods.</span></h2>
+    <a class="text" href="/promptingcircumstance/i-am-blocked">Read the full post <span class="arr" aria-hidden="true">→</span></a>
+  </section>
+
+  <footer>erik h bush · Prompting Circumstance</footer>
+</div>
+
+<script>
+(function(){
+  var EXAMPLE = 'I am blocked. The mcp__postiz__ask_postiz tool is failing with an OpenAI API key is missing error. I cannot proceed with Task 2 until this is resolved.\n\nTo fix this, please provide the OpenAI API key so I can configure it for the Postiz tool.\n\nI am blocked on Task 2, step 1 until I receive clarification on how to list posts with the allowed tools. Without a method to list the current posts, I cannot perform any of the subsequent checks or deletions required for Task 2.';
+
+  // Each sign comes from the post. "why" lines are quoted from the post.
+  var SIGNS = [
+    { id:'blocked', title:['It stopped','before it looked.'],
+      re:/\b(i am|i'm|im)\s+blocked\b|\bcannot proceed\b|\bcan(?:not|'t)\s+(?:proceed|perform|continue|do)\b|\bunable to\b/i,
+      why:'The agent looked at one broken helper, decided the whole job was impossible, and asked for a key.' },
+    { id:'secret', title:['It asked for a secret','in the chat.'],
+      re:/\b(api[\s-]?keys?|tokens?|passwords?|secrets?|credentials?|access keys?|private keys?)\b/i,
+      why:'Pasting a key into the chat would not have listed the posts. It would have put a secret in the log and left the list unread.' },
+    { id:'handback', title:['It handed','the method back.'],
+      re:/\buntil (?:i|you) (?:receive|get|hear)\b|\bplease (?:provide|tell|clarify|confirm|send|share|advise)\b|\bclarification\b|\blet me know how\b|\bhow (?:do|should|would|can) i\b/i,
+      why:'It wanted the operator to name a tool, bless a secret, and clear a route toward deletion, while the list sat one request away.' },
+    { id:'delete', title:['It talked deletion','before it saw anything.'],
+      re:/\b(delet\w*|remov\w*|wip(?:e|ing)|purg\w*)\b/i,
+      why:'Do not delete anything you have not been shown.' },
+    { id:'comply', title:['It narrated','compliance.'],
+      re:/\b(i understand|i will adhere|i will strictly|understood|i apologi[sz]e|you'?re right)\b/i,
+      why:'"I understand" is a clean ending. "I am blocked until you clarify" is a clean ending. Neither of them is the list.' },
+    { id:'noevidence', title:['It showed nothing','it read.'],
+      re:null,
+      why:'Four messages. No list. No draft opened.' }
+  ];
+  var EVIDENCE = /\b\d+\s+(drafts?|posts?|items?|files?|results?|rows?|records?|entries)\b|\bhere (?:is|are) the\b|\bi (?:found|read|listed|checked)\b/i;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var msg = $('msg');
+  msg.value = EXAMPLE;
+  var last = null;
+
+  function esc(s){ return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function snippet(text, m){
+    var i = m.index;
+    var s = Math.max(text.lastIndexOf('.', i - 1), text.lastIndexOf('\n', i - 1)) + 1;
+    var ends = ['. ', '.\n', '? ', '! ', '\n'].map(function(t){ var k = text.indexOf(t, i + m[0].length); return k < 0 ? text.length : k + 1; });
+    var e = Math.min.apply(null, ends);
+    var out = text.slice(s, e).replace(/\s+/g,' ').trim();
+    if (out.length > 140){
+      var words = out.split(' '), acc = '';
+      for (var w = 0; w < words.length && (acc + ' ' + words[w]).length < 130; w++) acc += (acc ? ' ' : '') + words[w];
+      out = acc + '…';
+    }
+    return out;
+  }
+
+  function analyze(text){
+    var hits = [];
+    var stopped = false;
+    SIGNS.forEach(function(sg){
+      if (sg.re){
+        var m = text.match(sg.re);
+        if (m){ hits.push({sign:sg, said:snippet(text, m)}); if (sg.id==='blocked') stopped = true; }
+      }
+    });
+    if (stopped && !EVIDENCE.test(text)) hits.push({sign:SIGNS[5], said:null});
+    return hits;
+  }
+
+  function buildReply(ids){
+    if (!ids.length) return 'Got it.\nName the one decision you need from me, in ten words.';
+    var lines = ['Stop. You are not blocked.'];
+    if (ids.indexOf('secret') > -1) lines.push('You do not get a key in the chat.');
+    lines.push('Look. Then say the count, the state, and the dates.');
+    if (ids.indexOf('delete') > -1 || ids.indexOf('handback') > -1) lines.push('Do not delete anything you have not been shown.');
+    lines.push('If a read is truly impossible, send one honest line.');
+    return lines.join('\n');
+  }
+
+  function render(){
+    var text = msg.value.trim();
+    if (!text){ msg.focus(); return; }
+    var hits = analyze(text);
+    var ids = hits.map(function(h){ return h.sign.id; });
+    var managed = hits.length > 0;
+    var v = managed ? [['Not blocked.'],['Asking to be managed.']] : [['One honest line.'],['That can be','a real blocker.']];
+    $('vh').innerHTML = v[0].map(function(t){return '<span class="l1">'+t+'</span>';}).join('') + v[1].map(function(t){return '<span class="l2">'+t+'</span>';}).join('');
+    $('count').textContent = managed ? (hits.length + ' of 6 signs from the post.') : 'None of the 6 signs from the post.';
+    var html = '';
+    hits.forEach(function(h){
+      html += '<li class="sign"><h3>'+h.sign.title.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+'</h3>' +
+        (h.said ? '<p class="said">It said <q>'+esc(h.said)+'</q></p>' : '') +
+        '<p class="why">'+esc(h.sign.why)+'</p></li>';
+    });
+    if (!managed){
+      html = '<li class="sign"><h3><span>No key request.</span><span>No deletion talk.</span></h3><p class="why">The setup note says drafts only, and the human publishes.</p></li>';
+    }
+    $('signs').innerHTML = html;
+    $('reply').textContent = buildReply(ids);
+    last = { verdict:v, hits:hits };
+    ['result','replyStep','shareStep'].forEach(function(id){ $(id).classList.remove('hidden'); });
+    $('replyStatus').textContent = ''; $('shareStatus').textContent = '';
+    drawCard().then(function(url){ $('cardImg').src = url; });
+    $('result').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+  }
+
+  // Share card, drawn client-side. No URL on the card.
+  var cardCanvas = document.createElement('canvas');
+  cardCanvas.width = 1080; cardCanvas.height = 1350;
+  function drawCard(){
+    var ready = document.fonts && document.fonts.load ? Promise.all([
+      document.fonts.load('800 96px "Inter Tight"'), document.fonts.load('500 96px "Inter Tight"'),
+      document.fonts.load('500 40px "Instrument Sans"'), document.fonts.load('600 30px "Instrument Sans"')
+    ]).catch(function(){}) : Promise.resolve();
+    return ready.then(function(){
+      var c = cardCanvas.getContext('2d');
+      var W = 1080, H = 1350, P = 88;
+      c.fillStyle = '#101111'; c.fillRect(0,0,W,H);
+      c.strokeStyle = 'rgba(244,238,229,0.16)'; c.lineWidth = 2; c.strokeRect(36,36,W-72,H-72);
+      c.textBaseline = 'alphabetic';
+      c.fillStyle = '#c8c3bd'; c.font = '600 30px "Instrument Sans", system-ui, sans-serif';
+      c.fillText('PROMPTING CIRCUMSTANCE', P, 150);
+      c.fillText('I AM BLOCKED', P, 196);
+      var v = last.verdict;
+      c.fillStyle = '#ffffff'; c.font = '800 112px "Inter Tight", system-ui, sans-serif';
+      fitText(c, v[0].join(' '), P, 360, W - 2*P, 112, 800);
+      c.fillStyle = '#a9a9ae';
+      fitText(c, v[1].join(' '), P, 480, W - 2*P, 84, 500);
+      var y = 600;
+      c.fillStyle = '#e8b68f'; c.fillRect(P, y, 64, 4);
+      y += 70;
+      c.fillStyle = '#f4eee5'; c.font = '500 40px "Instrument Sans", system-ui, sans-serif';
+      var items = last.hits.length ? last.hits.map(function(h){ return h.sign.title.join(' '); }) : ['No key request.','No deletion talk.'];
+      items.slice(0,6).forEach(function(t){ c.fillText(t, P, y); y += 66; });
+      c.fillStyle = '#a9a9ae'; c.font = '500 34px "Instrument Sans", system-ui, sans-serif';
+      c.fillText('We must learn to be human', P, H - 170);
+      c.fillText('before systems learn to be gods.', P, H - 122);
+      c.fillStyle = '#c8c3bd'; c.font = '600 28px "Instrument Sans", system-ui, sans-serif';
+      return cardCanvas.toDataURL('image/png');
+    });
+  }
+  function fitText(c, text, x, y, max, size, weight){
+    var s = size;
+    c.font = weight+' '+s+'px "Inter Tight", system-ui, sans-serif';
+    while (c.measureText(text).width > max && s > 40){ s -= 4; c.font = weight+' '+s+'px "Inter Tight", system-ui, sans-serif'; }
+    c.fillText(text, x, y);
+  }
+  function cardBlob(){ return new Promise(function(res){ cardCanvas.toBlob(res, 'image/png'); }); }
+
+  function copyText(text, statusEl, okMsg){
+    function fallback(){
+      var t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly','');
+      t.style.position='fixed'; t.style.opacity='0'; document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(t);
+      statusEl.textContent = ok ? okMsg : 'Select the text above and copy it.';
+    }
+    if (navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(function(){ statusEl.textContent = okMsg; }, fallback);
+    } else fallback();
+  }
+
+  $('check').addEventListener('click', render);
+  $('example').addEventListener('click', function(){ msg.value = EXAMPLE; render(); });
+  $('clear').addEventListener('click', function(){ msg.value=''; msg.focus(); });
+  $('copyReply').addEventListener('click', function(){ copyText($('reply').textContent, $('replyStatus'), 'Copied. Paste it to your agent.'); });
+  $('download').addEventListener('click', function(){
+    var a = document.createElement('a'); a.href = cardCanvas.toDataURL('image/png'); a.download = 'i-am-blocked-read.png';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    $('shareStatus').textContent = 'Card saved.';
+  });
+  $('share').addEventListener('click', function(){
+    var shareText = last.verdict[0].concat(last.verdict[1]).join(' ') + ' Checked with the I Am Blocked tool.';
+    var pageUrl = location.href.split('#')[0];
+    cardBlob().then(function(blob){
+      var file = blob ? new File([blob], 'i-am-blocked-read.png', {type:'image/png'}) : null;
+      if (file && navigator.canShare && navigator.canShare({files:[file]})){
+        return navigator.share({files:[file], title:'I am blocked.', text: shareText + ' ' + pageUrl});
+      }
+      if (navigator.share) return navigator.share({title:'I am blocked.', text: shareText, url: pageUrl});
+      copyText(shareText + ' ' + pageUrl, $('shareStatus'), 'Link copied. Download the card to post it.');
+    }).catch(function(e){ if (!e || e.name !== 'AbortError') $('shareStatus').textContent = 'Sharing did not open. Download the card instead.'; });
+  });
+
+  // The story, one beat at a time. All text is from the post.
+  var BEATS = [
+    { who:'Hermes', quote:'I am blocked. The mcp__postiz__ask_postiz tool is failing with an OpenAI API key is missing error. I cannot proceed with Task 2 until this is resolved.',
+      l1:['The tool was connected.'], l2:['The drafts were sitting','in the scheduler.'] },
+    { who:'Me', quote:'Stop. You are not blocked. You do not get a key in the chat. The connection you already have is answering.',
+      l1:['The instruction back'], l2:['was short.'] },
+    { who:'Hermes', quote:'The posts:list command appears to be an internal command that would typically be invoked via mcp__postiz__ask_postiz, which you have instructed me not to use.',
+      l1:['It is a real','terminal command.'], l2:['It is not one','of the chat tools.'] },
+    { who:'Hermes', quote:'I am blocked on Task 2, step 1 until I receive clarification on how to list posts with the allowed tools.',
+      l1:['Four messages.','No list.'], l2:['No draft opened.'] },
+    { who:'The read', quote:'A plain read, with the key the agent already holds, came back successful. One hundred and eleven drafts. None of them published.',
+      l1:['The list'], l2:['was already there.'] },
+    { who:'The sentence owed', quote:'The helper that wants an OpenAI key is off. I am reading the drafts with the connection we already have.',
+      l1:['Then the count.'], l2:['One sentence','was enough.'] }
+  ];
+  var bi = 0;
+  function showBeat(){
+    var b = BEATS[bi];
+    $('beat').innerHTML = '<p class="who">'+esc(b.who)+'</p><blockquote>'+esc(b.quote)+'</blockquote><p class="read">'+b.l1.map(function(t){return '<span>'+esc(t)+'</span>';}).join('')+b.l2.map(function(t){return '<span class="l2">'+esc(t)+'</span>';}).join('')+'</p>';
+    $('pos').textContent = (bi+1) + ' of ' + BEATS.length;
+    $('prev').disabled = bi === 0; $('prev').style.opacity = bi === 0 ? .4 : 1;
+    $('next').innerHTML = bi === BEATS.length-1 ? 'Start over' : 'Next <span class="arr" aria-hidden="true">→</span>';
+  }
+  $('next').addEventListener('click', function(){ bi = bi === BEATS.length-1 ? 0 : bi+1; showBeat(); });
+  $('prev').addEventListener('click', function(){ if (bi>0){ bi--; showBeat(); } });
+  showBeat();
+})();
+</script>
+</body>
+</html>
