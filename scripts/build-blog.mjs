@@ -592,6 +592,8 @@ function mirrorSite() {
   mkdirSync(blogDist, { recursive: true });
   const images = join(ROOT, 'promptingcircumstance', 'images');
   if (existsSync(images)) cpSync(images, join(blogDist, 'images'), { recursive: true });
+  const tools = join(ROOT, 'promptingcircumstance', 'tools');
+  if (existsSync(tools)) cpSync(tools, join(blogDist, 'tools'), { recursive: true });
 }
 
 function write(file, contents) {
