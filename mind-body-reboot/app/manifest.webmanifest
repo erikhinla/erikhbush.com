@@ -1,0 +1,9 @@
+{
+  "name": "Mind Body Reboot",
+  "short_name": "Reboot",
+  "description": "60-second nervous system reset, 2-tap Body Check, and private in-home bodywork pass by Erik H. Bush.",
+  "start_url": "./?mode=reset",
+  "display": "standalone",
+  "background_color": "#EAE6DE",
+  "theme_color": "#1F564F"
+}

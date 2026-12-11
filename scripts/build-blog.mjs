@@ -19,7 +19,9 @@ const SKIP_ROOT = new Set([
   'promptingcircumstance',
   'package.json',
   'package-lock.json',
-  'vercel.json'
+  'vercel.json',
+  // Cursor/VPS pack + archived legacy booking page stay git-only
+  'mind-body-reboot'
 ]);
 
 const errors = [];
@@ -615,7 +617,19 @@ for (const post of visible) {
 }
 write('promptingcircumstance/rss.xml', renderRss(published));
 write('sitemap.xml', renderSitemap(published));
-write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+write(
+  'robots.txt',
+  [
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /mindbodyreboot',
+    'Disallow: /brainbodyreboot',
+    'Disallow: /mind-body-reboot',
+    '',
+    `Sitemap: ${SITE}/sitemap.xml`,
+    ''
+  ].join('\n')
+);
 
 const hidden = posts.length - published.length;
 console.log(`Prompting Circumstance: ${published.length} published, ${hidden} draft${hidden === 1 ? '' : 's'} ${showDrafts ? 'visible on this preview' : 'hidden'}.`);

@@ -9,17 +9,20 @@ Verify after swap:
 
     curl -s https://erikhbush.com | grep -c "Keep work moving"   # -> 1
     curl -s -o /dev/null -w "%{http_code}\n" https://erikhbush.com/scan  # -> 200
-    curl -s -o /dev/null -w "%{http_code}\n" https://erikhbush.com/brainbodyreboot  # -> 200
+    curl -s -o /dev/null -w "%{http_code}\n" https://erikhbush.com/mindbodyreboot  # -> 200
+    curl -s -o /dev/null -w "%{http_code}\n" https://erikhbush.com/mindbodyreboot/?mode=reset  # -> 200
+    curl -s -o /dev/null -w "%{http_code}\n" https://erikhbush.com/brainbodyreboot  # -> 200 (redirect page)
     curl -s https://erikhbush.com | grep -c "transformby10x.ai"  # -> 0
 
-Bundled 2026-11-29: /brainbodyreboot (Body & Brain Reboot, Erik 11-26 ruling off-pause)
-ships inside this same release folder at brainbodyreboot/index.html, byte-identical to
-the validated Cloud Hermes file (99,805 bytes, sha256 below). One swap = both changes;
-this kills the ordering conflict (adding bbr to the old live tree would 404 on swap).
+Bundled: /mindbodyreboot is the live Mind Body Reboot app (modular HTML/CSS/JS pack).
+/brainbodyreboot keeps a thin client redirect to /mindbodyreboot that preserves ?mode=reset.
+Legacy monolithic Body & Brain Reboot HTML is archived in the repo at
+mind-body-reboot/archive/brainbodyreboot-index-legacy-20261204.html (not shipped live).
+Cursor rules, deploy templates, and marketing assets live under mind-body-reboot/
+and are not overlaid by ship-release.sh.
 
-    sha256sum brainbodyreboot/index.html
-    # 4a9553fa4a856f674f748bd13a52d02540c5d847cdd588e4f03401af77fe877a
-    # (identical to source: ~/tbtx-drive-audit/deploy-prep/brainbodyreboot_index.html)
+    test -f mindbodyreboot/index.html && test -f mindbodyreboot/app.js
+    # Preview: python3 -m http.server 8080 --directory mindbodyreboot
 
 Rollback (instant, no reload):
 

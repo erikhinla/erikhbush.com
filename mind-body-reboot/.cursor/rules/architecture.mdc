@@ -1,0 +1,12 @@
+---
+description: Technical architecture, design tokens, and VPS deployment conventions for Mind Body Reboot.
+globs: ["app/**/*", "deploy/**/*"]
+alwaysApply: true
+---
+
+# Architecture & Deployment Rules
+
+- Keep `app/` dependency-free (vanilla HTML5, CSS3, ES6 JS) so it loads instantly on mobile networks and deploys cleanly on any Nginx, Caddy, or Docker VPS without build failures.
+- Preserve `?mode=reset` query parameter behavior: always open directly on the `Mind` view and allow immediate start of the 60-second orb.
+- Preserve analytics event hook calls (`trackEvent('Reset_Started')`, `trackEvent('BodyCheck_Completed')`, `trackEvent('SessionPass_Booked')`) so Meta Pixel and GA4 integrate cleanly.
+- Maintain `robots.txt` (`Disallow: /`) and `<meta name="robots" content="noindex, nofollow">` so the subpage stays unlisted from public search results.

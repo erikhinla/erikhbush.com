@@ -1,0 +1,35 @@
+# Cursor Rules — Mind Body Reboot
+
+You are assisting Erik H. Bush with editing, maintaining, and hosting the **Mind Body Reboot** web app and marketing site on his VPS.
+
+## Brand Identity & Core Strategy
+- Brand Name: Mind Body Reboot (Practitioner: Erik H. Bush).
+- Positioning: Private, in-home bodywork and nervous system recovery for athletic entrepreneurs (founders, operators, executives, creatives who train hard and work hard).
+- Lead Wedge: Free utility first. Never turn the landing experience into a traditional spa or massage sales page. Visitors always experience the 60-second 4-4-6 breathing orb (`?mode=reset`) and 2-tap Body Check before seeing the Reboot Pass.
+- Hosting: Quiet, unlisted subpage kept separate from Erik's AI workflow and advertising business. Keep `noindex, nofollow` enabled unless explicitly told otherwise.
+
+## Strict Copywriting & Voice Guardrails
+- Plain, kind, minimalist language. Active voice. Short sentences.
+- ZERO exclamation marks anywhere in UI copy, headings, labels, or buttons.
+- NEVER use these banned words: "actual", "elevate", "seamless", "unleash", "transformative", "game-changer", "ultimate", "luxury concierge", "holistic journey".
+- Focus on felt outcomes (clear head, loose neck and jaw, deeper sleep, moving freely) over session features or modality jargon.
+- Keep pricing secondary to session length and felt outcome.
+- Use plain-English depth bars (never percentages like "85%").
+- Include private in-home positioning calmly: "Private, in-home sessions for your comfort and privacy. 24 hours notice appreciated."
+
+## Visual Design System
+- Canvas Background: Sunlit limestone `#EAE6DE` and warm alabaster `#F7F5F0` with drifting warm radial light and subtle mineral paper grain.
+- Surfaces: Layered liquid-glass (`rgba(255, 255, 255, 0.56)` + `backdrop-filter: blur(18px)`) and mineral stone `#EFECE5`.
+- Primary Accent & Ink: Deep smoked eucalyptus `#1F564F` (and deep charcoal-eucalyptus `#162623` for body text).
+- Typography: `Fraunces` (editorial serif), `Plus Jakarta Sans` (clean UI), `IBM Plex Mono` (timers and secondary pricing).
+
+## App Architecture (`Mind -> Body -> Reboot`)
+1. **Mind** (default / `?mode=reset`): 60-second 4-4-6 breathing orb (4s inhale, 4s hold, 6s exhale) with optional warm Web Audio tones and mobile haptics.
+2. **Body**: 2-tap Body Check (tension area + week pace) -> recommended Reboot length -> downloadable/shareable PNG State Card -> browse All Reboots.
+3. **Reboot**: Apple-Wallet-style smoked eucalyptus Reboot Pass -> select day, time window, name/email -> opens Google Calendar invite or downloads `.ics`.
+
+## Offerings
+- `1.5 hr · First Visit (Intake Reboot)` — `$97` (new clients only): Maps & unwinds, drops the noise, full first reset.
+- `1 hr · Tune` — `$144`: Clears tight spots, sharpens focus, mid-week lift.
+- `1.5 hr · Deep` — `$197`: Opens deep load, quiets the loop, deeper sleep.
+- `2 hr · Rebuild` — `$244`: Head-to-toe release, stillness for days, full-system reset.

@@ -5,6 +5,18 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/brainbodyreboot",
+      "destination": "/mindbodyreboot",
+      "permanent": true
+    },
+    {
+      "source": "/brainbodyreboot/",
+      "destination": "/mindbodyreboot/",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     { "source": "/story", "destination": "/story.html" },
     { "source": "/hang", "destination": "/hang.html" },
@@ -18,6 +30,14 @@
     {
       "source": "/promptingcircumstance/rss.xml",
       "headers": [{ "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" }]
+    },
+    {
+      "source": "/mindbodyreboot/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    },
+    {
+      "source": "/brainbodyreboot/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
     }
   ]
 }
