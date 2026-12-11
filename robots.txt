@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /mindbodyreboot
+Disallow: /brainbodyreboot
+Disallow: /mind-body-reboot
 
 Sitemap: https://erikhbush.com/sitemap.xml

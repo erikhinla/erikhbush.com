@@ -1,0 +1,9 @@
+services:
+  mind-body-reboot:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: mind-body-reboot
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8088:80"

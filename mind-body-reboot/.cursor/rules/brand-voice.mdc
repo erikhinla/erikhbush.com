@@ -1,0 +1,16 @@
+---
+description: Strict Mind Body Reboot copywriting and brand voice guardrails for any HTML, JS, or Markdown edit.
+globs: ["app/**/*", "docs/**/*"]
+alwaysApply: true
+---
+
+# Mind Body Reboot — Voice & Copy Rules
+
+When writing or editing any user-facing text:
+1. Never use exclamation marks.
+2. Never use banned words: `actual`, `elevate`, `seamless`, `unleash`, `transformative`, `game-changer`, `ultimate`.
+3. Never use spa clichés (no "pamper", "indulge", "zen sanctuary", "treat yourself").
+4. Lead with session length and felt outcome before price.
+5. Keep sentences short, plain, kind, and grounded.
+6. Keep pricing in monospace secondary typography (`IBM Plex Mono`).
+7. Do not use percentages on Reboot depth bars; use plain-English descriptors.

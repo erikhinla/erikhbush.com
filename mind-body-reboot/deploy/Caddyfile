@@ -1,0 +1,16 @@
+# Option A: Standalone subdomain (automatic HTTPS)
+reboot.erikhbush.com {
+    root * /var/www/mindbodyreboot
+    encode gzip
+    header X-Robots-Tag "noindex, nofollow"
+    file_server
+}
+
+# Option B: Subpath on existing erikhbush.com site
+# erikhbush.com {
+#     handle_path /mindbodyreboot* {
+#         root * /var/www/mindbodyreboot
+#         header X-Robots-Tag "noindex, nofollow"
+#         file_server
+#     }
+# }

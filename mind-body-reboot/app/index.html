@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#EAE6DE" />
+  <title>Mind Body Reboot — Erik H. Bush</title>
+  <meta name="description" content="A free 60-second nervous system reset, 2-tap Body Check, and private in-home bodywork sessions by Erik H. Bush." />
+
+  <!-- Open Graph (clean sharing for ?mode=reset) -->
+  <meta property="og:title" content="Mind Body Reboot — 60-Second Reset" />
+  <meta property="og:description" content="Take 60 seconds to drop your shoulders, unclench your jaw, and check where your body is holding the week." />
+  <meta property="og:type" content="website" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Drifting warm radial ambient light + mineral paper grain -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="grain-overlay"></div>
+  </div>
+
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand-mark">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span class="brand-title">Mind Body Reboot</span>
+      </div>
+      <span class="practitioner-tag">Erik H. Bush</span>
+    </header>
+
+    <main class="screens">
+      <!-- ==================== SCREEN 1: MIND ==================== -->
+      <section id="screen-mind" class="screen active" aria-label="Mind 60-second reset">
+        <div class="screen-header">
+          <p class="eyebrow">60-Second Reset</p>
+          <h1>Drop your shoulders.<br />Unclench your jaw.</h1>
+          <p class="lead">Follow four slow 4–4–6 cycles. Feel your system settle before you look at anything else.</p>
+        </div>
+
+        <div class="orb-stage glass-card">
+          <div class="orb-wrapper" id="orb-wrapper" data-phase="idle">
+            <div class="orb-halo"></div>
+            <div class="orb-ring orb-ring-outer"></div>
+            <div class="orb-ring orb-ring-mid"></div>
+            <div class="orb-core" id="orb-core">
+              <span class="orb-cue" id="orb-cue">Ready</span>
+              <span class="orb-timer mono" id="orb-timer">01:00</span>
+            </div>
+          </div>
+
+          <p class="cadence-note mono" id="cadence-note">Inhale 4s · Hold 4s · Exhale 6s</p>
+
+          <div class="orb-controls">
+            <button type="button" class="btn-primary" id="btn-toggle-reset">Start 60s Reset</button>
+            <button type="button" class="btn-ghost" id="btn-toggle-sound" aria-pressed="true">Sound: On</button>
+          </div>
+
+          <div class="post-reset-prompt hidden" id="post-reset-prompt">
+            <p>Notice the drop in your chest and jaw. Ready to see where the week is sitting?</p>
+            <button type="button" class="btn-link" data-nav="body">Continue to 2-Tap Body Check →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 2: BODY ==================== -->
+      <section id="screen-body" class="screen" aria-label="Body 2-tap check">
+        <div class="screen-header">
+          <p class="eyebrow">2-Tap Body Check</p>
+          <h1>Where is the week sitting right now?</h1>
+          <p class="lead">Two quick taps map your current load to the right Reboot length.</p>
+        </div>
+
+        <div class="glass-card check-card">
+          <div class="check-group">
+            <p class="check-label">1. Where do you feel tension?</p>
+            <div class="pill-grid" id="tension-options">
+              <button type="button" class="pill" data-tension="neck-jaw">Neck &amp; jaw</button>
+              <button type="button" class="pill" data-tension="hips-back">Hips &amp; low back</button>
+              <button type="button" class="pill" data-tension="wired-mind">Wired mind / 2 AM wake-ups</button>
+              <button type="button" class="pill" data-tension="full-body">Heavy training / full body</button>
+            </div>
+          </div>
+
+          <div class="check-group">
+            <p class="check-label">2. How has your week felt?</p>
+            <div class="pill-grid" id="pace-options">
+              <button type="button" class="pill" data-pace="first-time">First time working with Erik</button>
+              <button type="button" class="pill" data-pace="mid-week">Mid-week tight spots</button>
+              <button type="button" class="pill" data-pace="heavy-week">Heavy output week</button>
+              <button type="button" class="pill" data-pace="stacked">Weeks stacked up</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommendation + State Card -->
+        <div class="glass-card recommendation-card hidden" id="recommendation-card">
+          <div class="rec-header">
+            <span class="eyebrow">Recommended Reboot</span>
+            <span class="mono price-secondary" id="rec-price">$97</span>
+          </div>
+          <h2 id="rec-title">1.5 hr · First Visit (Intake Reboot)</h2>
+          <p class="rec-summary" id="rec-summary">Maps and unwinds where you hold tension, drops the noise, and gives you a full first reset.</p>
+
+          <div class="depth-bars" id="rec-bars"></div>
+
+          <div class="rec-actions">
+            <button type="button" class="btn-primary" id="btn-select-recommended">Open Reboot Pass</button>
+            <button type="button" class="btn-ghost" id="btn-share-card">Share State Card</button>
+          </div>
+          <p class="share-status mono" id="share-status" aria-live="polite"></p>
+        </div>
+
+        <!-- All Reboots -->
+        <div class="all-reboots">
+          <p class="eyebrow">All Reboots · Private In-Home Sessions</p>
+          <div class="reboot-list" id="reboot-list"></div>
+        </div>
+      </section>
+
+      <!-- ==================== SCREEN 3: REBOOT ==================== -->
+      <section id="screen-reboot" class="screen" aria-label="Reboot Pass booking">
+        <div class="screen-header">
+          <p class="eyebrow">Reboot Pass</p>
+          <h1>Private, in-home sessions.</h1>
+          <p class="lead">Sessions take place in your space so you never have to drive home right after your nervous system settles.</p>
+        </div>
+
+        <!-- Apple-Wallet-style Smoked Eucalyptus Pass -->
+        <div class="wallet-pass">
+          <div class="pass-top">
+            <div>
+              <span class="pass-brand">MIND BODY REBOOT</span>
+              <h2 id="pass-session-name">1.5 hr · First Visit</h2>
+            </div>
+            <span class="pass-price mono" id="pass-session-price">$97</span>
+          </div>
+          <p class="pass-outcome" id="pass-session-outcome">Maps &amp; unwinds · Drops the noise · Full first reset</p>
+
+          <div class="pass-divider"></div>
+
+          <form id="booking-form" class="pass-form">
+            <div class="form-row">
+              <label for="select-tier">Session Length</label>
+              <select id="select-tier" name="tier"></select>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="input-date">Preferred Day</label>
+                <input type="date" id="input-date" name="date" required />
+              </div>
+              <div class="form-row">
+                <label for="select-window">Time Window</label>
+                <select id="select-window" name="window">
+                  <option value="09:00">Morning (9:00 AM)</option>
+                  <option value="12:30">Midday (12:30 PM)</option>
+                  <option value="16:00">Late Afternoon (4:00 PM)</option>
+                  <option value="19:00">Evening (7:00 PM)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label for="input-name">Your Name</label>
+              <input type="text" id="input-name" name="name" placeholder="First and last name" required />
+            </div>
+
+            <div class="form-row">
+              <label for="input-email">Email</label>
+              <input type="email" id="input-email" name="email" placeholder="you@domain.com" required />
+            </div>
+
+            <div class="form-row">
+              <label for="input-notes">Where are you holding tension? (Optional)</label>
+              <input type="text" id="input-notes" name="notes" placeholder="Neck, lower back, light sleep" />
+            </div>
+
+            <div class="pass-actions">
+              <button type="submit" class="btn-pass-primary">Open in Google Calendar</button>
+              <button type="button" class="btn-pass-secondary" id="btn-download-ics">Download .ics Invite</button>
+            </div>
+          </form>
+
+          <p class="pass-footnote">In-home sessions for your privacy and comfort. 24 hours notice appreciated · Erik H. Bush</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Dock Navigation: Mind | Body | Reboot -->
+    <nav class="bottom-dock" aria-label="Primary navigation">
+      <button type="button" class="dock-item active" data-nav="mind" aria-current="page">
+        <span class="dock-dot"></span>
+        <span>Mind</span>
+      </button>
+      <button type="button" class="dock-item" data-nav="body">
+        <span class="dock-dot"></span>
+        <span>Body</span>
+      </button>
+      <button type="button" class="dock-item" data-nav="reboot">
+        <span class="dock-dot"></span>
+        <span>Reboot</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Hidden canvas for Shareable State Card PNG generation -->
+  <canvas id="state-card-canvas" width="1080" height="1350" class="hidden" aria-hidden="true"></canvas>
+
+  <script src="app.js"></script>
+</body>
+</html>
