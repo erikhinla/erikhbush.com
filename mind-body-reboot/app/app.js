@@ -443,6 +443,16 @@ function selectRebootTier(tierId) {
 selectTierEl.addEventListener("change", (e) => selectRebootTier(e.target.value));
 selectRebootTier("first-visit");
 
+function escapeIcsText(value) {
+  return String(value)
+    .replace(/\\/g, "\\\\")
+    .replace(/;/g, "\\;")
+    .replace(/,/g, "\\,")
+    .replace(/\r\n/g, "\\n")
+    .replace(/\n/g, "\\n")
+    .replace(/\r/g, "\\n");
+}
+
 function getBookingPayload() {
   const tier = REBOOTS.find((r) => r.id === selectTierEl.value) || REBOOTS[0];
   const dateStr = inputDateEl.value;
@@ -497,9 +507,9 @@ document.getElementById("btn-download-ics").addEventListener("click", () => {
     "BEGIN:VEVENT",
     `DTSTART:${b.fmtUTC(b.start)}`,
     `DTEND:${b.fmtUTC(b.end)}`,
-    `SUMMARY:${b.title}`,
-    `DESCRIPTION:${b.details}`,
-    `ATTENDEE;CN=${CONFIG.practitionerName}:mailto:${CONFIG.practitionerEmail}`,
+    `SUMMARY:${escapeIcsText(b.title)}`,
+    `DESCRIPTION:${escapeIcsText(b.details)}`,
+    `ATTENDEE;CN=${escapeIcsText(CONFIG.practitionerName)}:mailto:${CONFIG.practitionerEmail}`,
     "END:VEVENT",
     "END:VCALENDAR",
   ].join("\r\n");
