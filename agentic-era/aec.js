@@ -1,4 +1,4 @@
-// Agentic-Era Infra, cinematic cut. Plays footage only while on screen; reveals title cards; drives the reel rail and progress hairline.
+// How I work with AI, cinematic cut. Plays footage only while on screen; reveals title cards; drives the reel rail and progress hairline.
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reels = [...document.querySelectorAll('[data-reel]')];
