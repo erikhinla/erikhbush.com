@@ -1,0 +1,32 @@
+/* Shared menu and footer for every erikhbush.com page. */
+.shell-bar{--sb-bg:rgba(14,15,15,.78);--sb-ink:#f2f1ee;--sb-soft:#a9abae;--sb-line:rgba(255,255,255,.12);
+  position:sticky;top:0;z-index:200;background:var(--sb-bg);color:var(--sb-ink);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--sb-line);
+  font:500 14px/1.2 "Instrument Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:0;text-transform:none}
+.shell-bar.is-float{position:fixed;left:0;right:0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0));border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+html:not([data-theme="dark"]) .shell-bar.is-light{--sb-bg:rgba(243,243,241,.88);--sb-ink:#141516;--sb-soft:#5d6064;--sb-line:rgba(20,21,22,.12)}
+.shell-in{max-width:1240px;margin:0 auto;height:60px;padding:0 20px;display:flex;align-items:center;gap:18px}
+.shell-brand{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:-.02em;color:var(--sb-ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.shell-brand i{display:block;width:38px;height:21px;background:currentColor;-webkit-mask:url(/home/ehb.png) center/contain no-repeat;mask:url(/home/ehb.png) center/contain no-repeat}
+.shell-links{display:flex;gap:20px;align-items:center}
+.shell-links a{color:var(--sb-soft);text-decoration:none;white-space:nowrap;transition:color .2s}
+.shell-links a:hover,.shell-links a[aria-current]{color:var(--sb-ink)}
+.shell-links a.shell-cta{color:var(--sb-ink);border:1px solid var(--sb-line);border-radius:999px;padding:8px 14px}
+.shell-menu{display:none;position:relative}
+.shell-menu summary{font:inherit;line-height:1.2;list-style:none;cursor:pointer;border:1px solid var(--sb-line);border-radius:999px;padding:8px 14px;color:var(--sb-ink)}
+.shell-menu summary::-webkit-details-marker{display:none}
+.shell-menu[open] summary{background:var(--sb-ink);color:var(--sb-bg)}
+.shell-menu nav{position:absolute;right:0;top:calc(100% + 10px);min-width:220px;background:#141516;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px;display:grid;box-shadow:0 24px 48px -16px rgba(0,0,0,.6)}
+.shell-menu nav a{color:#f2f1ee;text-decoration:none;padding:12px 14px;border-radius:10px;font-size:16px}
+.shell-menu nav a:hover{background:rgba(255,255,255,.07)}
+@media(max-width:900px){.shell-links{display:none}.shell-menu{display:block}}
+
+.shell-foot{background:#0e0f0f;color:#a9abae;border-top:1px solid rgba(255,255,255,.1);
+  font:400 14px/1.5 "Instrument Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;text-transform:none;letter-spacing:0}
+.shell-foot .shell-in{height:auto;padding:40px 20px 48px;display:grid;grid-template-columns:1.2fr 2fr;gap:28px;align-items:start}
+.shell-foot .shell-brand{color:#f2f1ee}
+.shell-foot p{margin:10px 0 0;max-width:30ch}
+.shell-foot ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:10px 32px;justify-content:start}
+.shell-foot a{color:#a9abae;text-decoration:none}
+.shell-foot a:hover{color:#f2f1ee}
+@media(max-width:700px){.shell-foot .shell-in{grid-template-columns:1fr}.shell-foot ul{grid-template-columns:repeat(2,minmax(0,1fr))}}

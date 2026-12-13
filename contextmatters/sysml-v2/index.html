@@ -298,8 +298,8 @@
     }
   </style>
 <script src="/typeset.js" defer></script>
-</head>
-<body>
+<link rel="stylesheet" href="/shell.css?v=s1"></head>
+<body><header class="shell-bar "><div class="shell-in"><a class="shell-brand" href="/" aria-label="erik h bush, home"><i aria-hidden="true"></i>erik h bush</a><nav class="shell-links" aria-label="Primary"><a href="/scan">Fog Scan</a><a href="/#builds">Builds</a><a href="/#frameworks">Frameworks</a><a href="/agentic-era">How I work</a><a href="/promptingcircumstance">Writing</a><a href="/story">My story</a><a class="shell-cta" href="/#contact">Contact</a></nav><details class="shell-menu"><summary>Menu</summary><nav aria-label="Primary, compact"><a href="/scan">Fog Scan</a><a href="/#builds">Builds</a><a href="/#frameworks">Frameworks</a><a href="/agentic-era">How I work</a><a href="/promptingcircumstance">Writing</a><a href="/story">My story</a><a href="/#contact">Contact</a></nav></details></div></header>
   <div class="topbar">
     <a href="/contextmatters">&larr; Back to Context Matters</a>
     <span>ERIKHBUSH.COM // APPLIED MBSE CASE STUDY</span>
@@ -361,7 +361,7 @@
             <tr>
               <td><strong>Hermes VPS &amp; Cloud Stack</strong></td>
               <td><code>connection</code>, <code>interface def</code></td>
-              <td>Models Netcup VPS (<code>159.195.251.226</code>) via <code>nginx</code>, Vertex AI failover, Postiz drafts, Resend, and hard budget/publish locks.</td>
+              <td>Models Netcup VPS (<code>vps-host</code>) via <code>nginx</code>, Vertex AI failover, Postiz drafts, Resend, and hard budget/publish locks.</td>
             </tr>
             <tr>
               <td><strong>Context Keystones &amp; FLOW</strong></td>
@@ -499,12 +499,12 @@
       <div class="card">
         <h2>Netcup VPS &amp; Hermes Topology (<code>TBTX_HermesInfrastructure</code>)</h2>
         <p class="lead">
-          Click any subsystem below to inspect its ports, configuration paths, and machine-enforced safety constraints on Netcup VPS <code>159.195.251.226</code>.
+          Click any subsystem below to inspect its ports, configuration paths, and machine-enforced safety constraints on Netcup VPS <code>vps-host</code>.
         </p>
         <div class="grid-3">
           <div class="node-card selected" onclick="selectNode('vps', this)">
             <div class="eyebrow">Zone 01 &middot; Netcup VPS</div>
-            <h3>159.195.251.226 (nginx)</h3>
+            <h3>vps-host (nginx)</h3>
             <p>Hosts <code>erikhbush.com</code> and <code>transformby10x.com</code> via <code>nginx</code>, plus Hermes Agent <code>v0.21.5</code>, SearXNG, and Postiz Docker.</p>
           </div>
           <div class="node-card" onclick="selectNode('gcp', this)">
@@ -520,9 +520,9 @@
         </div>
 
         <div id="node-inspector" class="metric-box" style="margin-top:1.25rem; background: var(--surface-alt);">
-          <h3 id="insp-title">Selected: Netcup VPS (159.195.251.226)</h3>
+          <h3 id="insp-title">Selected: Netcup VPS (vps-host)</h3>
           <p id="insp-body">
-            <strong>Web Server:</strong> <code>nginx (/etc/nginx/sites-enabled/)</code> serving <code>erikhbush.com</code> (B2C lane) and <code>transformby10x.com</code> (B2B hub, Next.js :3100, PROOF container :3000).<br/>
+            <strong>Web Server:</strong> <code>nginx (web server config/)</code> serving <code>erikhbush.com</code> (B2C lane) and <code>transformby10x.com</code> (B2B hub, Next.js :3100, PROOF container :3000).<br/>
             <strong>Guardrail:</strong> <code>SOUL.md</code> hard lock forbids Hermes from writing to <code>nginx</code>-served paths or touching production containers.
           </p>
         </div>
@@ -541,10 +541,10 @@
     port def BillingCutoffPort;
 
     part def NetcupVPS {
-        attribute ipAddress : String = "159.195.251.226";
-        attribute webServer : String = "nginx (/etc/nginx/sites-enabled/)";
-        attribute configPath : String = "/root/.hermes/config.yaml";
-        attribute brandCanonPath : String = "/root/.hermes/brand/brand-copy.md";
+        attribute ipAddress : String = "vps-host";
+        attribute webServer : String = "nginx (web server config/)";
+        attribute configPath : String = "agent config file";
+        attribute brandCanonPath : String = "brand copy file";
 
         part hostedSites {
             attribute erikhbushCom : String = "erikhbush.com (nginx vhost, B2C lane)";
@@ -562,7 +562,7 @@
         }
 
         part postizDocker {
-            attribute url : String = "https://postiz.transformby10x.com";
+            attribute url : String = "https://social scheduler host";
             attribute autoPublishAllowed : Boolean = false;
             port draftIn : ~DraftPublishPort;
         }
@@ -714,8 +714,8 @@
 
     const nodeInfo = {
       vps: {
-        title: 'Selected: Netcup VPS (159.195.251.226)',
-        body: '<strong>Web Server:</strong> <code>nginx (/etc/nginx/sites-enabled/)</code> serving <code>erikhbush.com</code> (B2C lane) and <code>transformby10x.com</code> (B2B hub, Next.js :3100, PROOF container :3000).<br/><strong>Guardrail:</strong> <code>SOUL.md</code> hard lock forbids Hermes from writing to <code>nginx</code>-served paths or touching production containers.'
+        title: 'Selected: Netcup VPS (vps-host)',
+        body: '<strong>Web Server:</strong> <code>nginx (web server config/)</code> serving <code>erikhbush.com</code> (B2C lane) and <code>transformby10x.com</code> (B2B hub, Next.js :3100, PROOF container :3000).<br/><strong>Guardrail:</strong> <code>SOUL.md</code> hard lock forbids Hermes from writing to <code>nginx</code>-served paths or touching production containers.'
       },
       gcp: {
         title: 'Selected: Google Cloud Stack (Vertex AI + Cloud Run)',
@@ -723,7 +723,7 @@
       },
       ext: {
         title: 'Selected: External Command, Mail & Draft Gateways',
-        body: '<strong>Channels:</strong> 4-tab Telegram gateway, Resend mail gate on <code>transformby10x.com</code>, Postiz at <code>postiz.transformby10x.com</code>.<br/><strong>Guardrail:</strong> <code>ZeroAutonomousPublish</code> enforces draft-only Postiz posts and non-merging GitHub PRs.'
+        body: '<strong>Channels:</strong> 4-tab Telegram gateway, Resend mail gate on <code>transformby10x.com</code>, Postiz at <code>social scheduler host</code>.<br/><strong>Guardrail:</strong> <code>ZeroAutonomousPublish</code> enforces draft-only Postiz posts and non-merging GitHub PRs.'
       }
     };
     function selectNode(key, el) {
@@ -896,5 +896,5 @@
 
 </div></section>
 <script src="/contextmatters/cmsc.js"></script>
-</body>
+<footer class="shell-foot"><div class="shell-in"><div><a class="shell-brand" href="/" aria-label="erik h bush, home"><i aria-hidden="true"></i>erik h bush</a><p>Clear context, with AI and with people.</p></div><ul><li><a href="/scan">Fog Scan</a></li><li><a href="/#builds">Builds</a></li><li><a href="/#frameworks">Frameworks</a></li><li><a href="/agentic-era">How I work with AI</a></li><li><a href="/promptingcircumstance">Prompting Circumstance</a></li><li><a href="/story">My story</a></li><li><a href="/thestorm">The Storm</a></li><li><a href="/#contact">Contact</a></li><li><a href="https://www.linkedin.com/in/erik-h-bush/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></div></footer></body>
 </html>
