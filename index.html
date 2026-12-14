@@ -11,7 +11,7 @@
   <script>try{var t=localStorage.getItem('ehb-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f3f3f1;
@@ -891,140 +891,114 @@
   <meta property="og:url" content="https://erikhbush.com/" />
   <meta property="og:image" content="https://erikhbush.com/home/erik-portrait.jpg" />
   <link rel="stylesheet" href="/shell.css?v=s1" />
+  <link rel="stylesheet" href="/buttons.css" />
+  <link rel="stylesheet" href="/home/film-story.css" />
 </head>
 <body>
-  <header class="shell-bar is-light"><div class="shell-in"><a class="shell-brand" href="/" aria-label="erik h bush, home"><i aria-hidden="true"></i>erik h bush</a><nav class="shell-links" aria-label="Primary"><a href="/scan">Fog Scan</a><a href="/#builds">Builds</a><a href="/#frameworks">Frameworks</a><a href="/agentic-era">How I work</a><a href="/promptingcircumstance">Writing</a><a href="/story">My story</a><a class="shell-cta" href="/#contact">Contact</a></nav><details class="shell-menu"><summary>Menu</summary><nav aria-label="Primary, compact"><a href="/scan">Fog Scan</a><a href="/#builds">Builds</a><a href="/#frameworks">Frameworks</a><a href="/agentic-era">How I work</a><a href="/promptingcircumstance">Writing</a><a href="/story">My story</a><a href="/#contact">Contact</a></nav></details><button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark mode"><span class="theme-dot"></span></button></div></header>
+  <header class="shell-bar is-float"><div class="shell-in"><a class="shell-brand" href="/" aria-label="erik h bush, home"><i aria-hidden="true"></i>erik h bush</a><nav class="shell-links" aria-label="Primary"><a href="/scan">Fog Scan</a><a href="/#builds">Builds</a><a href="/#frameworks">Frameworks</a><a href="/agentic-era">How I work</a><a href="/promptingcircumstance">Writing</a><a href="/story">My story</a><a class="shell-cta" href="/#contact">Contact</a></nav><details class="shell-menu"><summary>Menu</summary><nav aria-label="Primary, compact"><a href="/scan">Fog Scan</a><a href="/#builds">Builds</a><a href="/#frameworks">Frameworks</a><a href="/agentic-era">How I work</a><a href="/promptingcircumstance">Writing</a><a href="/story">My story</a><a href="/#contact">Contact</a></nav></details><button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle light or dark mode"><span class="theme-dot"></span></button></div></header>
 
-  <main>
-    <!-- 1. HERO -->
-    <section class="hero" id="top">
-      <span class="eyebrow">erik h bush · Context matters</span>
-      <h1>
-        Be understood the first time.
-        <span class="hero-line-2">By people. By AI.</span>
-      </h1>
-      <p class="subhead">Goal, reason and limits make an ask clear to both. Learning it with AI makes it easier with people too.</p>
-      <div class="doors-hero"><a href="/scan" class="cta-btn">Run the free Fog Scan</a><a class="text-door" href="#builds">See the builds</a><a class="text-door" href="/story">My story</a></div>
-    </section>
+  <!-- FILM STORY: one thread, the fog thins scene by scene -->
+  <div class="fs" id="top">
+    <div class="fs-veil" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="fs-meter" aria-hidden="true"><span class="fs-meter-l">Fog</span><span class="fs-meter-v" id="fsMeter">100%</span><span class="fs-meter-t"><b id="fsMeterBar"></b></span></div>
 
-    <!-- 2. THE THREE PARTS -->
-    <section id="three-parts">
-      <span class="eyebrow">How</span>
-      <h2>Three parts make context clear.</h2>
-      <div class="parts-grid">
-        <button type="button" class="part-card" data-jump="goal">
-          <span class="part-num">01</span>
-          <div>
-            <div class="part-title">Goal</div>
-            <p class="part-desc">What done looks like. What should exist at the end?</p>
-          </div>
-          <span class="part-hint">See it &darr;</span>
-        </button>
-        <button type="button" class="part-card" data-jump="reason">
-          <span class="part-num">02</span>
-          <div>
-            <div class="part-title">Reason</div>
-            <p class="part-desc">Why it matters. Who is it for? Why now?</p>
-          </div>
-          <span class="part-hint">See it &darr;</span>
-        </button>
-        <button type="button" class="part-card" data-jump="limits">
-          <span class="part-num">03</span>
-          <div>
-            <div class="part-title">Limits</div>
-            <p class="part-desc">What it can't be. Budget, time, must-nots.</p>
-          </div>
-          <span class="part-hint">See it &darr;</span>
-        </button>
+    <section class="sc" data-fog="1" aria-labelledby="sc1h">
+      <div class="sc-film"><video data-src="/home/film/s1-arrival.mp4" poster="/home/film/s1-arrival.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="sc-copy">
+        <span class="sc-n">erik h bush · Context matters</span>
+        <h1 class="sc-h" id="sc1h">Tools got faster.<em>Days got foggier.</em></h1>
+        <p class="sc-sub">Every ping is small. Together they bury the work.</p>
+        <p class="sc-fact"><b>Every 2 minutes,</b> a meeting, email or chat breaks into core work hours. <span class="nb">275 times a day.</span><a class="fn" href="#src-1" aria-label="Source 1">1</a></p>
+        <p class="sc-skip"><a href="/scan">Run the free Fog Scan</a><a href="#builds">See the builds</a></p>
       </div>
     </section>
 
-    <!-- 3. SIMULATOR -->
-    <section id="proof">
-      <span class="eyebrow">What it looks like</span>
-      <h2>Same ask. Two ways.</h2>
-      <p class="subhead">AI and people read an ask the same way: through the context they already hold.</p>
-
-      <div class="sim-stage" id="simStage" data-mode="unclear" data-audience="ai">
-        <div class="sim-controls">
-          <div class="segmented" role="group" aria-label="Context state">
-            <button type="button" class="seg-btn" data-state="unclear" aria-pressed="true">Unclear // Fog</button>
-            <button type="button" class="seg-btn" data-state="clear" aria-pressed="false">Clear // 3 Parts</button>
-          </div>
-          <div class="segmented" role="group" aria-label="Audience">
-            <button type="button" class="seg-btn" data-aud="ai" aria-pressed="true">To an AI</button>
-            <button type="button" class="seg-btn" data-aud="friend" aria-pressed="false">To a friend</button>
-          </div>
-        </div>
-
-        <div class="meter-row">
-          <span class="meter-label">Signal</span>
-          <div class="meter-track"><div class="meter-fill"></div></div>
-          <span class="meter-val" id="meterVal">18% FOG</span>
-        </div>
-
-        <div class="sim-card">
-          <div class="sim-card-head">
-            <span class="status-badge" id="statusBadge">UNCLEAR // FOG &middot; TO AN AI TOOL</span>
-          </div>
-          <div class="ask-box" id="askBox"></div>
-          <div class="result-box">
-            <span class="result-label">What you get back</span>
-            <p class="result-text" id="resultText"></p>
-          </div>
-        </div>
-        <p class="sim-caption">Same three parts. Same result on both sides.</p>
+    <section class="sc" data-fog=".85" aria-labelledby="sc2h">
+      <div class="sc-film"><video data-src="/home/film/s2-after-hours.mp4" poster="/home/film/s2-after-hours.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="sc-copy">
+        <span class="sc-n">02 · After hours</span>
+        <h2 class="sc-h" id="sc2h">The fog doesn't<em>clock out.</em></h2>
+        <p class="sc-sub">Unfinished work follows into the evening, one message at a time.</p>
+        <p class="sc-fact"><b>50+ messages</b> outside core hours for the average worker. Meetings after 8 pm up 16% in a year.<a class="fn" href="#src-1" aria-label="Source 1">1</a></p>
       </div>
     </section>
 
-    <!-- 4. THE OUTCOME -->
-    <section id="outcome">
-      <span class="eyebrow">What changes</span>
-      <div class="outcome-strip">
-        <div class="outcome-item">
-          <div class="outcome-title">Heard.</div>
-          <p class="outcome-desc">Your point lands on the first try.</p>
-        </div>
-        <div class="outcome-item">
-          <div class="outcome-title">Fewer redos.</div>
-          <p class="outcome-desc">The right result on the first ask.</p>
-        </div>
-        <div class="outcome-item">
-          <div class="outcome-title">Less friction.</div>
-          <p class="outcome-desc">No guessing at what was meant.</p>
+    <section class="sc sc--peak" data-fog=".7" aria-labelledby="sc3h">
+      <div class="sc-film"><video data-src="/home/film/s3-peak.mp4" poster="/home/film/s3-peak.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="sc-copy">
+        <span class="sc-n">03 · Same miss</span>
+        <h2 class="sc-h" id="sc3h">A vague ask misses twice.<em>With people. With AI.</em></h2>
+        <p class="sc-sub">Both fill the gaps with their own context. The fix is the same for both.</p>
+        <p class="sc-fact"><b>"If they'd be confused, Claude will be too."</b> Anthropic's own test for a prompt: show it to a colleague first.<a class="fn" href="#src-2" aria-label="Source 2">2</a></p>
+        <p class="sc-fact"><b>Half</b> of employees strongly agree they know what's expected of them at work.<a class="fn" href="#src-3" aria-label="Source 3">3</a></p>
+      </div>
+    </section>
+
+    <section class="sc sc--sim" data-fog=".55" id="proof" aria-labelledby="sc4h">
+      <div class="sc-film"><video data-src="/home/film/s4-three-parts.mp4" poster="/home/film/s4-three-parts.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="sc-copy">
+        <span class="sc-n">04 · Three parts</span>
+        <h2 class="sc-h" id="sc4h">Goal. Reason. Limits.<em>Clear to both.</em></h2>
+        <p class="sc-sub">Same three parts work on people and on AI.</p>
+        <ul class="sc-parts">
+          <li><button type="button" data-jump="goal"><b>Goal</b> What done looks like.</button><a class="fn" href="#src-4" aria-label="Source 4">4</a></li>
+          <li><button type="button" data-jump="reason"><b>Reason</b> Why it matters, and for whom.</button><a class="fn" href="#src-2" aria-label="Source 2">2</a></li>
+          <li><button type="button" data-jump="limits"><b>Limits</b> What it can't be.</button><a class="fn" href="#src-5" aria-label="Source 5">5</a></li>
+        </ul>
+        <p class="sc-fact">Specific goals beat "do your best."<a class="fn" href="#src-4" aria-label="Source 4">4</a> Armies write orders the same way: purpose, end state, limits.<a class="fn" href="#src-5" aria-label="Source 5">5</a></p>
+      </div>
+      <div class="sc-panel">
+        <div class="sim-stage" id="simStage" data-mode="unclear" data-audience="ai">
+          <div class="sim-controls">
+            <div class="segmented" role="group" aria-label="Context state">
+              <button type="button" class="seg-btn" data-state="unclear" aria-pressed="true">Unclear</button>
+              <button type="button" class="seg-btn" data-state="clear" aria-pressed="false">Three parts</button>
+            </div>
+            <div class="segmented" role="group" aria-label="Audience">
+              <button type="button" class="seg-btn" data-aud="ai" aria-pressed="true">To an AI</button>
+              <button type="button" class="seg-btn" data-aud="friend" aria-pressed="false">To a friend</button>
+            </div>
+          </div>
+          <div class="meter-row">
+            <span class="meter-label">Signal</span>
+            <div class="meter-track"><div class="meter-fill"></div></div>
+            <span class="meter-val" id="meterVal">18% FOG</span>
+          </div>
+          <div class="sim-card">
+            <div class="sim-card-head"><span class="status-badge" id="statusBadge">UNCLEAR · TO AN AI TOOL</span></div>
+            <div class="ask-box" id="askBox"></div>
+            <div class="result-box">
+              <span class="result-label">What comes back</span>
+              <p class="result-text" id="resultText"></p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. GAME EMBLEM + PRIMARY CTA -->
-    <section id="next">
-      <div class="game-emblem">
-        <div class="game-top">
-          <div class="game-lockup">
-            <span class="game-icon">CC</span>
-            <span class="game-title">Clear Context</span>
-          </div>
-          <span class="game-badge">Game &middot; Coming soon</span>
-        </div>
-        <p class="game-prompt">Tap to keep clear context and dismiss the fog:</p>
-        <div class="chip-row" id="chipRow">
-          <button type="button" class="game-chip" data-kind="clear">+ Goal: PM Role</button>
-          <button type="button" class="game-chip" data-kind="fog">~ "Make it pop"</button>
-          <button type="button" class="game-chip" data-kind="clear">+ Limit: 1 Page</button>
-        </div>
-        <p class="game-feedback" id="gameFeedback" aria-live="polite"></p>
-      </div>
-
-      <div class="cta-block">
-        <h2>Where does context get lost in a day?</h2>
-        <p class="subhead">Digital Fog Scan finds the spots. Daily Friction Check clears one at a time.</p>
-        <div class="cta-actions">
-          <a href="/scan" class="cta-btn">Run the Fog Scan</a>
-          <span class="cta-note">8 questions. No charge.</span>
-        </div>
+    <section class="sc" data-fog=".4" aria-labelledby="sc5h">
+      <div class="sc-film"><video data-src="/home/film/s5-comes-back.mp4" poster="/home/film/s5-comes-back.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+      <div class="sc-copy">
+        <span class="sc-n">05 · Comes back</span>
+        <h2 class="sc-h" id="sc5h">Fast work that missed<em>comes back slower.</em></h2>
+        <p class="sc-sub">Output that looks done but lacks context lands on someone else's desk to redo.</p>
+        <p class="sc-fact"><b>40%</b> of US desk workers got polished-looking work with no substance in the past month. <b>Nearly 2 hours</b> to deal with each one.<a class="fn" href="#src-6" aria-label="Source 6">6</a></p>
+        <p class="sc-fact">AI lifts speed and quality when the task is clear and fits. Answers get worse when it doesn't.<a class="fn" href="#src-7" aria-label="Source 7">7</a></p>
       </div>
     </section>
 
+    <section class="sc sc--clear" data-fog="0" id="next" aria-labelledby="sc6h">
+      <div class="sc-film sc-film--still"><img src="/home/film/s6-clear.jpg" alt="" aria-hidden="true" loading="lazy"></div>
+      <div class="sc-copy">
+        <span class="sc-n">06 · Clear</span>
+        <h2 class="sc-h" id="sc6h">Heard the first time.<em>Less left to carry.</em></h2>
+        <p class="sc-sub">Eight questions show where the fog sits in a day. No charge.</p>
+        <div class="sc-cta"><a href="/scan" class="enter">Run the free Fog Scan <span class="arr" aria-hidden="true">→</span></a><a class="quiet" href="#builds">See the builds</a></div>
+      </div>
+    </section>
+  </div>
+
+  <main class="after-film">
     <!-- FRAMEWORKS -->
     <section id="frameworks">
       <span class="eyebrow">Frameworks</span>
@@ -1160,6 +1134,21 @@
         </div>
       </div>
     </section>
+
+    <!-- SOURCES -->
+    <section id="sources">
+      <span class="eyebrow">Sources</span>
+      <h2>Where the numbers come from.</h2>
+      <ol>
+        <li id="src-1"><b>Microsoft Work Trend Index, "Breaking down the infinite workday."</b> June 2025. Microsoft 365 signals plus a survey of 31,000 workers in 31 markets. <a href="https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday" target="_blank" rel="noopener">microsoft.com</a></li>
+        <li id="src-2"><b>Anthropic, "Prompting best practices."</b> Claude documentation: be clear and direct, add context and the reason behind an instruction. <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">platform.claude.com</a></li>
+        <li id="src-3"><b>Gallup, "Employees Don't Know What's Expected of Them at Work."</b> About 50% strongly agree they know what's expected. <a href="https://www.gallup.com/workplace/236567/clear-expectations-work.aspx" target="_blank" rel="noopener">gallup.com</a></li>
+        <li id="src-4"><b>Locke, E. A., &amp; Latham, G. P. "Building a practically useful theory of goal setting and task motivation."</b> American Psychologist, 57(9), 705–717, 2002. <a href="https://psycnet.apa.org/doi/10.1037/0003-066X.57.9.705" target="_blank" rel="noopener">APA PsycNet</a></li>
+        <li id="src-5"><b>US Army, ADP 6-0, Mission Command.</b> July 2019. Commander's intent: purpose of the operation and desired end state. <a href="https://irp.fas.org/doddir/army/adp6_0.pdf" target="_blank" rel="noopener">ADP 6-0 (PDF)</a></li>
+        <li id="src-6"><b>Niederhoffer, Hancock et al., "AI-Generated 'Workslop' Is Destroying Productivity."</b> Harvard Business Review, September 2025. Stanford Social Media Lab and BetterUp Labs, 1,150 US desk workers. <a href="https://www.axios.com/2025/09/24/ai-workslop-workplace-efficiency-study" target="_blank" rel="noopener">Summary (Axios)</a></li>
+        <li id="src-7"><b>Dell'Acqua, Mollick, Lakhani et al., "Navigating the Jagged Technological Frontier."</b> Harvard Business School working paper, 2023. 758 BCG consultants. <a href="https://www.library.hbs.edu/working-knowledge/humans-vs-machines-untangling-the-tasks-ai-can-and-cant-handle" target="_blank" rel="noopener">hbs.edu</a></li>
+      </ol>
+    </section>
   </main>
 
   <!-- 6. CLEAN 2-COLUMN MOBILE FOOTER -->
@@ -1188,19 +1177,19 @@
       const data = {
         unclear: {
           ai: {
-            badge: "UNCLEAR // FOG · TO AN AI TOOL",
+            badge: "UNCLEAR · TO AN AI TOOL",
             ask: "Make my resume better.",
             result: "Polished wording. Same resume."
           },
           friend: {
-            badge: "UNCLEAR // FOG · TO A FRIEND",
+            badge: "UNCLEAR · TO A FRIEND",
             ask: "Can you look at my resume?",
             result: "Fixed two typos. Looks good!"
           }
         },
         clear: {
           ai: {
-            badge: "CLEAR // 3 PARTS · TO AN AI TOOL",
+            badge: "THREE PARTS · TO AN AI TOOL",
             parts: {
               goal: "A resume that gets interviews for project manager roles.",
               reason: "Switching from retail; hiring managers skim fast.",
@@ -1209,7 +1198,7 @@
             result: "Store wins rewritten as projects with results. One page."
           },
           friend: {
-            badge: "CLEAR // 3 PARTS · TO A FRIEND",
+            badge: "THREE PARTS · TO A FRIEND",
             parts: {
               goal: "Interviews for project manager roles.",
               reason: "Leaving retail; this resume gets skipped.",
@@ -1288,7 +1277,7 @@
           currentMode = "clear";
           highlightKey = card.dataset.jump;
           renderSim();
-          document.getElementById("proof").scrollIntoView({ behavior: "smooth" });
+          document.getElementById("simStage").scrollIntoView({ behavior: "smooth", block: "center" });
         });
       });
 
@@ -1316,6 +1305,7 @@
       renderSim();
     })();
   </script>
+<script src="/home/film-story.js" defer></script>
 <script>
 (function(){var w=document.querySelector('[data-fw]');if(!w)return;var tabs=[].slice.call(w.querySelectorAll('[role=tab]'));
 function pick(i){tabs.forEach(function(t,j){var on=i===j;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;});}
