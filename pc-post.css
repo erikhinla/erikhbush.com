@@ -1,0 +1,272 @@
+/* Prompting Circumstance posts. The story sits on a photographed laptop
+   screen. Page scroll moves that text. Reduced motion, and no-JS, keep
+   the same words in a normal column. */
+
+.pc-mast {
+  flex: none;
+  text-align: center;
+  padding: calc(var(--nav-lane) + 0.2rem) 1.1rem 0.35rem;
+}
+.pc-brand {
+  margin: 0;
+  font-size: clamp(1.02rem, 2vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.pc-brand a {
+  color: #f4eee5;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.pc-tagline {
+  margin: 0;
+  color: #c8c3bd;
+  font-size: clamp(0.78rem, 1.4vw, 0.98rem);
+  line-height: 1.35;
+  letter-spacing: -0.011em;
+}
+.pc-mast .draft-pill { margin-top: 0.35rem; }
+
+.pc-photo {
+  display: block;
+  width: min(100%, 920px);
+  height: auto;
+  margin: 0 auto;
+}
+.pc-screen {
+  width: min(40rem, calc(100% - 2 * var(--sc-gutter)));
+  margin: 1.15rem auto 0;
+  container-type: inline-size;
+}
+.pc-flow {
+  font-size: clamp(16px, 2.05cqi, 18px);
+  line-height: 1.45;
+}
+
+.pc-thread {
+  background: #e7e4dc;
+  color: #1c1916;
+  padding: 0.85rem 0.8rem 1.15rem;
+}
+.pc-lesson {
+  background: #f6f3ec;
+  color: #1c1916;
+  padding: 1.35rem 1rem 1.6rem;
+}
+.pc-aside {
+  margin: 0.85rem 0.85rem 0.15rem;
+  text-align: center;
+  color: #5c564e;
+  font-size: 0.82em;
+  line-height: 1.4;
+}
+.pc-thread > :first-child { margin-top: 0; }
+.pc-aside p { margin: 0; }
+
+.pc-msg { display: flex; }
+.pc-msg + .pc-msg,
+.pc-aside + .pc-msg { margin-top: 0.55rem; }
+.pc-msg--user { justify-content: flex-end; }
+.pc-msg--ai { justify-content: flex-start; }
+.pc-bubble {
+  max-width: 86%;
+  padding: 0.42rem 0.72rem 0.55rem;
+  border-radius: 1.05rem;
+  overflow-wrap: anywhere;
+}
+.pc-msg--user .pc-bubble {
+  background: #2a2622;
+  color: #f6f1e8;
+  border-bottom-right-radius: 0.28rem;
+}
+.pc-msg--ai .pc-bubble {
+  background: #fff;
+  color: #1c1916;
+  border-bottom-left-radius: 0.28rem;
+  box-shadow: 0 1px 1px rgba(28, 25, 22, 0.08);
+}
+.pc-who {
+  display: block;
+  margin-bottom: 0.12rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+.pc-msg--user .pc-who { color: #d9d0c4; }
+.pc-msg--ai .pc-who { color: #6a645c; }
+.pc-bubble p { margin: 0; }
+.pc-bubble p + p { margin-top: 0.55em; }
+
+.pc-lesson-head,
+.pc-lesson .prose {
+  width: min(62ch, 100%);
+  margin-inline: auto;
+}
+.pc-lesson .meta time {
+  color: #5c564e;
+}
+.pc-lesson h1 {
+  margin: 0.35rem 0 0.55rem;
+  font-family: "Instrument Sans";
+  font-weight: 700;
+  font-size: clamp(1.45rem, 4.6cqi, 2.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: #1a1714;
+}
+.pc-lesson .post-dek {
+  margin: 0;
+  max-width: 42ch;
+  color: #3a342c;
+  font-size: 1.02em;
+  line-height: 1.4;
+}
+.pc-lesson .tags { margin-top: 0.7rem; }
+.pc-lesson .tags li { color: #7a4b28; }
+.pc-lesson .prose {
+  margin-top: 1.15rem;
+  max-width: none;
+  color: #241f1b;
+  font-size: 1em;
+  line-height: 1.55;
+}
+.pc-lesson .prose > * + * { margin-top: 0.85em; }
+.pc-lesson .prose h2,
+.pc-lesson .prose h3 {
+  color: #1a1714;
+  text-wrap: balance;
+}
+.pc-lesson .prose h2 {
+  margin-top: 1.45em;
+  font-size: 1.22em;
+}
+.pc-lesson .prose h3 {
+  margin-top: 1.3em;
+  font-size: 1.08em;
+}
+.pc-lesson .prose a {
+  color: #6e3d18;
+}
+.pc-lesson .prose blockquote {
+  margin: 1.05em 0;
+  padding: 0.05em 0 0.05em 0.8em;
+  border-left: 2px solid #8a5a32;
+  color: #1a1714;
+}
+.pc-lesson .prose blockquote p + p { margin-top: 0.55em; }
+.pc-lesson .prose img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
+  background: transparent;
+}
+.pc-lesson .prose code {
+  color: #1a1714;
+  background: #e7e1d6;
+}
+
+/* Scroll-linked laptop. JS adds .is-linked when motion is allowed. */
+html.pc-js:not(.pc-reduce):not(.pc-ready) .pc-post {
+  visibility: hidden;
+}
+.pc-stage.is-linked {
+  position: relative;
+}
+.pc-stage.is-linked .pc-pin {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: #101111;
+  z-index: 1;
+}
+.pc-stage.is-linked .pc-device {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+.pc-stage.is-linked .pc-photo,
+.pc-stage.is-linked .pc-screen {
+  position: absolute;
+  margin: 0;
+  max-width: none;
+}
+.pc-stage.is-linked .pc-photo {
+  pointer-events: none;
+  user-select: none;
+  /* Soften the photograph into the page so the wall is not a hard card edge. */
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent, #000 5.5%, #000 94.5%, transparent),
+    linear-gradient(180deg, transparent, #000 8%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 5.5%, #000 94.5%, transparent),
+    linear-gradient(180deg, transparent, #000 8%, #000 100%);
+  mask-composite: intersect;
+}
+.pc-stage.is-linked .pc-screen {
+  overflow: hidden;
+  width: auto;
+  background: #e7e4dc;
+  container-type: size;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 0 28px rgba(0, 0, 0, 0.14);
+}
+.pc-stage.is-linked .pc-thread {
+  min-height: 100cqb;
+  box-sizing: border-box;
+}
+.pc-stage.is-linked .pc-flow {
+  will-change: transform;
+}
+
+@media (max-height: 740px) {
+  .pc-brand a { min-height: 36px; }
+  .pc-mast { padding-bottom: 0.15rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.pc-js .pc-post { visibility: visible; }
+  .pc-stage,
+  .pc-stage.is-linked { height: auto !important; }
+  .pc-stage.is-linked .pc-pin {
+    position: static !important;
+    display: block;
+    height: auto !important;
+    width: auto !important;
+  }
+  .pc-stage.is-linked .pc-device {
+    overflow: visible;
+    display: block;
+  }
+  .pc-stage.is-linked .pc-photo,
+  .pc-stage.is-linked .pc-screen,
+  .pc-stage.is-linked .pc-flow {
+    position: static !important;
+    inset: auto;
+    transform: none !important;
+    overflow: visible !important;
+    box-shadow: none;
+  }
+  .pc-stage.is-linked .pc-photo {
+    display: block;
+    width: min(100%, 920px) !important;
+    height: auto !important;
+    margin: 0 auto;
+    pointer-events: none;
+  }
+  .pc-stage.is-linked .pc-screen {
+    width: min(40rem, calc(100% - 2 * var(--sc-gutter))) !important;
+    height: auto !important;
+    margin: 1.15rem auto 0 !important;
+  }
+  .pc-stage.is-linked .pc-thread { min-height: 0; }
+}

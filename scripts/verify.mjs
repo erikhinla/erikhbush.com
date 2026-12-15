@@ -55,6 +55,23 @@ try {
   check(result.status === 0, `production build failed\n${result.stderr}`);
   check(read('promptingcircumstance/index.html').includes('Just Stay Silent'), 'published post missing from index');
   check(read('promptingcircumstance/just-stay-silent/index.html').includes('id="the-circumstance"'), 'post prose missing');
+  const linked = read('promptingcircumstance/send-me-the-link/index.html');
+  check(linked.includes('/assets/pc-laptop.jpg'), 'laptop photo missing from send-me-the-link');
+  check(linked.includes('pc-msg--user') && linked.includes('pc-msg--ai'), 'chat bubbles missing');
+  check(linked.includes('SEND ME A FUCKING LINK'), 'Erik quote missing from the thread');
+  check((linked.match(/SEND ME A FUCKING LINK/g) || []).length === 1, 'chat quote was duplicated in the lesson');
+  check(linked.includes('id="the-circumstance"'), 'lesson heading missing from send-me-the-link');
+  check(linked.includes('There was no mockup'), 'essay paragraph missing');
+  check(linked.includes('A case study in conversation between AI'), 'tagline missing');
+  check(!linked.includes('Variant B'), 'placeholder label shipped');
+  check(read('pc-post.css').includes('prefers-reduced-motion'), 'reduced-motion fallback missing');
+  check(existsSync(join(DIST, 'assets/pc-laptop.jpg')), 'laptop asset missing from dist');
+  for (const slug of ['just-stay-silent', 'passing-notes', 'build-off-the-foundation', 'send-me-the-link']) {
+    const page = read(`promptingcircumstance/${slug}/index.html`);
+    check(page.includes('data-pc-stage'), `${slug} is not on the laptop template`);
+    check(page.includes('pc-msg--user') && page.includes('pc-msg--ai'), `${slug} is missing the chat thread`);
+  }
+  check(read('promptingcircumstance/index.html').includes('A case study in conversation between AI'), 'index masthead tagline missing');
   check(read('promptingcircumstance/just-stay-silent/index.html').includes('property="og:title" content="Just Stay Silent"'), 'og title missing');
   check(read('promptingcircumstance/just-stay-silent/index.html').includes('name="twitter:card" content="summary_large_image"'), 'twitter card missing');
   check(!existsSync(join(DIST, 'promptingcircumstance/README.md')), 'agent instructions were published');
