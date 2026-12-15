@@ -10,6 +10,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var extra = 0;
   var frame = 0;
+  var lastFlowH = 0;
 
   function fractions() {
     var style = getComputedStyle(device);
@@ -57,17 +58,22 @@
         h: box.h * fh
       };
     } else {
-      var peekTop = 5;
-      var peekBottom = 9;
+      // Tight close-up: keep the lid edge and a strip of keyboard in frame.
+      var screenTop = box.y * ih;
+      var screenSrcH = box.h * ih;
+      var screenBottom = screenTop + screenSrcH;
+      var above = Math.min(screenTop, 124);
+      var below = Math.min(ih - screenBottom, 176);
+      var glassH = dh / (1 + (above + below) / screenSrcH);
+      var scaleM = glassH / screenSrcH;
       glass = {
         left: 0,
-        top: peekTop,
+        top: above * scaleM,
         w: dw,
-        h: Math.max(80, dh - peekTop - peekBottom)
+        h: glassH
       };
-      var scaleH = glass.h / (box.h * ih);
-      var fwM = iw * scaleH;
-      var fhM = ih * scaleH;
+      var fwM = iw * scaleM;
+      var fhM = ih * scaleM;
       var screenW = box.w * fwM;
       photoBox = {
         left: (dw - screenW) / 2 - box.x * fwM,
@@ -129,6 +135,7 @@
       return;
     }
     extra = Math.max(0, Math.round(flow.scrollHeight - screen.clientHeight));
+    lastFlowH = Math.round(flow.scrollHeight);
     stage.style.height = (window.innerHeight + extra) + 'px';
     document.documentElement.classList.add('pc-ready');
     sync();
@@ -167,16 +174,36 @@
   window.addEventListener('hashchange', fromHash);
   if (reduce.addEventListener) reduce.addEventListener('change', measure);
 
+  function watchContent() {
+    Array.prototype.forEach.call(flow.querySelectorAll('img'), function (img) {
+      img.loading = 'eager';
+      if (!img.complete) img.addEventListener('load', measure);
+    });
+    if (window.ResizeObserver) {
+      var observer = new ResizeObserver(function () {
+        if (!stage.classList.contains('is-linked')) return;
+        if (Math.round(flow.scrollHeight) === lastFlowH) return;
+        measure();
+      });
+      observer.observe(flow);
+    }
+  }
+
   function start() {
     if (reduce.matches) {
       plain();
       return;
     }
-    if (!photo.complete || !photo.naturalWidth) {
+    if (photo.complete && !photo.naturalWidth) {
+      plain();
+      return;
+    }
+    if (!photo.complete) {
       photo.addEventListener('load', start, { once: true });
       photo.addEventListener('error', plain, { once: true });
       return;
     }
+    watchContent();
     measure();
     fromHash();
   }

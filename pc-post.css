@@ -203,15 +203,19 @@ html.pc-js:not(.pc-reduce):not(.pc-ready) .pc-post {
 .pc-stage.is-linked .pc-photo {
   pointer-events: none;
   user-select: none;
-  /* Soften the photograph into the page so the wall is not a hard card edge. */
-  -webkit-mask-image:
-    linear-gradient(90deg, transparent, #000 5.5%, #000 94.5%, transparent),
-    linear-gradient(180deg, transparent, #000 8%, #000 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(90deg, transparent, #000 5.5%, #000 94.5%, transparent),
-    linear-gradient(180deg, transparent, #000 8%, #000 100%);
-  mask-composite: intersect;
+}
+@media (min-width: 760px) {
+  .pc-stage.is-linked .pc-photo {
+    /* Soften the photograph into the page so the wall is not a hard card edge. */
+    -webkit-mask-image:
+      linear-gradient(90deg, transparent, #000 5.5%, #000 94.5%, transparent),
+      linear-gradient(180deg, transparent, #000 8%, #000 100%);
+    -webkit-mask-composite: source-in;
+    mask-image:
+      linear-gradient(90deg, transparent, #000 5.5%, #000 94.5%, transparent),
+      linear-gradient(180deg, transparent, #000 8%, #000 100%);
+    mask-composite: intersect;
+  }
 }
 .pc-stage.is-linked .pc-screen {
   overflow: hidden;
