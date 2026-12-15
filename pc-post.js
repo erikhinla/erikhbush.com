@@ -123,13 +123,14 @@
       plain();
       return;
     }
+    var kept = extra > 0 ? Math.min(extra, Math.max(0, -stage.getBoundingClientRect().top)) : 0;
+    var stageTop = stage.getBoundingClientRect().top + window.scrollY;
     stage.classList.add('is-linked');
     pin.style.position = 'absolute';
     pin.style.top = '0';
     pin.style.left = '0';
     pin.style.width = '100%';
     pin.style.height = window.innerHeight + 'px';
-    stage.style.height = window.innerHeight + 'px';
     if (!place()) {
       plain();
       return;
@@ -137,6 +138,7 @@
     extra = Math.max(0, Math.round(flow.scrollHeight - screen.clientHeight));
     lastFlowH = Math.round(flow.scrollHeight);
     stage.style.height = (window.innerHeight + extra) + 'px';
+    if (kept > 0) window.scrollTo(0, stageTop + Math.min(extra, kept));
     document.documentElement.classList.add('pc-ready');
     sync();
   }
