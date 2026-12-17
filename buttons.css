@@ -1,0 +1,80 @@
+/* One button system for the story page.
+   Neutral bone on smoked glass, one size family, depth from light and shadow, not colour. */
+:root{
+  --bone:#f3efe6;
+  --bone-dim:#cfc9bd;
+  --ink:#121311;
+  --glass:rgba(16,17,16,.42);
+  --glass-hover:rgba(24,25,23,.58);
+  --edge:rgba(255,255,255,.16);
+  --edge-hover:rgba(255,255,255,.32);
+  --lift:0 1px 0 rgba(255,255,255,.18) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 22px 44px -22px rgba(0,0,0,.85),0 2px 6px rgba(0,0,0,.25);
+}
+
+/* Primary: glass pill with a milled bone disc */
+.enter,.storm-play{
+  display:inline-flex;align-items:center;gap:22px;
+  height:64px;padding:0 9px 0 30px;border-radius:999px;
+  font-size:17px;font-weight:600;letter-spacing:.005em;text-transform:none;line-height:1;white-space:nowrap;
+  color:var(--bone);background:var(--glass);border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(18px) saturate(1.15);backdrop-filter:blur(18px) saturate(1.15);
+  box-shadow:var(--lift);
+  transition:background .3s,border-color .3s,transform .2s,box-shadow .3s;
+}
+.enter>span.arr,.enter span,.storm-play::after{
+  width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:radial-gradient(120% 120% at 30% 20%,#fffdf8 0,var(--bone) 45%,#d9d3c6 100%);color:var(--ink);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 -2px 3px rgba(0,0,0,.18) inset,0 6px 14px -4px rgba(0,0,0,.6);
+  transform:none;transition:transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.enter:hover,.storm-play:hover{background:var(--glass-hover);border-color:var(--edge-hover)}
+.enter:hover>span.arr{transform:translateX(3px)}
+.enter:active,.storm-play:active{transform:translateY(1px);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 10px 24px -14px rgba(0,0,0,.85)}
+.enter:hover>span.arr,.bridge .enter>span.arr,.closing .enter>span.arr{background:radial-gradient(120% 120% at 30% 20%,#fffdf8 0,var(--bone) 45%,#d9d3c6 100%)}
+
+/* Storm play: same pill, play mark in the disc */
+.storm-play{margin-top:2.2rem;cursor:pointer}
+.storm-play::after{content:"";background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23121311'/%3E%3C/svg%3E") center/20px no-repeat,radial-gradient(120% 120% at 30% 20%,#fffdf8 0,var(--bone) 45%,#d9d3c6 100%)}
+
+/* Secondary: text with an arrow, rule draws in on hover */
+.quiet{
+  display:inline-flex;align-items:center;gap:10px;height:64px;padding:0 4px;border:0;
+  font-size:15px;font-weight:600;color:var(--bone-dim);
+  background:linear-gradient(var(--bone),var(--bone)) left calc(50% + 14px)/0 1px no-repeat;
+  transition:color .25s,background-size .35s cubic-bezier(.2,.8,.2,1);
+}
+.quiet:hover{color:var(--bone);background-size:100% 1px}
+.quiet .arr{width:.8em;height:.8em}
+
+.opening-actions,.closing-actions{gap:26px}
+
+/* Lane tags: engraved plates, one colour */
+.bridge-lanes span,.bridge-lanes span:nth-child(2),.bridge-lanes span:nth-child(3){
+  color:var(--bone-dim);border:1px solid var(--edge);border-radius:6px;padding:7px 11px;
+  background:rgba(255,255,255,.03);box-shadow:0 1px 0 rgba(255,255,255,.08) inset;
+}
+.bridge-lanes{gap:10px}
+
+/* Film and reader controls: round glass keys and glass toggles */
+.film-buttons button,.reader-controls button,.reader-controls a{
+  min-height:44px;padding:0 18px;border-radius:999px;font-size:13px;font-weight:600;color:var(--bone);
+  background:var(--glass);border:1px solid var(--edge);box-shadow:var(--lift);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+#film-prev,#film-next,#deck-prev,#deck-next{width:44px;padding:0;justify-content:center;display:inline-grid;place-items:center}
+.film-buttons button[aria-pressed=true],.reader-controls button[aria-pressed=true]{background:var(--bone);color:var(--ink)}
+.film-buttons button:hover,.reader-controls button:hover,.reader-controls a:hover{border-color:var(--edge-hover)}
+.film-track button[aria-current=true]:after{background:var(--bone)}
+
+/* No colour accents in text */
+.projection>span,.storm-plate .chapter{color:var(--bone-dim)}
+#transcript strong{color:inherit;font-weight:600}
+
+button:focus-visible,a:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--bone);outline-offset:4px}
+
+@media(max-width:700px){
+  .enter,.storm-play{height:56px;gap:16px;padding-left:22px;font-size:16px}
+  .enter>span.arr,.storm-play::after{width:40px;height:40px}
+  .quiet{height:56px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.enter,.enter span,.quiet{transition:none}}

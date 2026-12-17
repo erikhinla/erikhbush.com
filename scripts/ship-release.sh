@@ -5,7 +5,7 @@
 # prints every lock it lifts, and puts each one back on exit, even on failure.
 set -euo pipefail
 ID="${1:?release id}"
-BRANCH="${2:-claude/project-thread-p18359}"
+BRANCH="${2:-claude/project-thread-ymq2ao}"
 ROOT=/srv/www/erikhbush
 RAW="https://raw.githubusercontent.com/erikhinla/erikhbush.com/$BRANCH"
 OLD=$(readlink -f "$ROOT/current")
@@ -47,12 +47,12 @@ else
   echo "copy: full"
 fi
 
-for f in MANIFEST.json agentic-era/ae.css agentic-era/aec.css agentic-era/aec.js agentic-era/aesc.css agentic-era/index.html agentic-era/sc/LICENSE.txt agentic-era/sc/scrollcraft.css agentic-era/sc/scrollcraft.js arrows.css benefit-track.css benefit-track.js benefit-track.json brainbodyreboot/index.html contextmatters/appendix.css contextmatters/cm-light.css contextmatters/cm3.css contextmatters/cmsc.css contextmatters/cmsc.js contextmatters/exhibits-data.js contextmatters/exhibits.js contextmatters/exhibits/index.html contextmatters/fonts/OFL-JetBrainsMono.txt contextmatters/index.html contextmatters/sysml-v2/index.html ddd.js experience.css experience.js hang.html home/home.css home/home.js home/storefront.css index.html media.js method.js pages.css privacy.html promptingcircumstance/build-off-the-foundation/index.html promptingcircumstance/index.html promptingcircumstance/just-stay-silent/index.html promptingcircumstance/passing-notes/index.html promptingcircumstance/rss.xml promptingcircumstance/send-me-the-link/index.html question-notes.js questions.js reading.js robots.txt scan.html scrollcraft.css scrollcraft.js sitemap.xml story.css story.html story.js terms.html thestorm.html typeset.js ; do
+for f in agentic-era/aec.js agentic-era/index.html brainbodyreboot/index.html buttons.css contextmatters/exhibits/index.html contextmatters/index.html contextmatters/sysml-v2/index.html home/bbr-1.jpg home/builds/reddit-report.jpg home/builds/sysml.jpg home/ehb.png home/erik-portrait.jpg home/erik-portrait.mp4 home/film-story.css home/film-story.js home/film/s1-arrival.jpg home/film/s1-arrival.mp4 home/film/s2-after-hours.jpg home/film/s2-after-hours.mp4 home/film/s3-peak.jpg home/film/s3-peak.mp4 home/film/s4-three-parts.jpg home/film/s4-three-parts.mp4 home/film/s5-comes-back.jpg home/film/s5-comes-back.mp4 home/film/s6-clear.jpg home/home.css home/home.js home/hub-ui-1.jpg home/storefront.css index.html privacy.html promptingcircumstance/build-off-the-foundation/index.html promptingcircumstance/index.html promptingcircumstance/just-stay-silent/index.html promptingcircumstance/passing-notes/index.html promptingcircumstance/send-me-the-link/index.html scan.html shell.css story.html story.js terms.html thestorm.html typeset.js ; do
   mkdir -p "$NEW/$(dirname "$f")"
   rm -f "$NEW/$f"
   curl -fsSL -o "$NEW/$f" "$RAW/$f" || { echo "fetch failed: $f (live untouched)"; rm -rf "$NEW"; exit 1; }
 done
-grep -q storefront.css "$NEW/index.html" || { echo "overlay check failed (live untouched)"; rm -rf "$NEW"; exit 1; }
+grep -q film-story.css "$NEW/index.html" || { echo "overlay check failed (live untouched)"; rm -rf "$NEW"; exit 1; }
 chown -R --reference="$OLD" "$NEW"
 find "$NEW" -type d -exec chmod 755 {} +
 find "$NEW" -type f -exec chmod 644 {} +
@@ -62,8 +62,9 @@ echo "LIVE: $NEW"
 for u in / /scan /story /contextmatters/ /contextmatters/exhibits/ /contextmatters/sysml-v2/ /agentic-era/ /promptingcircumstance/ /brainbodyreboot /thestorm /privacy /terms /typeset.js; do
   printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' "https://erikhbush.com$u")" "$u"
 done
-printf 'fog links on home: %s\n' "$(curl -s https://erikhbush.com/ | grep -c '#fog' || true)"
-printf 'new headline: %s\n' "$(curl -s https://erikhbush.com/agentic-era/ | grep -c 'Context shifts at every handoff' || true)"
+printf 'film home live: %s\n' "$(curl -s https://erikhbush.com/ | grep -c 'Tools got faster' || true)"
+printf 'how I work rename: %s\n' "$(curl -s https://erikhbush.com/agentic-era/ | grep -c 'How I work' || true)"
+for u in /home/film/s1-arrival.mp4 /home/film-story.css /shell.css /buttons.css; do printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' "https://erikhbush.com$u")" "$u"; done
 if locked "$ROOT" || printf '%s\n' "${RELOCK[@]:-}" | grep -qx "$ROOT"; then
   echo "ROLLBACK: chattr -i $ROOT; ln -sfn $OLD $ROOT/current; chattr +i $ROOT"
 else
