@@ -9,6 +9,17 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist');
 const SITE = 'https://erikhbush.com';
 const BLOG = '/promptingcircumstance';
+const TAGLINE = 'A case study in conversation between AI & humans';
+const LAPTOP = {
+  src: '/assets/pc-laptop.jpg',
+  width: 1920,
+  height: 1376,
+  // Measured from the blank display in assets/pc-laptop.jpg.
+  sx: 0.088542,
+  sy: 0.142442,
+  sw: 0.820833,
+  sh: 0.710756
+};
 const POSTS_DIR = join(ROOT, 'promptingcircumstance', 'posts');
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'June', 'July', 'Aug', 'Sept', 'Oct', 'Nov', 'Dec'];
 const ALLOWED_KEYS = new Set(['title', 'date', 'description', 'tags', 'cover', 'draft']);
@@ -334,19 +345,88 @@ function tagList(tags) {
   return `<ul class="tags">${tags.map((tag) => `<li>${esc(tag)}</li>`).join('')}</ul>`;
 }
 
-function frameFigure(post) {
-  let src = '/assets/erik-portrait.jpg';
-  let dims = '';
-  if (post.cover) {
-    src = post.cover;
-    const local = post.cover.startsWith('/') ? localImage(post.cover) : '';
-    const size = local ? imageSize(local) : null;
-    if (size) dims = ` width="${size.width}" height="${size.height}"`;
+function splitBlocks(markdown) {
+  const lines = String(markdown).replace(/\r\n/g, '\n').split('\n');
+  const blocks = [];
+  let i = 0;
+  while (i < lines.length) {
+    if (/^\s*>/.test(lines[i])) {
+      const chunk = [];
+      while (i < lines.length && /^\s*>/.test(lines[i])) {
+        chunk.push(lines[i]);
+        i += 1;
+      }
+      blocks.push({ kind: 'quote', raw: chunk.join('\n') });
+      continue;
+    }
+    const chunk = [];
+    while (i < lines.length && !/^\s*>/.test(lines[i])) {
+      chunk.push(lines[i]);
+      i += 1;
+    }
+    const raw = chunk.join('\n').trim();
+    if (raw) blocks.push({ kind: 'prose', raw });
   }
-  return `<figure class="bezel"><div class="bezel-in"><img src="${esc(src)}" alt=""${dims}></div></figure>`;
+  return blocks;
 }
 
-function layout({ title, description, canonicalPath, image, kind, published, tags, robots, main, jsonLd }) {
+function unquote(raw) {
+  return raw.split('\n').map((line) => line.replace(/^\s*>\s?/, '')).join('\n').trim();
+}
+
+function parseSpeaker(raw) {
+  const text = unquote(raw);
+  const match = text.match(/^\*\*([^*]+):\*\*\s*([\s\S]*)$/);
+  if (!match) return null;
+  const name = match[1].trim();
+  const message = match[2].trim();
+  if (!name || !message) return null;
+  return { name, message, side: name.toLowerCase() === 'erik' ? 'user' : 'ai' };
+}
+
+function isCaption(raw) {
+  const text = raw.trim();
+  if (!text.endsWith(':')) return false;
+  if (/^#{1,6}\s/m.test(text)) return false;
+  if (/!\[[^\]]*\]\(/.test(text)) return false;
+  if (/\n\s*\n/.test(text)) return false;
+  return true;
+}
+
+function paragraphs(raw) {
+  return raw.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+}
+
+function partitionPost(body) {
+  const blocks = splitBlocks(body);
+  const thread = [];
+  const lesson = [];
+  for (let i = 0; i < blocks.length; i += 1) {
+    const block = blocks[i];
+    if (block.kind === 'quote') {
+      const spoken = parseSpeaker(block.raw);
+      if (spoken) {
+        thread.push({ type: 'msg', ...spoken });
+        continue;
+      }
+      lesson.push(block.raw);
+      continue;
+    }
+    const next = blocks[i + 1];
+    const nextIsChat = next && next.kind === 'quote' && parseSpeaker(next.raw);
+    const paras = paragraphs(block.raw);
+    if (nextIsChat && paras.length && isCaption(paras[paras.length - 1])) {
+      const caption = paras.pop();
+      if (paras.length) lesson.push(paras.join('\n\n'));
+      thread.push({ type: 'aside', markdown: caption });
+      continue;
+    }
+    lesson.push(block.raw);
+  }
+  return { thread, lesson: lesson.join('\n\n') };
+}
+
+function layout({ title, description, canonicalPath, image, kind, published, tags, robots, main, jsonLd, extraHead = '', extraBody = '' }) {
   const url = `${SITE}${canonicalPath}`;
   const article = kind === 'article' ? `
 <meta property="article:published_time" content="${esc(published)}">
@@ -387,6 +467,7 @@ ${article}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(kind === 'article' ? title.replace(/ · Prompting Circumstance$/, '') : 'Prompting Circumstance')}">
 <meta name="twitter:description" content="${esc(description)}">${structured}
+${extraHead}
 </head>
 <body>
 <div class="sc-grain" aria-hidden="true"></div>
@@ -411,6 +492,7 @@ ${main}
 <a href="https://www.linkedin.com/in/erik-h-bush/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
 </footer>
 <script src="/reading.js"></script>
+${extraBody}
 </body>
 </html>
 `;
@@ -446,7 +528,7 @@ ${tagList(post.tags)}
 <div class="chapter-copy">
 <p class="eyebrow">Erik Bush</p>
 <h1>Prompting<br>Circumstance</h1>
-<p class="chapter-line">${esc(description)}</p>
+<p class="chapter-line">${esc(TAGLINE)}</p>
 <a class="text-action" href="#index">The notes <span class="arr arr-down" aria-hidden="true"></span></a>
 </div>
 </section>
@@ -484,26 +566,62 @@ ${list}
   });
 }
 
+function renderFragment(post, markdown) {
+  return renderMarkdown({ ...post, body: markdown });
+}
+
+function renderThread(post, thread) {
+  if (!thread.length) return '';
+  const items = thread.map((item) => {
+    if (item.type === 'aside') {
+      return `<div class="pc-aside">${renderFragment(post, item.markdown)}</div>`;
+    }
+    const side = item.side === 'user' ? 'user' : 'ai';
+    return `<div class="pc-msg pc-msg--${side}">
+<div class="pc-bubble">
+<span class="pc-who">${esc(item.name)}</span>
+${renderFragment(post, item.message)}
+</div>
+</div>`;
+  }).join('\n');
+  return `<section class="pc-thread" aria-label="Conversation">
+${items}
+</section>`;
+}
+
 function renderPost(post) {
-  const html = post.html;
+  const parts = partitionPost(post.body);
+  const lesson = renderFragment(post, parts.lesson);
   const image = shareImage(post.cover, post.title);
+  const screenStyle = `--pc-sx:${LAPTOP.sx};--pc-sy:${LAPTOP.sy};--pc-sw:${LAPTOP.sw};--pc-sh:${LAPTOP.sh}`;
   const main = `<main id="main">
-<article>
-<header class="post-open">
-<div class="post-copy">
-<p class="post-kicker"><a href="${BLOG}">Prompting Circumstance</a></p>
-<p class="meta"><time datetime="${esc(post.date)}">${esc(formatDate(post.date))}</time></p>
+<article class="pc-post" aria-labelledby="pc-title">
+<div class="pc-stage" data-pc-stage>
+<div class="pc-pin" data-pc-pin>
+<header class="pc-mast">
+<p class="pc-brand"><a href="${BLOG}">Prompting Circumstance</a></p>
+<p class="pc-tagline">${esc(TAGLINE)}</p>
 ${post.draft ? '<p class="draft-pill">Draft</p>' : ''}
-<h1>${esc(post.title)}</h1>
+</header>
+<div class="pc-device" data-pc-device style="${screenStyle}">
+<img class="pc-photo" data-pc-photo src="${LAPTOP.src}" alt="" width="${LAPTOP.width}" height="${LAPTOP.height}">
+<div class="pc-screen" data-pc-screen>
+<div class="pc-flow" data-pc-flow>
+${renderThread(post, parts.thread)}
+<section class="pc-lesson">
+<header class="pc-lesson-head">
+<p class="meta"><time datetime="${esc(post.date)}">${esc(formatDate(post.date))}</time></p>
+<h1 id="pc-title">${esc(post.title)}</h1>
 <p class="post-dek">${esc(post.description)}</p>
 ${tagList(post.tags)}
-</div>
-${frameFigure(post)}
 </header>
-<div class="reading" data-sc-in>
-<p class="reading-mark">Note</p>
 <div class="prose">
-${html}
+${lesson}
+</div>
+</section>
+</div>
+</div>
+</div>
 </div>
 </div>
 <p class="post-close"><a class="text-action" href="${BLOG}"><span class="arr arr-left" aria-hidden="true"></span> All posts</a></p>
@@ -519,6 +637,10 @@ ${html}
     tags: post.tags,
     robots: post.draft ? 'noindex' : '',
     main,
+    extraHead: `<link rel="stylesheet" href="/pc-post.css">
+<link rel="preload" as="image" href="${LAPTOP.src}">
+<script>document.documentElement.classList.add("pc-js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pc-reduce");</script>`,
+    extraBody: '<script src="/pc-post.js"></script>',
     jsonLd: post.draft ? null : {
       '@context': 'https://schema.org',
       '@type': 'BlogPosting',
