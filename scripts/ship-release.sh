@@ -47,12 +47,12 @@ else
   echo "copy: full"
 fi
 
-for f in MANIFEST.json agentic-era/ae.css agentic-era/aec.css agentic-era/aec.js agentic-era/aesc.css agentic-era/index.html agentic-era/sc/LICENSE.txt agentic-era/sc/scrollcraft.css agentic-era/sc/scrollcraft.js arrows.css benefit-track.css benefit-track.js benefit-track.json brainbodyreboot/index.html contextmatters/appendix.css contextmatters/cm-light.css contextmatters/cm3.css contextmatters/cmsc.css contextmatters/cmsc.js contextmatters/exhibits-data.js contextmatters/exhibits.js contextmatters/exhibits/index.html contextmatters/fonts/OFL-JetBrainsMono.txt contextmatters/index.html contextmatters/sysml-v2/index.html ddd.js experience.css experience.js hang.html home/home.css home/home.js home/storefront.css index.html media.js method.js pages.css privacy.html promptingcircumstance/build-off-the-foundation/index.html promptingcircumstance/index.html promptingcircumstance/just-stay-silent/index.html promptingcircumstance/passing-notes/index.html promptingcircumstance/rss.xml promptingcircumstance/send-me-the-link/index.html question-notes.js questions.js reading.js robots.txt scan.html scrollcraft.css scrollcraft.js sitemap.xml story.css story.html story.js terms.html thestorm.html typeset.js ; do
+for f in MANIFEST.json agentic-era/ae.css agentic-era/aec.css agentic-era/aec.js agentic-era/aesc.css agentic-era/index.html agentic-era/sc/LICENSE.txt agentic-era/sc/scrollcraft.css agentic-era/sc/scrollcraft.js arrows.css benefit-track.css benefit-track.js benefit-track.json brainbodyreboot/index.html contextmatters/appendix.css contextmatters/cm-light.css contextmatters/cm3.css contextmatters/cmsc.css contextmatters/cmsc.js contextmatters/exhibits-data.js contextmatters/exhibits.js contextmatters/exhibits/index.html contextmatters/fonts/OFL-JetBrainsMono.txt contextmatters/index.html contextmatters/sysml-v2/index.html ddd.js experience.css experience.js hang.html home/home.css home/home.js home/storefront.css night/fonts/instrument.woff2 night/fonts/newsreader-italic.woff2 night/fonts/newsreader.woff2 night/media/builds.jpg night/media/builds.mp4 night/media/contact.jpg night/media/contact.mp4 night/media/intro.jpg night/media/intro.mp4 night/media/scan.jpg night/media/scan.mp4 night/media/writing.jpg night/media/writing.mp4 index.html media.js method.js pages.css privacy.html promptingcircumstance/build-off-the-foundation/index.html promptingcircumstance/index.html promptingcircumstance/just-stay-silent/index.html promptingcircumstance/passing-notes/index.html promptingcircumstance/rss.xml promptingcircumstance/send-me-the-link/index.html question-notes.js questions.js reading.js robots.txt scan.html scrollcraft.css scrollcraft.js sitemap.xml story.css story.html story.js terms.html thestorm.html typeset.js ; do
   mkdir -p "$NEW/$(dirname "$f")"
   rm -f "$NEW/$f"
   curl -fsSL -o "$NEW/$f" "$RAW/$f" || { echo "fetch failed: $f (live untouched)"; rm -rf "$NEW"; exit 1; }
 done
-grep -q storefront.css "$NEW/index.html" || { echo "overlay check failed (live untouched)"; rm -rf "$NEW"; exit 1; }
+grep -q 'id="fog"' "$NEW/index.html" || { echo "overlay check failed (live untouched)"; rm -rf "$NEW"; exit 1; }
 chown -R --reference="$OLD" "$NEW"
 find "$NEW" -type d -exec chmod 755 {} +
 find "$NEW" -type f -exec chmod 644 {} +
@@ -62,7 +62,8 @@ echo "LIVE: $NEW"
 for u in / /scan /story /contextmatters/ /contextmatters/exhibits/ /contextmatters/sysml-v2/ /agentic-era/ /promptingcircumstance/ /brainbodyreboot /thestorm /privacy /terms /typeset.js; do
   printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' "https://erikhbush.com$u")" "$u"
 done
-printf 'fog links on home: %s\n' "$(curl -s https://erikhbush.com/ | grep -c '#fog' || true)"
+printf 'night fog home: %s\n' "$(curl -s https://erikhbush.com/ | grep -c 'id="fog"' || true)"
+for u in /night/media/intro.mp4 /night/media/scan.mp4 /night/fonts/newsreader.woff2; do printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' "https://erikhbush.com$u")" "$u"; done
 printf 'new headline: %s\n' "$(curl -s https://erikhbush.com/agentic-era/ | grep -c 'Context shifts at every handoff' || true)"
 if locked "$ROOT" || printf '%s\n' "${RELOCK[@]:-}" | grep -qx "$ROOT"; then
   echo "ROLLBACK: chattr -i $ROOT; ln -sfn $OLD $ROOT/current; chattr +i $ROOT"
