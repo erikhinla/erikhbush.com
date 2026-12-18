@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>erik h bush</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Website and social concept for erikhbush.com. One fixed night-blue screen with white serif type. Each scene (intro, builds, writing, Fog Scan, contact) arrives under fog; moving the pointer clears it while a fog meter counts down, and moving on flies through fresh fog to the next scene.">
+<style>
+@font-face{font-family:News;src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal}
+@font-face{font-family:News;src:url(fonts/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic}
+@font-face{font-family:Inst;src:url(fonts/instrument.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%}
+:root{--bg:#0e1a2b;--ink:#eef1f4;--soft:#9fb0c3;--lamp:#f2c879}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}
+body{font:400 17px/1.5 Inst,system-ui,sans-serif}
+a{color:inherit}
+#view{position:fixed;inset:0;perspective:900px;perspective-origin:50% 45%;background:radial-gradient(120% 90% at 50% 40%,#1a2c45 0%,var(--bg) 62%,#08101b 100%)}
+#world{position:absolute;inset:0;transform-style:preserve-3d}
+.sc{position:absolute;left:50%;top:50%;width:min(1100px,88vw);transform-style:preserve-3d}
+.sc h1,.sc h2{font-family:News;font-weight:300;letter-spacing:-.025em;line-height:.92;margin:0;font-variation-settings:"opsz" 72}
+.sc h1{font-size:clamp(64px,13vw,210px)}
+.sc h2{font-size:clamp(52px,9vw,150px)}
+.sc em{font-style:italic;font-weight:260}
+.sc p{font-family:News;font-size:clamp(22px,2.4vw,36px);line-height:1.2;color:var(--soft);margin:.6em 0 0;max-width:24ch;font-weight:340}
+.sc p.one{max-width:none;text-wrap:balance}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2em 2em;margin-top:.8em;font-size:clamp(20px,2.2vw,32px);font-family:News;font-weight:340}
+.list a{text-decoration:none;border-bottom:1px solid rgba(238,241,244,.25);padding:.25em 0}
+.list a:hover{border-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;margin-top:1.1em;font-size:17px}
+.row{display:flex;gap:16px 28px;align-items:center;flex-wrap:wrap}
+.row .alt{font-weight:500;margin-top:1.1em}
+a:focus-visible{outline:2px solid var(--lamp);outline-offset:5px}
+#fog{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px clamp(18px,4vw,56px);font-weight:600;font-stretch:85%}
+header .nm{font-family:News;font-weight:400;font-size:22px;letter-spacing:-.01em;font-stretch:100%;margin-right:auto}
+#meter{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500;opacity:.85}
+header a{text-decoration:none}
+#dots{position:fixed;z-index:5;right:clamp(18px,4vw,56px);bottom:26px;display:flex;gap:18px;font-size:14px;font-weight:500;color:var(--soft)}
+#dots button{all:unset;cursor:pointer;padding:4px 0;border-bottom:1px solid transparent}
+#dots button[aria-current="true"]{color:var(--ink);border-color:var(--ink)}
+#dots button:focus-visible{outline:2px solid var(--lamp);outline-offset:4px}
+#hint{position:fixed;z-index:5;left:clamp(18px,4vw,56px);bottom:26px;font-size:14px;color:var(--ink);transition:opacity .5s}
+@media (max-width:700px){#hint{bottom:62px}}
+.soc{display:none}
+body.social .soc{display:block}body.social .site,body.social #dots,body.social #hint,body.social header a{display:none}
+body.social header{padding:6vw 7vw}body.social header .nm{font-size:4.6vw}body.social #meter{font-size:4.4vw}
+body.social .sc{width:86vw}
+body.social .sc h1{font-size:19vw}body.social .sc h2{font-size:14.5vw}body.social .sc p{font-size:6.6vw;max-width:20ch}
+#films{position:fixed;inset:0;background:var(--bg)}
+#films video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s;filter:saturate(.55) brightness(.6)}
+#films video.on{opacity:.55}
+#films::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(14,26,43,.55),rgba(14,26,43,.72))}
+#view{background:radial-gradient(120% 90% at 50% 40%,rgba(26,44,69,.35) 0%,rgba(14,26,43,.35) 62%,rgba(8,16,27,.6) 100%)!important}
+@media (prefers-reduced-motion:reduce){#films video{display:none}}
+</style>
+</head>
+<body>
+<header><span class="nm">erik h bush</span><span id="meter" aria-live="off">Fog 100%</span><a href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Work with me</a></header>
+<div id="films" aria-hidden="true"><video data-f="Intro" src="/home/desk-fog-loop.mp4" muted loop playsinline preload="metadata"></video><video data-f="Builds" src="/home/tpds.mp4" muted loop playsinline preload="metadata"></video><video data-f="Writing" src="/home/storm.mp4" muted loop playsinline preload="metadata"></video><video data-f="Fog Scan" src="/home/defog.mp4" muted loop playsinline preload="metadata"></video><video data-f="Contact" src="/home/erik-portrait.mp4" muted loop playsinline preload="metadata"></video></div>
+<div id="view"><div id="world">
+<section class="sc soc" data-name="Fog"><h2>Tools got faster.<br><em>Days got foggier.</em></h2></section>
+<section class="sc" data-name="Intro"><h1>erik <em>h</em> bush</h1><p class="one">Clear context, with AI and with people.</p></section>
+<section class="sc site" data-name="Builds"><h2>Builds</h2><div class="list"><a href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Reddit Growth Kit</a><a href="/brainbodyreboot/">Body &amp; Brain Reboot</a><a href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Production Hub</a><a href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Voice Sales Assistant</a></div></section>
+<section class="sc site" data-name="Writing"><h2><em>Prompting</em> Circumstance</h2><p class="one">Real screenshots of AI conversations, and what they show.</p><a class="btn site" href="/promptingcircumstance/">Read the blog</a></section>
+<section class="sc" data-name="Fog Scan"><h2>Where does the fog sit?</h2><p class="site">Eight questions. A clear read at the end.</p><a class="btn site" href="/scan">Run the Fog Scan</a><p class="soc">Run the Fog Scan.</p></section>
+<section class="sc site" data-name="Contact"><h2>Hiring or <em>collaborating?</em></h2><div class="row"><a class="btn" href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Work with me</a><a class="alt" href="https://www.linkedin.com/in/erik-h-bush/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></section>
+</div></div>
+<canvas id="fog" aria-hidden="true"></canvas>
+<div id="hint">Move to clear the fog</div>
+<nav id="dots" aria-label="Scenes"></nav>
+<script>
+{
+const SOC=new URLSearchParams(location.search).has('social');if(SOC)document.body.classList.add('social');
+const world=document.getElementById('world'),dots=document.getElementById('dots'),meter=document.getElementById('meter'),hint=document.getElementById('hint');
+const films=[...document.querySelectorAll('#films video')];if(SOC)document.getElementById('films').remove();
+const cv=document.getElementById('fog'),cx=cv.getContext('2d');
+const SC=[...document.querySelectorAll('.sc')].filter(s=>getComputedStyle(s).display!='none');
+const N=SC.length,D=1400,RM=matchMedia('(prefers-reduced-motion: reduce)').matches&&!SOC;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),io=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
+const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(5);
+SC.forEach((s,i)=>{s.dataset.z=-i*D;s.dataset.x=(i%2?-1:1)*(SOC?0:Math.min(140,innerWidth*.07))});
+// fog: a pale blue-grey mist that drifts over the night
+const BL=Array.from({length:64},()=>({x:rnd()*1.4-.2,y:rnd()*1.4-.2,r:rnd()*.35+.12,a:rnd()*.3+.12,v:rnd()*.6+.2}));
+let W,H,DPR,tex,clock=0,full=1;
+function drawFog(c,t,alpha){if(alpha<=0||!W)return;c.save();c.globalAlpha=alpha;c.fillStyle='rgba(92,111,136,.64)';c.fillRect(0,0,W,H);
+ BL.forEach(b=>{const x=(b.x+Math.sin(t*.07*b.v+b.r*9)*.06)*W,y=(b.y+Math.cos(t*.05*b.v+b.a*7)*.04)*H,r=b.r*Math.max(W,H);
+  const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(178,194,213,${b.a})`);g.addColorStop(1,'rgba(178,194,213,0)');c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)});
+ c.restore()}
+function erase(x,y,r,s=1){if(!W||!isFinite(r))return;cx.save();cx.globalCompositeOperation='destination-out';const g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(0,0,0,${.9*s})`);g.addColorStop(.6,`rgba(0,0,0,${.45*s})`);g.addColorStop(1,'rgba(0,0,0,0)');cx.fillStyle=g;cx.fillRect(x-r,y-r,2*r,2*r);cx.restore()}
+function measure(){const s=document.createElement('canvas');s.width=48;s.height=36;const c=s.getContext('2d');c.drawImage(cv,0,0,48,36);
+ const d=c.getImageData(0,0,48,36).data;let a=0;for(let i=3;i<d.length;i+=4)a+=d[i];return a/(48*36*255)}
+function showMeter(f){meter.textContent='Fog '+Math.round(cl(f)*100)+'%'}
+function size(){DPR=SOC?1:Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
+ tex=document.createElement('canvas');tex.width=W;tex.height=H;drawFog(tex.getContext('2d'),0,1);
+ cx.clearRect(0,0,W,H);drawFog(cx,clock,1);full=measure()||1;if(!SOC){cx.clearRect(0,0,W,H);drawFog(cx,clock,.9)}if(RM){cx.clearRect(0,0,W,H);drawFog(cx,clock,.35)}}
+// scenes in depth
+function place(cam){
+ world.style.transform=`translateZ(${cam}px)`;
+ SC.forEach((s,i)=>{const z=+s.dataset.z,d=-z-cam;
+  const op=d<0?cl(1+d/(D*.35)):cl(1-d/(D*(SOC?.95:1.3)));
+  s.style.opacity=op;s.style.filter=`blur(${cl(Math.abs(d)/D)*7}px)`;
+  s.style.transform=`translate(-50%,-50%) translate3d(${s.dataset.x}px,0,${z}px)`;
+  const on=Math.abs(d)<D*.3;s.style.pointerEvents=on?'auto':'none';s.toggleAttribute('inert',!on)});
+ [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',Math.round(cam/D)==i?'true':'false'));
+ if(!SOC){const nm=SC[cl(Math.round(cam/D),0,N-1)].dataset.name;films.forEach(v=>{const on=v.dataset.f==nm;if(on!==v.classList.contains('on')){v.classList.toggle('on',on);on?v.play().catch(()=>{}):v.pause()}})}
+}
+SC.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.name;b.onclick=()=>go(i);dots.appendChild(b)});
+let cam=0,target=0,idx=0,lock=0,refog=0;
+function go(i){const n=cl(i,0,N-1);if(n!==idx)refog=1;idx=n;target=idx*D;if(RM)cam=target;SC[idx].querySelector('a')?.focus({preventScroll:true})}
+// site input
+let last=null,mt=0;
+addEventListener('pointermove',e=>{if(SOC)return;const p={x:e.clientX,y:e.clientY},r=Math.min(W,H)*.15;
+ if(last){const dx=p.x-last.x,dy=p.y-last.y,n=Math.ceil(Math.hypot(dx,dy)/(r*.25));for(let i=1;i<=n;i++)erase(last.x+dx*i/n,last.y+dy*i/n,r,.8)}else erase(p.x,p.y,r);last=p});
+addEventListener('pointerleave',()=>last=null);
+document.addEventListener('focusin',e=>{if(SOC)return;const b=e.target.getBoundingClientRect();for(let i=0;i<6;i++)erase(b.left+b.width/2,b.top+b.height/2,Math.max(b.width,b.height)*.9,1)});
+addEventListener('wheel',e=>{if(SOC)return;const n=performance.now();if(n<lock||Math.abs(e.deltaY)<8)return;lock=n+900;go(idx+(e.deltaY>0?1:-1))},{passive:true});
+addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(k){e.preventDefault();go(idx+k)}});
+let ty=null;addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
+addEventListener('touchmove',e=>{if(SOC)return;const t=e.touches[0];erase(t.clientX,t.clientY,Math.min(W,H)*.22,.9)},{passive:true});
+addEventListener('touchend',e=>{if(ty==null)return;const d=ty-e.changedTouches[0].clientY;if(Math.abs(d)>40)go(idx+(d>0?1:-1));else{const t=e.changedTouches[0];for(let i=0;i<4;i++)erase(t.clientX,t.clientY,Math.min(W,H)*.3,1)}ty=null});
+function loop(ts){if(!SOC){clock=ts/1000;cam+=(target-cam)*.075;place(cam);
+  if(!RM){const a=refog>0?.09:.004;cx.save();cx.globalAlpha=a;cx.drawImage(tex,0,0,W,H);cx.restore();if(refog>0)refog-=.02}
+  if(ts-mt>300){mt=ts;const f=measure()/full;showMeter(f);hint.style.opacity=f>.75?1:0}}
+ requestAnimationFrame(loop)}
+// social: haze, fly into fog, clear it, fly on, clear
+window.__setT=(t,s)=>{clock=s??t*10;
+ const leg=(a,b)=>io(cl((t-a)/(b-a)));
+ place(D*(leg(.16,.3)+leg(.68,.8)));
+ cx.clearRect(0,0,W,H);
+ const dens=.4+.6*leg(.12,.28);
+ drawFog(cx,clock,dens);
+ let f=dens;
+ const u=cl((t-.32)/.34),steps=Math.floor(u*240),r=W*.21;
+ if(t<.7){for(let i=0;i<=steps;i++){const q=i/240;erase(W*(.5+.42*Math.sin(q*Math.PI*6)),H*(.1+.8*q),r,.55)}
+  f=t<.32?dens:1-io(u)*.94}
+ else{// fresh fog rolls in on the way, then one wide pass clears it
+  const back=leg(.68,.76),u2=cl((t-.82)/.12),st2=Math.floor(u2*120);
+  cx.clearRect(0,0,W,H);drawFog(cx,clock,.06+.94*back);
+  for(let i=0;i<=st2;i++){const q=i/120;erase(W*(.5+.4*Math.sin(q*Math.PI*3)),H*(.15+.7*q),r*1.25,.7)}
+  const end=cl((t-.94)/.05);if(end>0){cx.save();cx.globalCompositeOperation='destination-out';cx.fillStyle=`rgba(0,0,0,${end})`;cx.fillRect(0,0,W,H);cx.restore()}
+  f=(.06+.94*back)*(1-io(u2)*.96)*(1-end)}
+ showMeter(f)};
+addEventListener('resize',size);
+document.fonts.ready.then(()=>{size();place(0);if(!SOC){showMeter(1);requestAnimationFrame(loop)}else window.__setT(0,0)});
+}
+</script>
+
+</body>
+</html>
