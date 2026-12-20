@@ -61,13 +61,13 @@ body.social .sc h1{font-size:19vw}body.social .sc h2{font-size:14.5vw}body.socia
 <div id="view"><div id="world">
 <section class="sc soc" data-name="Fog"><h2>Tools got faster.<br><em>Days got foggier.</em></h2></section>
 <section class="sc" data-name="Intro"><h1>erik <em>h</em> bush</h1><p class="one">Clear context, with AI and with people.</p></section>
-<section class="sc site" data-name="Builds"><h2>Builds</h2><div class="list"><a href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Reddit Growth Kit</a><a href="/brainbodyreboot/">Body &amp; Brain Reboot</a><a href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Production Hub</a><a href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Voice Sales Assistant</a></div></section>
+<section class="sc site" data-name="Builds"><h2>Builds</h2><div class="list"><a href="mailto:erik@transformby10x.com?subject=Reddit%20Growth%20Kit">Reddit Growth Kit</a><a href="/brainbodyreboot/">Body &amp; Brain Reboot</a><a href="mailto:erik@transformby10x.com?subject=Production%20Hub">Production Hub</a><a href="mailto:erik@transformby10x.com?subject=Voice%20Sales%20Assistant">Voice Sales Assistant</a></div><p class="site">Questions go to <a href="mailto:erik@transformby10x.com?subject=Question" style="border-bottom:1px solid rgba(238,241,244,.35)">erik@transformby10x.com</a></p></section>
 <section class="sc site" data-name="Writing"><h2><em>Prompting</em> Circumstance</h2><p class="one">Real screenshots of AI conversations, and what they show.</p><a class="btn site" href="/promptingcircumstance/">Read the blog</a></section>
 <section class="sc" data-name="Fog Scan"><h2>Where does the fog sit?</h2><p class="site">Eight questions. A clear read at the end.</p><a class="btn site" href="/scan">Run the Fog Scan</a><p class="soc">Run the Fog Scan.</p></section>
 <section class="sc site" data-name="Contact"><h2>Hiring or <em>collaborating?</em></h2><div class="row"><a class="btn" href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Work with me</a><a class="alt" href="https://www.linkedin.com/in/erik-h-bush/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></section>
 </div></div>
 <canvas id="fog" aria-hidden="true"></canvas>
-<div id="hint">Move to clear the fog</div>
+<div id="hint"></div>
 <nav id="dots" aria-label="Scenes"></nav>
 <script>
 {
@@ -79,7 +79,7 @@ const SC=[...document.querySelectorAll('.sc')].filter(s=>getComputedStyle(s).dis
 const N=SC.length,D=1400,RM=matchMedia('(prefers-reduced-motion: reduce)').matches&&!SOC;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),io=t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2;
 const rnd=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(5);
-SC.forEach((s,i)=>{s.dataset.z=-i*D;s.dataset.x=(i%2?-1:1)*(SOC?0:Math.min(140,innerWidth*.07))});
+SC.forEach((s,i)=>{s.dataset.z=-i*D;s.dataset.x=(i%2?-1:1)*((SOC||innerWidth<700)?0:Math.min(140,innerWidth*.07))});
 // fog: a pale blue-grey mist that drifts over the night
 const BL=Array.from({length:64},()=>({x:rnd()*1.4-.2,y:rnd()*1.4-.2,r:rnd()*.35+.12,a:rnd()*.3+.12,v:rnd()*.6+.2}));
 let W,H,DPR,tex,clock=0,full=1;
@@ -106,22 +106,32 @@ function place(cam){
  if(!SOC){const nm=SC[cl(Math.round(cam/D),0,N-1)].dataset.name;films.forEach(v=>{const on=v.dataset.f==nm;if(on!==v.classList.contains('on')){v.classList.toggle('on',on);on?v.play().catch(()=>{}):v.pause()}})}
 }
 SC.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.name;b.onclick=()=>go(i);dots.appendChild(b)});
-let cam=0,target=0,idx=0,lock=0,refog=0;
-function go(i){const n=cl(i,0,N-1);if(n!==idx)refog=1;idx=n;target=idx*D;if(RM)cam=target;SC[idx].querySelector('a')?.focus({preventScroll:true})}
-// site input
-let last=null,mt=0;
-addEventListener('pointermove',e=>{if(SOC)return;const p={x:e.clientX,y:e.clientY},r=Math.min(W,H)*.15;
- if(last){const dx=p.x-last.x,dy=p.y-last.y,n=Math.ceil(Math.hypot(dx,dy)/(r*.25));for(let i=1;i<=n;i++)erase(last.x+dx*i/n,last.y+dy*i/n,r,.8)}else erase(p.x,p.y,r);last=p});
-addEventListener('pointerleave',()=>last=null);
-document.addEventListener('focusin',e=>{if(SOC)return;const b=e.target.getBoundingClientRect();for(let i=0;i<6;i++)erase(b.left+b.width/2,b.top+b.height/2,Math.max(b.width,b.height)*.9,1)});
-addEventListener('wheel',e=>{if(SOC)return;const n=performance.now();if(n<lock||Math.abs(e.deltaY)<8)return;lock=n+900;go(idx+(e.deltaY>0?1:-1))},{passive:true});
-addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(k){e.preventDefault();go(idx+k)}});
+let cam=0,target=0,idx=0,lock=0;
+function go(i){const n=cl(i,0,N-1);idx=n;target=idx*D;if(RM)cam=target;SC[idx].querySelector('a')?.focus({preventScroll:true})}
+// site input: the fog is atmosphere, never a gate. It thickens while moving between scenes and settles clear on arrival.
+let hx=0,hy=0,px=0,py=0,lift=1,t0=null,moved=0,mt=0;
+const poke=()=>{lift=Math.min(lift,.25);if(!moved){moved=1;hint.style.opacity=0}};
+hint.textContent=matchMedia('(pointer:coarse)').matches?'Swipe up':'Scroll';
+addEventListener('pointermove',e=>{if(SOC||e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY});
+addEventListener('pointerleave',()=>{px=W/2;py=H/2});
+addEventListener('wheel',e=>{if(SOC)return;const n=performance.now();if(n<lock||Math.abs(e.deltaY)<8)return;lock=n+900;poke();go(idx+(e.deltaY>0?1:-1))},{passive:true});
+addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(k){e.preventDefault();poke();go(idx+k)}});
 let ty=null;addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
-addEventListener('touchmove',e=>{if(SOC)return;const t=e.touches[0];erase(t.clientX,t.clientY,Math.min(W,H)*.22,.9)},{passive:true});
-addEventListener('touchend',e=>{if(ty==null)return;const d=ty-e.changedTouches[0].clientY;if(Math.abs(d)>40)go(idx+(d>0?1:-1));else{const t=e.changedTouches[0];for(let i=0;i<4;i++)erase(t.clientX,t.clientY,Math.min(W,H)*.3,1)}ty=null});
+addEventListener('touchend',e=>{if(ty==null)return;const d=ty-e.changedTouches[0].clientY;if(Math.abs(d)>40){poke();go(idx+(d>0?1:-1))}ty=null});
+function fogFrame(ts){
+ if(t0==null){t0=ts;hx=px=W/2;hy=py=H/2}
+ lift=Math.min(lift,Math.max(0,1-(ts-t0)/3200));
+ const dist=Math.abs(cam-idx*D)/D,tr=cl(dist*2.2),rest=.16+.34*(1-idx/Math.max(1,N-1));
+ const a=RM?rest:cl(rest+.5*tr+.9*lift,0,.92),s=RM?1:cl(1-.75*tr-.85*lift);
+ hx+=(px-hx)*.05;hy+=(py-hy)*.05;
+ cx.clearRect(0,0,W,H);cx.globalAlpha=a;
+ cx.drawImage(tex,-W*.05+Math.sin(clock*.06)*W*.03,-H*.05+Math.cos(clock*.05)*H*.02,W*1.1,H*1.1);cx.globalAlpha=1;
+ const R=Math.max(W,H)*.8,g=cx.createRadialGradient(hx,hy,0,hx,hy,R);
+ g.addColorStop(0,`rgba(0,0,0,${s})`);g.addColorStop(.55,`rgba(0,0,0,${s*.9})`);g.addColorStop(1,'rgba(0,0,0,0)');
+ cx.save();cx.globalCompositeOperation='destination-out';cx.fillStyle=g;cx.fillRect(0,0,W,H);cx.restore();
+ return a*(1-.6*s)}
 function loop(ts){if(!SOC){clock=ts/1000;cam+=(target-cam)*.075;place(cam);
-  if(!RM){const a=refog>0?.09:.004;cx.save();cx.globalAlpha=a;cx.drawImage(tex,0,0,W,H);cx.restore();if(refog>0)refog-=.02}
-  if(ts-mt>300){mt=ts;const f=measure()/full;showMeter(f);hint.style.opacity=f>.75?1:0}}
+  const f=fogFrame(ts);if(ts-mt>200){mt=ts;showMeter(f)}}
  requestAnimationFrame(loop)}
 // social: haze, fly into fog, clear it, fly on, clear
 window.__setT=(t,s)=>{clock=s??t*10;
