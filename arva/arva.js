@@ -45,7 +45,7 @@ function send(t){t=(t||'').trim();if(!t||busy)return;busy=true;chips.innerHTML='
  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){w.textContent=d.reply;hist.push({role:'assistant',content:d.reply});save();say(d.reply)})
  .catch(function(){w.textContent='ArVA is unavailable right now. Try again in a minute.';hist.pop();save()})
  .then(function(){busy=false;heard=false;m.scrollTop=m.scrollHeight})}
-b.onclick=open;p.querySelector('#arva-x').onclick=close;
+window.arvaOpen=function(q){open();if(q)send(q)};b.onclick=open;p.querySelector('#arva-x').onclick=close;
 p.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
 p.querySelector('#arva-f').onsubmit=function(e){e.preventDefault();send(i.value)};
 var sb=p.querySelector('#arva-s');if(sb)sb.onclick=function(){speak=!speak;sb.setAttribute('aria-pressed',speak);if(!speak)speechSynthesis.cancel()};
