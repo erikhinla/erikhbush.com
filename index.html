@@ -65,6 +65,38 @@ body.social .soc{display:block}body.social .site,body.social #dots,body.social #
 body.social header{padding:6vw 7vw}body.social header .nm{font-size:4.6vw}body.social #meter{font-size:4.4vw}
 body.social .sc{width:86vw}
 body.social .sc h1{font-size:19vw}body.social .sc h2{font-size:14.5vw}body.social .sc p{font-size:6.6vw;max-width:20ch}
+
+.sc p.sub{font-size:clamp(17px,1.6vw,22px);color:var(--soft);max-width:34ch;margin-top:1em;opacity:.9}
+.sc[data-name=Builds] h2{font-size:clamp(44px,6.4vw,100px)}.sc[data-name=Builds] p.one{font-size:clamp(18px,1.8vw,26px)}.tiles{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:1.1em}
+.tile{all:unset;box-sizing:border-box;position:relative;display:block;aspect-ratio:3/4;border-radius:18px;overflow:hidden;cursor:pointer;background:#0b1626;outline-offset:4px}
+.tile:focus-visible{outline:2px solid var(--lamp)}
+.tile img,.rev>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile img{filter:saturate(.75) brightness(.72);transition:filter .6s,transform 1.2s}
+.tile:hover img{filter:saturate(.9) brightness(.85);transform:scale(1.04)}
+.fogv{position:absolute;inset:0;background:linear-gradient(160deg,rgba(150,172,198,.42),rgba(60,82,112,.28) 55%,rgba(14,26,43,.65));backdrop-filter:blur(3px);transition:opacity .6s}
+.tile:hover .fogv{opacity:.35}
+.tile small{position:absolute;left:14px;top:12px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.tile .need{position:absolute;left:14px;right:14px;bottom:14px;font-family:News;font-weight:340;font-size:clamp(20px,2.1vw,31px);line-height:1.04;letter-spacing:-.01em;text-shadow:0 2px 18px rgba(8,16,27,.7)}
+.rev{position:absolute;inset:0;border-radius:18px;overflow:hidden;background:#0b1626;clip-path:var(--c0,inset(0 round 18px));visibility:hidden;transition:clip-path .8s cubic-bezier(.2,.7,.2,1),visibility 0s .8s}
+.rev.on{clip-path:inset(0 round 18px);visibility:visible;transition:clip-path .8s cubic-bezier(.2,.7,.2,1)}
+.rev>img{filter:saturate(.7) brightness(.32) blur(5px);transform:scale(1.08)}
+.hz{position:absolute;inset:0;background:rgba(140,162,190,.78);backdrop-filter:blur(22px);opacity:1;pointer-events:none;transition:opacity 1.1s .25s}
+.rev.on .hz{opacity:0}
+.rv{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(18px,3vw,40px);background:linear-gradient(rgba(8,16,27,.35),rgba(8,16,27,.9) 60%)}
+.rv small{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.rv h3{font-family:News;font-weight:300;font-size:clamp(34px,4.4vw,64px);letter-spacing:-.02em;line-height:.98;margin:.25em 0 .35em}
+.rv p{font-size:clamp(16px,1.5vw,20px);line-height:1.4;max-width:46ch;margin:0 0 .5em;color:var(--ink)}
+.rv p.parts{font-size:14px;color:var(--soft)}
+.rv .row{margin-top:.4em}
+.rv .btn{margin-top:0}
+.btn.ghost,.rv .ask,.rv .back{all:unset;cursor:pointer;display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid rgba(238,241,244,.45);font-weight:600;font-size:17px;box-sizing:border-box}
+.rv .back{border-color:transparent;text-decoration:underline;padding:0 8px}
+.btn.ghost{margin-top:1.1em}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:1.1em}
+.posts a{position:relative;display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;text-decoration:none}
+.posts img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.6)}
+.posts span{position:absolute;left:12px;right:12px;bottom:10px;font-family:News;font-size:clamp(17px,1.6vw,24px);line-height:1.05;text-shadow:0 2px 14px rgba(8,16,27,.8)}
+@media (max-width:700px){.sc[data-name=Builds] h2{font-size:12vw}.tile{aspect-ratio:1/1.05}.tile .need{font-size:19px}.rv h3{font-size:34px}.rv{padding:18px}.rv small{display:none}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.posts{grid-template-columns:1fr}.posts a{aspect-ratio:auto;height:64px}.posts span{bottom:auto;top:50%;transform:translateY(-50%)}.rv .btn,.rv .ask{min-height:46px;padding:0 18px;font-size:16px}}
 </style>
 </head>
 <body>
@@ -78,11 +110,11 @@ body.social .sc h1{font-size:19vw}body.social .sc h2{font-size:14.5vw}body.socia
 </div>
 <div id="view"><div id="world">
 <section class="sc soc" data-name="Fog"><h2>Tools got faster.<br><em>Days got foggier.</em></h2></section>
-<section class="sc" data-name="Intro"><h1>erik <em>h</em> bush</h1><p class="one">Clear context, with AI and with people.</p></section>
-<section class="sc site" data-name="Builds"><h2>Builds</h2><div class="list"><a href="/reddit-growth-kit">Reddit Growth Kit</a><a href="/brainbodyreboot">Body &amp; Brain Reboot</a><a href="/production-hub">Production Hub</a><a href="/voice-sales-assistant">Voice Sales Assistant</a></div></section>
-<section class="sc site" data-name="Writing"><h2><a href="/promptingcircumstance" style="text-decoration:none"><em>Prompting</em> Circumstance</a></h2><p class="one">Real screenshots of AI conversations, and what they show.</p></section>
-<section class="sc" data-name="Fog Scan"><h2>Where does the fog sit?</h2><p class="site">Eight questions. A clear read at the end.</p><a class="btn site" href="/scan">Run the Fog Scan</a><p class="soc">Run the Fog Scan.</p></section>
-<section class="sc site" data-name="Contact"><h2>Hiring or <em>collaborating?</em></h2><div class="row"><a class="btn" href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Work with me</a><a class="alt" href="https://www.linkedin.com/in/erik-h-bush/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></section>
+<section class="sc" data-name="Intro"><h1>erik <em>h</em> bush</h1><p class="one">Clear context, with AI and with people.</p><p class="sub site">For people and small businesses whose tools got faster and days got foggier.</p></section>
+<section class="sc site" data-name="Builds"><h2>Start with the problem.</h2><p class="one">Four builds. Tap the one that sounds familiar.</p><div class="tiles"><button class="tile" data-i="0" aria-expanded="false" aria-controls="rev0"><img src="/night/builds/reddit-report.jpg" alt="" loading="lazy" style="object-position:50% 20%"><span class="fogv"></span><small>Reddit</small><span class="need">Banned before the first post lands.</span></button><button class="tile" data-i="1" aria-expanded="false" aria-controls="rev1"><img src="/night/builds/bbr-tile.jpg" alt="" loading="lazy" style="object-position:50% 10%"><span class="fogv"></span><small>Recovery</small><span class="need">Wired. Tight. Foggy.</span></button><button class="tile" data-i="2" aria-expanded="false" aria-controls="rev2"><img src="/night/builds/production-hub-trailer.jpg" alt="" loading="lazy" style="object-position:50% 50%"><span class="fogv"></span><small>Production</small><span class="need">A whole show, scattered across tools.</span></button><button class="tile" data-i="3" aria-expanded="false" aria-controls="rev3"><img src="/night/builds/voice-call.jpg" alt="" loading="lazy" style="object-position:50% 40%"><span class="fogv"></span><small>Voice</small><span class="need">The phone rings after hours.</span></button><div class="rev" id="rev0" role="region" aria-label="Reddit Growth Kit" inert><img src="/night/builds/reddit-report.jpg" alt="" style="object-position:50% 20%"><span class="hz"></span><div class="rv"><small>Banned before the first post lands.</small><h3>Reddit Growth Kit</h3><p>New accounts get banned for promoting too soon. The kit reads the account first, then maps where to post, what to say and when.</p><p class="parts">A.I.R. report · Karma warm-up · Custom playbook</p><div class="row"><a class="btn" href="/reddit-growth-kit">See how it works</a><button class="ask" data-q="Tell me about the Reddit Growth Kit">Ask ArVA</button><button class="back">Back</button></div></div></div><div class="rev" id="rev1" role="region" aria-label="Body &amp; Brain Reboot" inert><img src="/night/builds/bbr-tile.jpg" alt="" style="object-position:50% 10%"><span class="hz"></span><div class="rv"><small>Wired. Tight. Foggy.</small><h3>Body &amp; Brain Reboot</h3><p>Private 1-on-1 bodywork and nervous system recovery. Sleep deeper, move freely, think clearly again.</p><p class="parts">First visit 90 minutes · $97 · new clients</p><div class="row"><a class="btn" href="/brainbodyreboot">Book a session</a><button class="ask" data-q="Tell me about Body &amp; Brain Reboot">Ask ArVA</button><button class="back">Back</button></div></div></div><div class="rev" id="rev2" role="region" aria-label="Production Hub" inert><img src="/night/builds/production-hub-trailer.jpg" alt="" style="object-position:50% 50%"><span class="hz"></span><div class="rv"><small>A whole show, scattered across tools.</small><h3>Production Hub</h3><p>Show bible, voice casting, episode tracker and distribution in one app. Every step versioned like code.</p><p class="parts">Made with it: The Passenger Doesn&#39;t Speak</p><div class="row"><a class="btn" href="/production-hub">See the hub</a><button class="ask" data-q="Tell me about the Production Hub">Ask ArVA</button><button class="back">Back</button></div></div></div><div class="rev" id="rev3" role="region" aria-label="Voice Sales Assistant" inert><img src="/night/builds/voice-call.jpg" alt="" style="object-position:50% 40%"><span class="hz"></span><div class="rv"><small>The phone rings after hours.</small><h3>Voice Sales Assistant</h3><p>ArVA answers, qualifies, books and hands the job off with notes, so the caller tells the story once.</p><p class="parts">Answers · Qualifies · Books · Hands off</p><div class="row"><a class="btn" href="/voice-sales-assistant">Hear a call</a><button class="ask" data-q="What is the Voice Sales Assistant?">Ask ArVA</button><button class="back">Back</button></div></div></div></div></section>
+<section class="sc site" data-name="Writing"><h2><a href="/promptingcircumstance" style="text-decoration:none"><em>Prompting</em> Circumstance</a></h2><p class="one">Real screenshots of AI conversations where the tool adds work instead of saving it.</p><div class="posts"><a href="/promptingcircumstance/build-off-the-foundation"><img src="/assets/desk-fog-loop.jpg" alt="" loading="lazy"><span>Build Off the Foundation</span></a><a href="/promptingcircumstance/passing-notes"><img src="/assets/hidden-repair-load.jpg" alt="" loading="lazy"><span>Passing Notes</span></a><a href="/promptingcircumstance/send-me-the-link"><img src="/assets/managing-digital-fog.jpg" alt="" loading="lazy"><span>Send Me the Link</span></a></div></section>
+<section class="sc" data-name="Fog Scan"><h2>Where does the fog sit?</h2><p class="site">Not sure what needs fixing? Eight questions find the place. Free.</p><a class="btn site" href="/scan">Run the Fog Scan</a><p class="soc">Run the Fog Scan.</p></section>
+<section class="sc site" data-name="Contact"><h2>Got a problem <em>like these?</em></h2><p class="one">Bring it. A call, or ask ArVA first.</p><div class="row"><a class="btn" href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Book a call</a><button class="btn ghost ask" data-q="I have a problem and want to talk to erik">Ask ArVA</button><a class="alt" href="https://www.linkedin.com/in/erik-h-bush/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></section>
 </div></div>
 <canvas id="fog" aria-hidden="true"></canvas>
 <div id="hint"></div>
@@ -125,7 +157,7 @@ SC.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.data
 let cam=0,target=0,idx=0,lock=0;
 const FV=[...document.querySelectorAll('#films video')];
 function film(){if(SOC)return;const nm=SC[idx].dataset.name;FV.forEach(v=>{const on=v.dataset.for===nm;v.classList.toggle('on',on);if(on){if(v.preload==='none')v.preload='auto';if(!RM)v.play().catch(()=>{})}else setTimeout(()=>{if(!v.classList.contains('on'))v.pause()},1500)})}
-function go(i){const n=cl(i,0,N-1);idx=n;target=idx*D;if(RM)cam=target;film();SC[idx].querySelector('a')?.focus({preventScroll:true})}
+function go(i){if(window.closeTiles)closeTiles();const n=cl(i,0,N-1);idx=n;target=idx*D;if(RM)cam=target;film();SC[idx].querySelector('a')?.focus({preventScroll:true})}
 // site input: the fog is atmosphere, never a gate. It thickens while moving between scenes and settles clear on arrival.
 let hx=0,hy=0,px=0,py=0,lift=1,t0=null,moved=0,mt=0;
 const poke=()=>{lift=Math.min(lift,.25);if(!moved){moved=1;hint.style.opacity=0}};
@@ -133,7 +165,7 @@ hint.textContent=matchMedia('(pointer:coarse)').matches?'Swipe up':'Scroll';
 addEventListener('pointermove',e=>{if(SOC||e.pointerType!=='mouse')return;px=e.clientX;py=e.clientY});
 addEventListener('pointerleave',()=>{px=W/2;py=H/2});
 addEventListener('wheel',e=>{if(SOC)return;const n=performance.now();if(n<lock||Math.abs(e.deltaY)<8)return;lock=n+900;poke();go(idx+(e.deltaY>0?1:-1))},{passive:true});
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,#arva-p'))return;const k={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(k){e.preventDefault();poke();go(idx+k)}});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,#arva-p'))return;if(e.key===' '&&e.target.closest&&e.target.closest('button,a'))return;const k={ArrowDown:1,ArrowRight:1,PageDown:1,' ':1,ArrowUp:-1,ArrowLeft:-1,PageUp:-1}[e.key];if(k){e.preventDefault();poke();go(idx+k)}});
 let ty=null;addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
 addEventListener('touchend',e=>{if(ty==null)return;const d=ty-e.changedTouches[0].clientY;if(Math.abs(d)>40){poke();go(idx+(d>0?1:-1))}ty=null});
 function fogFrame(ts){
@@ -151,6 +183,17 @@ function fogFrame(ts){
 function loop(ts){if(!SOC){clock=ts/1000;cam+=(target-cam)*.075;place(cam);
   const f=fogFrame(ts);if(ts-mt>200){mt=ts;showMeter(f)}}
  requestAnimationFrame(loop)}
+
+// Builds tiles: the fog clears from the tile outward to show the description and the next step
+{const tiles=[...document.querySelectorAll('.tile')],revs=[...document.querySelectorAll('.rev')],box=document.querySelector('.tiles');
+ const shut=()=>revs.forEach((r,i)=>{if(r.classList.contains('on')){const t=tiles[i];r.style.setProperty('--c0',`inset(${t.offsetTop}px ${box.offsetWidth-t.offsetLeft-t.offsetWidth}px ${box.offsetHeight-t.offsetTop-t.offsetHeight}px ${t.offsetLeft}px round 18px)`);r.classList.remove('on');r.setAttribute('inert','');t.setAttribute('aria-expanded','false')}});
+ window.closeTiles=shut;
+ tiles.forEach((t,i)=>t.addEventListener('click',()=>{const r=revs[i];
+  r.style.setProperty('--c0',`inset(${t.offsetTop}px ${box.offsetWidth-t.offsetLeft-t.offsetWidth}px ${box.offsetHeight-t.offsetTop-t.offsetHeight}px ${t.offsetLeft}px round 18px)`);
+  void r.offsetWidth;r.classList.add('on');r.removeAttribute('inert');t.setAttribute('aria-expanded','true');poke();r.querySelector('a')?.focus({preventScroll:true})}));
+ revs.forEach((r,i)=>r.querySelector('.back').addEventListener('click',()=>{shut();tiles[i].focus({preventScroll:true})}));
+ document.addEventListener('click',e=>{const a=e.target.closest('.ask');if(a&&window.arvaOpen)window.arvaOpen(a.dataset.q)});
+ addEventListener('keydown',e=>{if(e.key==='Escape')shut()})}
 // social: haze, fly into fog, clear it, fly on, clear
 window.__setT=(t,s)=>{clock=s??t*10;
  const leg=(a,b)=>io(cl((t-a)/(b-a)));
