@@ -83,12 +83,12 @@ body.social .sc h1{font-size:19vw}body.social .sc h2{font-size:14.5vw}body.socia
 <header><span class="nm">erik h bush</span><span id="meter" aria-live="off">Fog 100%</span><a href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Work with me</a></header>
 <div id="films" aria-hidden="true">
 <video data-for="Intro" src="/assets/b2c-couple.mp4" poster="/assets/b2c-couple.jpg" muted loop playsinline preload="metadata" style="object-position:50% 45%"></video>
-<video class="reel" data-for="Builds" data-reel="0" data-clip="reddit" muted loop playsinline preload="none"></video>
-<video class="reel" data-for="Builds" data-reel="1" data-clip="ph" muted loop playsinline preload="none"></video>
-<video class="reel" data-for="Builds" data-reel="2" data-clip="voice" muted loop playsinline preload="none"></video>
-<video class="reel" data-for="Builds" data-reel="3" data-clip="bbr" muted loop playsinline preload="none"></video>
+<video class="reel" data-for="Builds" data-reel="0" data-clip="reddit" data-s169="/night/builds/reel/reddit_169.mp4" data-s916="/night/builds/reel/reddit_916.mp4" data-p169="/night/builds/reel/reddit_169.jpg" data-p916="/night/builds/reel/reddit_916.jpg" muted loop playsinline preload="none"></video>
+<video class="reel" data-for="Builds" data-reel="1" data-clip="ph" data-s169="/night/builds/reel/ph_169.mp4" data-s916="/night/builds/reel/ph_916.mp4" data-p169="/night/builds/reel/ph_169.jpg" data-p916="/night/builds/reel/ph_916.jpg" muted loop playsinline preload="none"></video>
+<video class="reel" data-for="Builds" data-reel="2" data-clip="voice" data-s169="/night/builds/reel/voice_169.mp4" data-s916="/night/builds/reel/voice_916.mp4" data-p169="/night/builds/reel/voice_169.jpg" data-p916="/night/builds/reel/voice_916.jpg" muted loop playsinline preload="none"></video>
+<video class="reel" data-for="Builds" data-reel="3" data-clip="bbr" data-s169="/night/builds/reel/bbr_169.mp4" data-s916="/night/builds/reel/bbr_916.mp4" data-p169="/night/builds/reel/bbr_169.jpg" data-p916="/night/builds/reel/bbr_916.jpg" muted loop playsinline preload="none"></video>
 <video data-for="Writing" src="/night/media/writing.mp4" poster="/night/media/writing.jpg" muted loop playsinline preload="none" style="object-position:50% 30%"></video>
-<video data-for="Fog Scan" src="/assets/proof-world.mp4" muted loop playsinline preload="none" style="object-position:50% 40%"></video>
+<video data-for="Fog Scan" src="/night/media/scan-clear.mp4" poster="/night/media/scan-clear.jpg" muted loop playsinline preload="none" style="object-position:62% 40%"></video>
 <video data-for="Contact" src="/night/media/contact.mp4" poster="/night/media/contact.jpg" muted loop playsinline preload="none"></video>
 </div>
 <div id="view"><div id="world">
@@ -140,7 +140,7 @@ SC.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.data
 let cam=0,target=0,idx=0,lock=0;
 const FV=[...document.querySelectorAll('#films video')];
 const PORT=()=>innerHeight>innerWidth*1.1;
-FV.forEach(v=>{if(v.dataset.clip){const a=PORT()?'916':'169';v.poster=`/night/builds/reel/${v.dataset.clip}_${a}.jpg`;v.src=`/night/builds/reel/${v.dataset.clip}_${a}.mp4`}});
+FV.forEach(v=>{if(v.dataset.clip){const a=PORT()?'916':'169';v.poster=v.dataset['p'+a];v.src=v.dataset['s'+a]}});
 const BT=[...document.querySelectorAll('#bt button')],BN=document.getElementById('bn');let rI=0,rT=0,rS=0;
 BT.forEach((b,i)=>{b.appendChild(document.createElement('i'));b.onclick=()=>{reel(i);rS=performance.now()}});
 function reel(i){rI=(i+BT.length)%BT.length;BT.forEach(b=>{const k=b.querySelector('i');if(k)k.style.width='0'});BT.forEach((b,j)=>b.setAttribute('aria-selected',j===rI?'true':'false'));BN.textContent=BT[rI].textContent;BN.href=BT[rI].dataset.href;film()}
