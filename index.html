@@ -18,9 +18,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230e1a2b%27/%3E%3C/svg%3E">
 <link rel="preload" href="/night/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:News;src:url(/night/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal}
-@font-face{font-family:News;src:url(/night/fonts/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic}
-@font-face{font-family:Inst;src:url(/night/fonts/instrument.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%}
+@font-face{font-family:News;src:url(/night/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:News;src:url(/night/fonts/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+@font-face{font-family:Inst;src:url(/night/fonts/instrument.woff2) format("woff2");font-weight:400 700;font-stretch:75% 100%;font-display:swap}
 :root{--bg:#0e1a2b;--ink:#eef1f4;--soft:#9fb0c3;--lamp:#f2c879}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink)}
@@ -35,7 +35,8 @@ a{color:inherit}
 body.social #view{background:radial-gradient(120% 90% at 50% 40%,#1a2c45 0%,var(--bg) 62%,#08101b 100%)}
 .sc h1,.sc h2,.sc p{text-shadow:0 2px 30px rgba(8,16,27,.55)}
 #world{position:absolute;inset:0;transform-style:preserve-3d}
-.sc{position:absolute;left:50%;top:50%;width:min(1100px,88vw);transform-style:preserve-3d}
+.sc{position:absolute;left:50%;top:50%;width:min(1100px,88vw);transform-style:preserve-3d;opacity:0;transform:translate(-50%,-50%)}
+body:not(.social) .sc[data-name="Intro"]{opacity:1}
 .sc h1,.sc h2{font-family:News;font-weight:300;letter-spacing:-.025em;line-height:.92;margin:0;font-variation-settings:"opsz" 72}
 .sc h1{font-size:clamp(64px,13vw,210px)}
 .sc h2{font-size:clamp(52px,9vw,150px)}
@@ -182,7 +183,8 @@ window.__setT=(t,s)=>{clock=s??t*10;
   f=(.06+.94*back)*(1-io(u2)*.96)*(1-end)}
  showMeter(f)};
 addEventListener('resize',size);
-document.fonts.ready.then(()=>{size();place(0);if(!SOC){showMeter(1);film();requestAnimationFrame(loop)}else window.__setT(0,0)});
+if(SOC)document.fonts.ready.then(()=>{size();place(0);window.__setT(0,0)});
+else{size();place(0);showMeter(1);film();requestAnimationFrame(loop);document.fonts.ready.then(size)}
 }
 </script>
 
