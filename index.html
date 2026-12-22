@@ -46,6 +46,17 @@ body:not(.social) .sc[data-name="Intro"]{opacity:1}
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2em 2em;margin-top:.8em;font-size:clamp(20px,2.2vw,32px);font-family:News;font-weight:340}
 .list a,.list span{text-decoration:none;border-bottom:1px solid rgba(238,241,244,.25);padding:.25em 0}.list span{color:var(--soft)}
 .list a:hover{border-color:var(--ink)}
+.bld h2 a{text-decoration:none}.bld h2{max-width:12ch;text-wrap:balance;min-height:1.84em;display:flex;align-items:flex-end}
+.eb{font-family:Inst!important;font-size:15px!important;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)!important;margin:0 0 .9em!important;font-weight:600!important}
+#bt{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:1.3em}
+#bt button{all:unset;cursor:pointer;position:relative;font:500 16px/1.3 Inst,system-ui,sans-serif;color:var(--soft);padding:6px 0 10px}
+#bt button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(238,241,244,.22)}
+#bt button i{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--ink)}
+#bt button[aria-selected="true"]{color:var(--ink)}
+#bt button:focus-visible{outline:2px solid var(--lamp);outline-offset:4px}
+#films video.reel{filter:none}
+body.inbuilds #view{background:linear-gradient(90deg,rgba(8,16,27,.78) 0%,rgba(8,16,27,.38) 46%,rgba(8,16,27,.06) 75%)}
+@media (max-width:700px){body.inbuilds #view{background:linear-gradient(0deg,rgba(8,16,27,.9) 0%,rgba(8,16,27,.6) 40%,rgba(8,16,27,0) 62%)}.bld .bi{margin-top:44vh}.bld h2{font-size:clamp(46px,12.5vw,64px)!important}#bt{gap:6px 18px}#bt button{font-size:14px}}
 .offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:1.05em}.offers a{text-decoration:none;display:block}.offers img{display:block;width:100%;height:clamp(130px,19vh,230px);object-fit:cover;border-radius:2px;filter:saturate(.85) brightness(.84)}.offers span{display:block;margin-top:.55em;font-family:News;font-style:italic;font-size:clamp(17px,1.9vw,27px);line-height:1.08}.offers a:hover img{filter:saturate(1.05) brightness(1)}.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;margin-top:1.1em;font-size:17px}
 .row{display:flex;gap:16px 28px;align-items:center;flex-wrap:wrap}
 .row .alt{font-weight:500;margin-top:1.1em}
@@ -72,15 +83,18 @@ body.social .sc h1{font-size:19vw}body.social .sc h2{font-size:14.5vw}body.socia
 <header><span class="nm">erik h bush</span><span id="meter" aria-live="off">Fog 100%</span><a href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Work with me</a></header>
 <div id="films" aria-hidden="true">
 <video data-for="Intro" src="/assets/b2c-couple.mp4" poster="/assets/b2c-couple.jpg" muted loop playsinline preload="metadata" style="object-position:50% 45%"></video>
-<video data-for="Builds" src="/night/media/builds.mp4" poster="/night/media/builds.jpg" muted loop playsinline preload="none" style="object-position:50% 40%"></video>
+<video class="reel" data-for="Builds" data-reel="0" data-clip="reddit" muted loop playsinline preload="none"></video>
+<video class="reel" data-for="Builds" data-reel="1" data-clip="ph" muted loop playsinline preload="none"></video>
+<video class="reel" data-for="Builds" data-reel="2" data-clip="voice" muted loop playsinline preload="none"></video>
+<video class="reel" data-for="Builds" data-reel="3" data-clip="bbr" muted loop playsinline preload="none"></video>
 <video data-for="Writing" src="/night/media/writing.mp4" poster="/night/media/writing.jpg" muted loop playsinline preload="none" style="object-position:50% 30%"></video>
-<video data-for="Fog Scan" src="/assets/couple-fog.mp4" poster="/assets/couple-fog.jpg" muted loop playsinline preload="none" style="object-position:50% 42%"></video>
+<video data-for="Fog Scan" src="/assets/proof-world.mp4" muted loop playsinline preload="none" style="object-position:50% 40%"></video>
 <video data-for="Contact" src="/night/media/contact.mp4" poster="/night/media/contact.jpg" muted loop playsinline preload="none"></video>
 </div>
 <div id="view"><div id="world">
 <section class="sc soc" data-name="Fog"><h2>Tools got faster.<br><em>Days got foggier.</em></h2></section>
 <section class="sc" data-name="Intro"><h1>erik <em>h</em> bush</h1><p class="one">Clear context, with AI and with people.</p></section>
-<section class="sc site" data-name="Builds"><h2>Builds</h2><div class="offers"><a href="/reddit-growth-kit"><img src="/night/builds/reddit-report.jpg" alt="First page of an account report" loading="lazy" style="object-position:50% 12%"><span>Reddit Growth Kit</span></a><a href="/production-hub"><img src="/home/hub-ui-1.jpg" alt="Production Hub show overview" loading="lazy" style="object-position:30% 30%"><span>Production Hub</span></a><a href="/voice-sales-assistant"><img src="/night/builds/voice-call.jpg" alt="A call ArVA answered after hours" loading="lazy"><span>Voice Sales Assistant</span></a><a href="/brainbodyreboot"><img src="/night/builds/bbr-open.jpg" alt="Body and Brain Reboot opening screen" loading="lazy" style="object-position:50% 0"><span>Body &amp; Brain Reboot</span></a></div></section>
+<section class="sc site bld" data-name="Builds"><div class="bi"><p class="eb">Builds</p><h2><a id="bn" href="/reddit-growth-kit">Reddit Growth Kit</a></h2><div id="bt" role="tablist" aria-label="Builds"><button role="tab" data-href="/reddit-growth-kit">Reddit Growth Kit</button><button role="tab" data-href="/production-hub">Production Hub</button><button role="tab" data-href="/voice-sales-assistant">Voice Sales Assistant</button><button role="tab" data-href="/brainbodyreboot">Body &amp; Brain Reboot</button></div></div></section>
 <section class="sc site" data-name="Writing"><h2><a href="/promptingcircumstance" style="text-decoration:none"><em>Prompting</em> Circumstance</a></h2><p class="one">Real screenshots of AI conversations, and what they show.</p></section>
 <section class="sc" data-name="Fog Scan"><h2>Find the fog</h2><p class="site">Eight questions. One clear read.</p><a class="btn site" href="/scan">Run the Fog Scan</a><p class="soc">Run the Fog Scan.</p></section>
 <section class="sc site" data-name="Contact"><h2>Hire or <em>collaborate</em></h2><div class="row"><a class="btn" href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Work with me</a><a class="alt" href="https://www.linkedin.com/in/erik-h-bush/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></section>
@@ -125,11 +139,16 @@ function place(cam){
 SC.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.dataset.name;b.onclick=()=>go(i);dots.appendChild(b)});
 let cam=0,target=0,idx=0,lock=0;
 const FV=[...document.querySelectorAll('#films video')];
-function film(){if(SOC)return;const nm=SC[idx].dataset.name;FV.forEach(v=>{const on=v.dataset.for===nm;v.classList.toggle('on',on);if(on){if(v.preload==='none')v.preload='auto';if(!RM)v.play().catch(()=>{})}else setTimeout(()=>{if(!v.classList.contains('on'))v.pause()},1500)})}
+const PORT=()=>innerHeight>innerWidth*1.1;
+FV.forEach(v=>{if(v.dataset.clip){const a=PORT()?'916':'169';v.poster=`/night/builds/reel/${v.dataset.clip}_${a}.jpg`;v.src=`/night/builds/reel/${v.dataset.clip}_${a}.mp4`}});
+const BT=[...document.querySelectorAll('#bt button')],BN=document.getElementById('bn');let rI=0,rT=0,rS=0;
+BT.forEach((b,i)=>{b.appendChild(document.createElement('i'));b.onclick=()=>{reel(i);rS=performance.now()}});
+function reel(i){rI=(i+BT.length)%BT.length;BT.forEach(b=>{const k=b.querySelector('i');if(k)k.style.width='0'});BT.forEach((b,j)=>b.setAttribute('aria-selected',j===rI?'true':'false'));BN.textContent=BT[rI].textContent;BN.href=BT[rI].dataset.href;film()}
+function film(){if(SOC)return;const nm=SC[idx].dataset.name;document.body.classList.toggle('inbuilds',nm==='Builds');FV.forEach(v=>{const on=v.dataset.for===nm&&(v.dataset.reel==null||+v.dataset.reel===rI);v.classList.toggle('on',on);if(on){if(v.preload==='none')v.preload='auto';if(!RM)v.play().catch(()=>{})}else setTimeout(()=>{if(!v.classList.contains('on'))v.pause()},1500)})}
 function go(i){const n=cl(i,0,N-1);idx=n;target=idx*D;if(RM)cam=target;film();SC[idx].querySelector('a')?.focus({preventScroll:true})}
-// site: the landing screen opens in fog and clearing it is the first thing to do. Every other scene keeps a faint drift.
+// site: the landing screen opens in fog and clearing it is the first thing to do. Past the landing screen the fog is gone.
 // Phone: a sideways swipe clears, an up or down swipe moves between scenes. Each touch locks to one direction.
-const INTRO=.8,AMB=.05,MASK=document.createElement('canvas'),mk=MASK.getContext('2d');
+const INTRO=.8,AMB=0,MASK=document.createElement('canvas'),mk=MASK.getContext('2d');
 let hx=0,hy=0,t0=null,moved=0,mt=0,lastP=null,cleared=0,refillT=0;
 const COARSE=matchMedia('(pointer:coarse)').matches;
 hint.innerHTML=COARSE?'Swipe sideways to clear the fog.<br>Swipe up to move on.':'Move the mouse to clear the fog.<br>Scroll to move on.';
@@ -157,11 +176,12 @@ function fogFrame(ts){
  const w=iw();if(!RM)demo(ts);
  if(ts-refillT>330){refillT=ts;mk.save();mk.globalCompositeOperation='destination-out';mk.fillStyle='rgba(0,0,0,.025)';mk.fillRect(0,0,MASK.width,MASK.height);mk.restore()}
  const a=RM?AMB+(.4-AMB)*w:AMB+(INTRO-AMB)*w;
- cx.clearRect(0,0,W,H);cx.globalAlpha=a;
+ cx.clearRect(0,0,W,H);if(a<=.002){cv.style.visibility='hidden';return null}cv.style.visibility='';cx.globalAlpha=a;
  cx.drawImage(tex,-W*.08+Math.sin(clock*.05)*W*.06,-H*.06+Math.cos(clock*.04)*H*.04,W*1.16,H*1.12);cx.globalAlpha=1;
  if(w>0){cx.save();cx.globalCompositeOperation='destination-out';cx.globalAlpha=w;cx.drawImage(MASK,0,0,W,H);cx.restore()}
  return null}
 function loop(ts){if(!SOC){clock=ts/1000;cam+=(target-cam)*.075;place(cam);
+  if(SC[idx].dataset.name==='Builds'){if(!rS)rS=ts;const u=(ts-rS)/7000;const bar=BT[rI]&&BT[rI].querySelector('i');if(bar)bar.style.width=Math.min(100,u*100)+'%';if(u>=1&&!RM){rS=ts;BT.forEach(b=>b.querySelector('i').style.width='0');reel(rI+1)}}else rS=0;
   fogFrame(ts);if(ts-mt>250){mt=ts;const w=iw();cleared=measureMask();showMeter(Math.max(AMB,w*(1-cleared)+(1-w)*AMB))}}
  requestAnimationFrame(loop)}
 // social: haze, fly into fog, clear it, fly on, clear
@@ -184,7 +204,7 @@ window.__setT=(t,s)=>{clock=s??t*10;
  showMeter(f)};
 addEventListener('resize',size);
 if(SOC)document.fonts.ready.then(()=>{size();place(0);window.__setT(0,0)});
-else{size();place(0);showMeter(1);film();requestAnimationFrame(loop);document.fonts.ready.then(size)}
+else{size();place(0);showMeter(1);reel(0);requestAnimationFrame(loop);document.fonts.ready.then(size)}
 }
 </script>
 
