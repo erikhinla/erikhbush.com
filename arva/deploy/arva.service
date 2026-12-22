@@ -1,0 +1,13 @@
+[Unit]
+Description=ArVA chat service
+After=network.target
+
+[Service]
+WorkingDirectory=/srv/arva/current/arva
+EnvironmentFile=/etc/arva.env
+ExecStart=/usr/bin/node server/server.js
+Restart=always
+User=www-data
+
+[Install]
+WantedBy=multi-user.target

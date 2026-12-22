@@ -45,6 +45,7 @@ body.social #view{background:radial-gradient(120% 90% at 50% 40%,#1a2c45 0%,var(
 .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.2em 2em;margin-top:.8em;font-size:clamp(20px,2.2vw,32px);font-family:News;font-weight:340}
 .list a,.list span{text-decoration:none;border-bottom:1px solid rgba(238,241,244,.25);padding:.25em 0}.list span{color:var(--soft)}
 .list a:hover{border-color:var(--ink)}
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:1.05em}.offers a{text-decoration:none;display:block}.offers img{display:block;width:100%;height:clamp(130px,19vh,230px);object-fit:cover;border-radius:2px;filter:saturate(.85) brightness(.84)}.offers span{display:block;margin-top:.55em;font-family:News;font-style:italic;font-size:clamp(17px,1.9vw,27px);line-height:1.08}.offers a:hover img{filter:saturate(1.05) brightness(1)}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;margin-top:1.1em;font-size:17px}
 .row{display:flex;gap:16px 28px;align-items:center;flex-wrap:wrap}
 .row .alt{font-weight:500;margin-top:1.1em}
@@ -59,7 +60,7 @@ header a{text-decoration:none}
 #dots button[aria-current="true"]{color:var(--ink);border-color:var(--ink)}
 #dots button:focus-visible{outline:2px solid var(--lamp);outline-offset:4px}
 #hint{position:fixed;z-index:5;left:clamp(18px,4vw,56px);bottom:26px;font-size:14px;color:var(--ink);transition:opacity .5s}
-@media (max-width:700px){#hint{bottom:62px}}
+@media (max-width:700px){#hint{bottom:62px}.offers{grid-template-columns:repeat(2,minmax(0,1fr))}.offers img{height:15vh}}
 .soc{display:none}
 body.social .soc{display:block}body.social .site,body.social #dots,body.social #hint,body.social header a{display:none}
 body.social header{padding:6vw 7vw}body.social header .nm{font-size:4.6vw}body.social #meter{font-size:4.4vw}
@@ -79,7 +80,7 @@ body.social .sc h1{font-size:19vw}body.social .sc h2{font-size:14.5vw}body.socia
 <div id="view"><div id="world">
 <section class="sc soc" data-name="Fog"><h2>Tools got faster.<br><em>Days got foggier.</em></h2></section>
 <section class="sc" data-name="Intro"><h1>erik <em>h</em> bush</h1><p class="one">Clear context, with AI and with people.</p></section>
-<section class="sc site" data-name="Builds"><h2>Builds</h2><div class="list"><a href="/reddit-growth-kit">Reddit Growth Kit</a><a href="/brainbodyreboot">Body &amp; Brain Reboot</a><a href="/production-hub">Production Hub</a><a href="/voice-sales-assistant">Voice Sales Assistant</a></div></section>
+<section class="sc site" data-name="Builds"><h2>Builds</h2><div class="offers"><a href="/reddit-growth-kit"><img src="/night/builds/reddit-report.jpg" alt="First page of an account report" loading="lazy" style="object-position:50% 12%"><span>Reddit Growth Kit</span></a><a href="/brainbodyreboot"><img src="/night/builds/bbr-open.jpg" alt="Body and Brain Reboot opening screen" loading="lazy" style="object-position:50% 0"><span>Body &amp; Brain Reboot</span></a><a href="/production-hub"><img src="/home/hub-ui-1.jpg" alt="Production Hub show overview" loading="lazy" style="object-position:30% 30%"><span>Production Hub</span></a><a href="/voice-sales-assistant"><img src="/night/builds/voice-call.jpg" alt="A call ArVA answered after hours" loading="lazy"><span>Voice Sales Assistant</span></a></div></section>
 <section class="sc site" data-name="Writing"><h2><a href="/promptingcircumstance" style="text-decoration:none"><em>Prompting</em> Circumstance</a></h2><p class="one">Real screenshots of AI conversations, and what they show.</p></section>
 <section class="sc" data-name="Fog Scan"><h2>Find the fog</h2><p class="site">Eight questions. One clear read.</p><a class="btn site" href="/scan">Run the Fog Scan</a><p class="soc">Run the Fog Scan.</p></section>
 <section class="sc site" data-name="Contact"><h2>Hire or <em>collaborate</em></h2><div class="row"><a class="btn" href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Work with me</a><a class="alt" href="https://www.linkedin.com/in/erik-h-bush/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></section>
