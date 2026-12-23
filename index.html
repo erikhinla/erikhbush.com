@@ -110,7 +110,7 @@ function measure(){const s=document.createElement('canvas');s.width=48;s.height=
 function showMeter(f){meter.textContent='Fog '+Math.round(cl(f)*100)+'%'}
 function size(){DPR=SOC?1:Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
  tex=document.createElement('canvas');tex.width=W;tex.height=H;drawFog(tex.getContext('2d'),0,1);
- cx.clearRect(0,0,W,H);drawFog(cx,clock,1);full=measure()||1;if(!SOC){const A=W<700?.09:.12;cx.clearRect(0,0,W,H);drawFog(cx,clock,A)}if(RM){const A=W<700?.07:.10;cx.clearRect(0,0,W,H);drawFog(cx,clock,A)}}
+ cx.clearRect(0,0,W,H);drawFog(cx,clock,1);full=measure()||1;if(!SOC){const A=W<700?.06:.12;cx.clearRect(0,0,W,H);drawFog(cx,clock,A)}if(RM){const A=W<700?.05:.10;cx.clearRect(0,0,W,H);drawFog(cx,clock,A)}}
 // scenes in depth
 function place(cam){
  world.style.transform=`translateZ(${cam}px)`;
