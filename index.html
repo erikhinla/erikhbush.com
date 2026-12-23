@@ -54,7 +54,7 @@ header{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:spac
 header .nm{font-family:News;font-weight:400;font-size:22px;letter-spacing:-.01em;font-stretch:100%;margin-right:auto}
 #meter{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:500;opacity:.85}
 header a{text-decoration:none}
-#dots{position:fixed;z-index:5;right:clamp(18px,4vw,56px);bottom:26px;display:flex;gap:18px;font-size:14px;font-weight:500;color:var(--soft)}
+#dots{position:fixed;z-index:5;right:calc(clamp(18px,4vw,56px) + 66px);bottom:26px;display:flex;gap:18px;font-size:14px;font-weight:500;color:var(--soft)}
 #dots button{all:unset;cursor:pointer;padding:4px 0;border-bottom:1px solid transparent}
 #dots button[aria-current="true"]{color:var(--ink);border-color:var(--ink)}
 #dots button:focus-visible{outline:2px solid var(--lamp);outline-offset:4px}

@@ -13,11 +13,9 @@ header{position:fixed;inset:0 0 auto;z-index:6;display:flex;align-items:center;g
 header .nm{font-family:News;font-weight:400;font-size:22px;letter-spacing:-.01em;font-stretch:100%;margin-right:auto;text-decoration:none}
 header a{text-decoration:none}
 
-/* opening screen: film, fog, title */
+/* opening screen: title over the product image. Fog lives on the landing page only. */
 .open{position:relative;height:100svh;min-height:560px;overflow:hidden;display:grid;align-items:end}
 .open video,.open .still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.5) brightness(.55) contrast(1.05)}
-.open::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,rgba(26,44,69,.35) 0%,rgba(14,26,43,.75) 60%,rgba(8,16,27,.96) 100%)}
-.open canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .open .t{position:relative;z-index:3;text-shadow:0 2px 30px rgba(8,16,27,.55);padding:0 var(--pad) clamp(56px,10vh,110px)}
 .kind{font-weight:600;font-stretch:80%;text-transform:uppercase;letter-spacing:.16em;color:var(--soft);margin:0 0 1.4em;font-size:13px}
 h1{font-family:News;font-weight:380;letter-spacing:-.045em;line-height:.84;margin:0;font-size:clamp(72px,15vw,240px);font-variation-settings:"opsz" 72;text-wrap:balance}
@@ -88,3 +86,8 @@ footer a:hover{color:var(--ink)}
 .hero-clear .t{padding:0 var(--pad) clamp(40px,7vh,80px)}
 .hero-clear .shot{margin:0;padding:0 var(--pad)}
 .hero-clear .shot img{width:100%;aspect-ratio:1400/720;object-fit:cover;object-position:top;border-radius:14px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(4,9,16,.5)}
+
+/* demo recording */
+.clip{margin:clamp(40px,7vh,80px) 0 0;position:relative}
+.clip video{display:block;width:100%;border-radius:14px;border:1px solid var(--line);background:#000;box-shadow:0 30px 80px rgba(4,9,16,.5)}
+.clip figcaption{margin-top:14px;font-size:14px;color:var(--soft)}
