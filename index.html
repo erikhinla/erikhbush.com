@@ -110,7 +110,7 @@ function measure(){const s=document.createElement('canvas');s.width=48;s.height=
 function showMeter(f){meter.textContent='Fog '+Math.round(cl(f)*100)+'%'}
 function size(){DPR=SOC?1:Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0);
  tex=document.createElement('canvas');tex.width=W;tex.height=H;drawFog(tex.getContext('2d'),0,1);
- cx.clearRect(0,0,W,H);drawFog(cx,clock,1);full=measure()||1;if(!SOC){cx.clearRect(0,0,W,H);drawFog(cx,clock,.34)}if(RM){cx.clearRect(0,0,W,H);drawFog(cx,clock,.35)}}
+ cx.clearRect(0,0,W,H);drawFog(cx,clock,1);full=measure()||1;if(!SOC){cx.clearRect(0,0,W,H);drawFog(cx,clock,.22)}if(RM){cx.clearRect(0,0,W,H);drawFog(cx,clock,.18)}}
 // scenes in depth
 function place(cam){
  world.style.transform=`translateZ(${cam}px)`;
@@ -137,8 +137,8 @@ addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowRight:1,PageDown:1,' ':
 let ty=null;addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
 addEventListener('touchend',e=>{if(ty==null)return;const d=ty-e.changedTouches[0].clientY;if(Math.abs(d)>40)go(idx+(d>0?1:-1));else{const t=e.changedTouches[0];for(let i=0;i<4;i++)erase(t.clientX,t.clientY,Math.min(W,H)*.3,1)}ty=null});
 function loop(ts){if(!SOC){clock=ts/1000;cam+=(target-cam)*.075;place(cam);
-  if(!RM&&fogF<.62){cx.save();cx.globalAlpha=.004;cx.drawImage(tex,0,0,W,H);cx.restore()}
-  if(ts-mt>300){mt=ts;const f=measure()/full;fogF=f;showMeter(f);hint.style.opacity=f>.55?1:0}}
+  if(!RM&&fogF<.5){cx.save();cx.globalAlpha=.004;cx.drawImage(tex,0,0,W,H);cx.restore()}
+  if(ts-mt>300){mt=ts;const f=measure()/full;fogF=f;showMeter(f);hint.style.opacity=f>.42?1:0}}
  requestAnimationFrame(loop)}
 // social: haze, fly into fog, clear it, fly on, clear
 window.__setT=(t,s)=>{clock=s??t*10;
