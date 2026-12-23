@@ -137,7 +137,6 @@ addEventListener('keydown',e=>{const k={ArrowDown:1,ArrowRight:1,PageDown:1,' ':
 let ty=null;addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
 addEventListener('touchend',e=>{if(ty==null)return;const d=ty-e.changedTouches[0].clientY;if(Math.abs(d)>40)go(idx+(d>0?1:-1));else{const t=e.changedTouches[0];for(let i=0;i<4;i++)erase(t.clientX,t.clientY,Math.min(W,H)*.3,1)}ty=null});
 function loop(ts){if(!SOC){clock=ts/1000;cam+=(target-cam)*.075;place(cam);
-  if(!RM&&fogF<.5){cx.save();cx.globalAlpha=.004;cx.drawImage(tex,0,0,W,H);cx.restore()}
   if(ts-mt>300){mt=ts;const f=measure()/full;fogF=f;showMeter(f);hint.style.opacity=f>.42?1:0}}
  requestAnimationFrame(loop)}
 // social: haze, fly into fog, clear it, fly on, clear
