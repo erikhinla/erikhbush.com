@@ -4,44 +4,285 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RevAnew · Erik H Bush</title>
-<meta name="description" content="One YouTube video in. Ten sellable assets out, as PDFs and Markdown, in your voice.">
+<meta name="description" content="One YouTube video in. Ten things to sell out, written in your voice.">
 <meta name="robots" content="noindex">
 <meta name="author" content="Erik H Bush">
 <link rel="canonical" href="https://erikhbush.com/revanew">
 <meta property="og:site_name" content="Erik H Bush">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RevAnew">
-<meta property="og:description" content="One YouTube video in. Ten sellable assets out, as PDFs and Markdown, in your voice.">
+<meta property="og:title" content="RevAnew: one video, ten things to sell">
+<meta property="og:description" content="One YouTube video in. Ten things to sell out, written in your voice.">
 <meta property="og:url" content="https://erikhbush.com/revanew">
-<meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0e1a2b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230e1a2b%27/%3E%3C/svg%3E">
-<link rel="preload" href="/night/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/night/build.css?v=20261223a">
-<style>.was{text-decoration:line-through;opacity:.6}.gift{margin:.75rem 0 0}</style>
+<meta name="theme-color" content="#f3ede2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%23141414%27/%3E%3Cpath d=%27M12 9l11 7-11 7z%27 fill=%27%23f3ede2%27/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f3ede2; --desk:#e9e1d2; --ink:#141414; --soft:#4d4a44; --white:#fffdf9;
+  --red:#d9261c; --sans:ui-sans-serif,-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+header a{text-decoration:none;font-size:17px}
+header .nm{font-weight:700;letter-spacing:-.01em}
+header .wk{padding:10px 18px;border:2px solid var(--ink);border-radius:999px;font-weight:600;font-size:15px}
+h1,h2{font-weight:800;letter-spacing:-.035em;line-height:1.02}
+h1{font-size:clamp(42px,5.2vw,76px)}
+h2{font-size:clamp(32px,4.2vw,58px)}
+.lead{font-size:clamp(19px,1.9vw,24px);max-width:34ch;margin-top:22px;color:var(--soft)}
+.price{margin-top:26px;font-size:20px;font-weight:600}
+.price s{opacity:.55;font-weight:500}
+.btn{display:inline-block;margin-top:18px;background:var(--ink);color:var(--paper);padding:17px 28px;border-radius:999px;font-weight:700;font-size:18px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.fine{margin-top:10px;font-size:16px;color:var(--soft)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;padding:36px 0 96px}
+.yt{background:var(--ink);border-radius:18px;padding:14px;box-shadow:0 30px 60px -28px rgba(20,20,20,.55);color:#f1f1f1}
+.player{position:relative;aspect-ratio:16/9;border-radius:10px;background:#2a2622;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:7% 6%}
+.player::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#c9742f 0 38%,#2a2622 38%)}
+.player .ttl{position:relative;font-weight:800;font-size:clamp(22px,3.2vw,44px);line-height:1.02;letter-spacing:-.03em;max-width:15ch;color:#fff}
+.player .tm{position:absolute;right:12px;bottom:34px;background:rgba(0,0,0,.8);border-radius:5px;padding:2px 7px;font-size:13px;font-weight:600}
+.play{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:76px;height:54px;border-radius:15px;background:var(--red);display:grid;place-items:center}
+.play::after{content:"";border-left:22px solid #fff;border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:5px}
+.bar{position:absolute;left:0;right:0;bottom:0;height:6px;background:rgba(255,255,255,.28)}
+.bar i{display:block;height:100%;width:38%;background:var(--red)}
+.meta{display:flex;gap:12px;align-items:center;padding:14px 6px 6px}
+.av{flex:none;width:42px;height:42px;border-radius:50%;background:#c9742f;display:grid;place-items:center;font-weight:800;color:#fff}
+.meta b{display:block;font-size:17px;line-height:1.25}
+.meta span{font-size:14px;color:#b9b9b9}
+.tx{margin:12px 6px 4px;padding:14px 16px;background:#232323;border-radius:10px;font-size:15px;line-height:1.55;color:#cfcfcf}
+.tx mark{background:#f3ede2;color:var(--ink);padding:1px 4px;border-radius:3px}
+.tx small{display:block;margin-bottom:6px;color:#9a9a9a;font-size:13px;font-weight:600}
+.samp{margin:10px 6px 2px;font-size:13px;color:#9a9a9a}
+
+/* assets */
+.assets{background:var(--desk);padding:96px 0 110px}
+.assets h2{max-width:16ch}
+.assets .sub{margin-top:18px;font-size:clamp(18px,1.8vw,22px);color:var(--soft);max-width:52ch}
+.shelf{margin-top:56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 28px;align-items:stretch}
+.a{grid-column:span 3;min-width:0;display:flex;flex-direction:column}.a.w{grid-column:span 4}.a>:first-child{flex:1}.cap{margin-top:16px}
+.doc{background:var(--white);border-radius:6px;box-shadow:0 18px 36px -22px rgba(20,20,20,.5),0 2px 4px rgba(20,20,20,.08);padding:22px 20px;min-height:290px;font-size:13.5px;line-height:1.45;transition:transform .2s}
+.a:hover .doc{transform:translateY(-4px) rotate(-.4deg)}
+.doc h3{font-family:var(--serif);font-size:19px;line-height:1.15;margin-bottom:12px;letter-spacing:-.01em}
+.ln{display:block;border-bottom:1.5px solid #cfc7b8;min-height:30px;font-size:13px;line-height:1.3;color:var(--soft);padding:6px 0 3px}
+.cap{margin-top:16px}
+.cap b{display:block;font-size:18px;letter-spacing:-.01em}
+.cap span{display:block;font-size:15.5px;color:var(--soft);margin-top:2px}
+.cap em{font-style:normal;font-size:14px;font-weight:600;display:inline-block;margin-top:6px}
+/* mini layouts */
+.three{display:grid;gap:10px}
+.three div{border:1.5px solid #d8d0c1;border-radius:5px;padding:9px 10px}
+.three b{display:block;font-size:13px}
+.fc{position:relative;height:250px}
+.fc div{position:absolute;left:0;right:0;border-radius:8px;padding:12px 14px;font-size:13px;border:1.5px solid #d8d0c1;background:#fff}
+.fc div:nth-child(1){top:0;transform:rotate(-3deg);background:#f7e7c9}
+.fc div:nth-child(2){top:78px;transform:rotate(2deg);background:#fff}
+.fc div:nth-child(3){top:160px;transform:rotate(-1deg);background:#dfeadf}
+.fc b{display:block;font-size:12px;margin-bottom:3px}
+.wave{display:flex;align-items:center;gap:3px;height:42px;margin:6px 0 12px}
+.wave i{display:block;width:5px;border-radius:3px;background:var(--ink)}
+.spk{margin-bottom:8px}.spk b{font-weight:700}
+.site{border:1.5px solid #d8d0c1;border-radius:6px;overflow:hidden;background:#fff}
+.site .top{height:20px;background:#ece5d7;display:flex;gap:5px;align-items:center;padding:0 8px}
+.site .top i{width:7px;height:7px;border-radius:50%;background:#b9b09f}
+.site .in{padding:22px 20px 18px}
+.site .hd{font-family:var(--serif);font-size:25px;line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.site .bt{display:inline-block;margin-top:14px;background:var(--ink);color:#fff;padding:8px 16px;border-radius:999px;font-weight:700;font-size:13px}
+.mail{border:1.5px solid #d8d0c1;border-radius:6px;background:#fff;padding:14px}
+.mail .f{font-size:12.5px;color:var(--soft)}
+.mail .s{font-weight:700;font-size:15.5px;margin:3px 0 10px;line-height:1.25}
+.ck{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px}
+.ck i{flex:none;width:16px;height:16px;border:2px solid var(--ink);border-radius:4px;margin-top:2px}
+.ck i.on{background:var(--ink)}
+.steps p{margin-bottom:9px}.steps b{font-family:var(--serif);font-size:17px;margin-right:5px}
+.cols{columns:2;column-gap:14px;font-size:12.5px}.cols p{break-inside:avoid;margin-bottom:8px}
+
+/* zip */
+.zip{padding:100px 0}
+.zip .g{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.zip p.t{font-size:clamp(18px,1.8vw,22px);color:var(--soft);margin-top:18px;max-width:40ch}
+.fold{background:var(--white);border-radius:14px;padding:22px 24px;box-shadow:0 24px 50px -30px rgba(20,20,20,.5);font-size:16.5px}
+.fold .nmz{font-weight:800;font-size:19px;margin-bottom:12px}
+.fold ul{list-style:none}
+.fold li{padding:7px 0;display:flex;justify-content:space-between;gap:14px;border-bottom:1.5px solid #ebe4d6}
+.fold li:last-child{border:0}
+.fold li span{color:var(--soft);font-size:14.5px;text-align:right}
+
+/* how */
+.how{background:var(--ink);color:var(--paper);padding:100px 0}
+.how h2{max-width:14ch}
+.hs{margin-top:46px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.hs b{display:block;font-size:26px;letter-spacing:-.02em;line-height:1.1}
+.hs p{margin-top:10px;font-size:18px;color:#d3cdc0;max-width:30ch}
+.end{padding:110px 0 80px;text-align:left}
+.end h2{max-width:14ch}
+footer{padding:0 0 56px;display:flex;gap:26px;flex-wrap:wrap;font-size:16px}
+footer a{text-decoration:none;color:var(--soft)}
+footer a:hover{color:var(--ink)}
+
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;gap:44px;padding-bottom:70px}
+  .a,.a.w{grid-column:span 6}
+  .zip .g{grid-template-columns:1fr;gap:40px}
+  .hs{grid-template-columns:1fr;gap:30px}
+}
+@media(max-width:620px){
+  .wrap{padding:0 20px}
+  .a,.a.w{grid-column:span 12}
+  .shelf{gap:40px 0}
+  .assets,.zip,.how{padding:72px 0}
+  .doc{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-<header><a class="nm" href="/">erik h bush</a><a href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Work with me</a></header>
-<section class="open hero-clear">
-<div class="t"><p class="kind">Automation · YouTube</p><h1>RevAnew</h1><p class="lead">One video. Ten things to sell.</p>
-<p class="gift">Holiday gift: <span class="was">$27</span> $0 (FREE) for a limited time.</p></div>
+<div class="wrap">
+<header><a class="nm" href="/">erik h bush</a><a class="wk" href="https://calendar.app.google/Xu3RZNM4nEuATHee7">Work with me</a></header>
+
+<section class="hero">
+<div>
+<h1>One YouTube video. Ten things to sell.</h1>
+<p class="lead">RevAnew reads a video you already made and writes ten finished assets from it, in your voice.</p>
+<p class="price">Holiday gift: <s>$27</s> $0 (FREE) for a limited time.</p>
+<a class="btn" href="mailto:erikhbush@gmail.com?subject=RevAnew%20pack">Get the pack</a>
+<p class="fine">No charge for now.</p>
+</div>
+
+<div class="yt" role="img" aria-label="A YouTube watch page for a sample video, with its transcript highlighted">
+<div class="player">
+<div class="ttl">Why your Q3 plan keeps slipping</div>
+<div class="play"></div><div class="tm">41:08</div>
+<div class="bar"><i></i></div>
+</div>
+<div class="meta"><div class="av">DP</div><div><b>Why your Q3 plan keeps slipping</b><span>Devon Park, Field Notes on Ops</span></div></div>
+<div class="tx"><small>Transcript</small>We went through every Q3 deck last quarter. <mark>Your deck isn't a design problem. It's a decision order problem.</mark> Fix the sequence before you touch another slide, and the waste shows up on its own.</div>
+<p class="samp">Sample video and channel, for illustration.</p>
+</div>
 </section>
-<main>
-<section class="band"><h2>A video you already made, turned into a product.</h2>
-<p class="say">Give RevAnew one YouTube video. It reads the transcript, learns how you write, and builds ten assets from what you said.</p>
-<ul class="parts">
-<li><h3>Ten assets</h3><p>Worksheets, a messaging blueprint, flashcards, an audio script, landing page copy, two email sequences, a workbook, an action guide and a cheat sheet.</p></li>
-<li><h3>In your voice</h3><p>It matches your phrasing from samples you give it, and checks every line for dashes and clichés before anything is saved.</p></li>
-<li><h3>Ready to sell</h3><p>Every asset comes as a PDF and a Markdown file, with listing and checkout details to copy into your store.</p></li>
-</ul></section>
-<section class="band"><h2>What arrives.</h2>
-<p class="say">One ZIP. Ten PDFs, ten Markdown files, the summary of your video, a voice audit report, and listing details for Gumroad and Stripe.</p></section>
-<section class="band"><h2>Get yours.</h2>
-<p class="say">Send the link to your video and a few samples of your writing. The pack is built and sent back.</p>
-<div class="cta"><a class="btn" href="mailto:erikhbush@gmail.com?subject=RevAnew%20pack">Get the pack</a></div>
-<p class="say">No charge for now.</p></section>
-</main>
+</div>
+
+<section class="assets" id="assets">
+<div class="wrap">
+<h2>Ten assets, built from what you said.</h2>
+<p class="sub">This is what comes out of the sample video above. Yours come from your own video, your words, your examples.</p>
+
+<div class="shelf">
+
+<div class="a">
+<div class="doc"><h3>Market Avatar Worksheet</h3>
+<span class="ln">Who buys: ops leads on small teams</span>
+<span class="ln">They say: "We keep redoing the deck."</span>
+<span class="ln">They tried:</span>
+<span class="ln">They want:</span>
+<span class="ln">The line that gets a yes:</span></div>
+<div class="cap"><b>Market Avatar Worksheet</b><span>Who buys this, in their words.</span><em>PDF to fill in</em></div></div>
+
+<div class="a">
+<div class="doc"><h3>Messaging Blueprint</h3>
+<div class="three">
+<div><b>The problem</b>Q3 plans slip because decisions come last.</div>
+<div><b>The promise</b>Put the decision first and slides take half the time.</div>
+<div><b>The proof</b>Your own examples from the video go here.</div>
+</div></div>
+<div class="cap"><b>Messaging Blueprint</b><span>What to say, in what order.</span><em>PDF</em></div></div>
+
+<div class="a">
+<div class="doc"><h3>Flashcards</h3>
+<div class="fc">
+<div><b>Question</b>What goes first in a Q3 plan?</div>
+<div><b>Answer</b>The decision, then the slides.</div>
+<div><b>Try it</b>Write the decision in one sentence.</div>
+</div></div>
+<div class="cap"><b>Actionable Flashcards</b><span>The main ideas, one per card.</span><em>PDF to print or share</em></div></div>
+
+<div class="a">
+<div class="doc"><h3>Audio Overview Script</h3>
+<div class="wave" aria-hidden="true"><i style="height:14px"></i><i style="height:26px"></i><i style="height:38px"></i><i style="height:20px"></i><i style="height:32px"></i><i style="height:12px"></i><i style="height:36px"></i><i style="height:24px"></i><i style="height:40px"></i><i style="height:18px"></i><i style="height:30px"></i><i style="height:14px"></i><i style="height:34px"></i><i style="height:22px"></i><i style="height:28px"></i></div>
+<p class="spk"><b>Host:</b> Most Q3 plans don't slip on the work. They slip on the decision.</p>
+<p class="spk"><b>Guest:</b> So where does the deck come in?</p></div>
+<div class="cap"><b>Audio Overview Script</b><span>A two-voice read of your video.</span><em>Text to record or paste</em></div></div>
+
+<div class="a w">
+<div class="site"><div class="top"><i></i><i></i><i></i></div>
+<div class="in"><div class="hd">Stop redoing the deck.</div>
+<p style="margin-top:10px;color:var(--soft)">Put the decision first. The slides get easier. Here is the one-page guide.</p>
+<span class="bt">Get the guide</span></div></div>
+<div class="cap"><b>Landing Page Copy</b><span>The page that sells the pack, written and ready.</span><em>Text to paste into your page</em></div></div>
+
+<div class="a w">
+<div class="mail"><div class="f">From: Devon Park</div><div class="s">The one thing to fix before Q3 slides</div>
+<p>You already know the deck takes too long. Here is why: it starts in the wrong place.</p>
+<p style="margin-top:8px">Start with the decision. Then link the checklist.</p></div>
+<div class="cap"><b>Email Sequence, Part 1</b><span>Welcome and first win.</span><em>Text to paste into your email tool</em></div></div>
+
+<div class="a w">
+<div class="mail"><div class="f">From: Devon Park</div><div class="s">Did you try it? Here is the next step.</div>
+<p>If the decision still isn't clear, write it in one sentence. If you can't, that is the work.</p>
+<p style="margin-top:8px">Reply and tell me where you got stuck.</p></div>
+<div class="cap"><b>Email Sequence, Part 2</b><span>Follow-up and the offer.</span><em>Text to paste into your email tool</em></div></div>
+
+<div class="a w">
+<div class="doc"><h3>Implementation Workbook</h3>
+<div class="ck"><i class="on"></i><span>Write this quarter's decision in one sentence</span></div>
+<div class="ck"><i class="on"></i><span>List who has to agree</span></div>
+<div class="ck"><i></i><span>Order the slides to match the decision</span></div>
+<div class="ck"><i></i><span>Cut anything that doesn't support it</span></div></div>
+<div class="cap"><b>Implementation Workbook</b><span>The steps, with room to tick them off.</span><em>PDF to print</em></div></div>
+
+<div class="a w">
+<div class="doc steps"><h3>Action Guide</h3>
+<p><b>1.</b>Name the decision before you open the deck.</p>
+<p><b>2.</b>Write who signs off and by when.</p>
+<p><b>3.</b>Build only the slides that support it.</p>
+<p><b>4.</b>Send it with the decision on the first line.</p></div>
+<div class="cap"><b>Action Guide</b><span>The method, start to finish.</span><em>PDF</em></div></div>
+
+<div class="a w">
+<div class="doc"><h3>Quick Reference Cheat Sheet</h3>
+<div class="cols"><p><b>Decision first.</b> One sentence.</p><p><b>Owner.</b> One name.</p><p><b>Date.</b> The day it is settled.</p><p><b>Slides.</b> Only what supports it.</p><p><b>Send.</b> Decision on the first line.</p></div></div>
+<div class="cap"><b>Quick Reference Cheat Sheet</b><span>The whole method on one page.</span><em>PDF</em></div></div>
+
+</div>
+</div>
+</section>
+
+<section class="zip"><div class="wrap g">
+<div><h2>It all arrives in one download.</h2>
+<p class="t">Each asset comes as a PDF and as a plain text file you can edit. You read it over, change what you want, and publish.</p></div>
+<div class="fold" aria-label="Contents of the download">
+<div class="nmz">revanew_your-video.zip</div>
+<ul>
+<li>Ten assets, as PDF <span>to share or print</span></li>
+<li>Ten assets, as text <span>to edit and paste</span></li>
+<li>Summary of your video <span>what it covers</span></li>
+<li>Voice check <span>dashes and clichés flagged</span></li>
+<li>Store listing details <span>for Gumroad and Stripe</span></li>
+</ul></div>
+</div></section>
+
+<section class="how"><div class="wrap">
+<h2>Send two things. Get ten.</h2>
+<div class="hs">
+<div><b>A YouTube link</b><p>Any video of yours with spoken content. It reads what you said.</p></div>
+<div><b>A few things you've written</b><p>Posts or scripts. This is how it learns to sound like you.</p></div>
+<div><b>You get the ZIP back</b><p>Ten assets, ready to read, edit and sell.</p></div>
+</div></div></section>
+
+<div class="wrap">
+<section class="end">
+<h2>Turn one video into ten.</h2>
+<p class="price">Holiday gift: <s>$27</s> $0 (FREE) for a limited time.</p>
+<a class="btn" href="mailto:erikhbush@gmail.com?subject=RevAnew%20pack">Get the pack</a>
+<p class="fine">No charge for now.</p>
+</section>
 <footer><a href="/">Home</a><a href="/reddit-growth-kit">Reddit Growth Kit</a><a href="/production-hub">Production Hub</a><a href="/voice-sales-assistant">Voice Sales Assistant</a></footer>
-<script src="/night/build.js?v=20261223a" defer></script>
+</div>
 </body>
 </html>
