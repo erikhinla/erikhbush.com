@@ -1,0 +1,328 @@
+@font-face {
+  font-family: Newsreader;
+  src: url("./fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --ink: #161815;
+  --paper: #f7f5ed;
+  --muted: #484b44;
+  --signal: #ff8153;
+  --rust: #ab3510;
+  --dark: #101310;
+  --display: Newsreader, Georgia, serif;
+  --gutter: clamp(20px, 5vw, 112px);
+  --space: clamp(64px, 8vw, 144px);
+  --ease: cubic-bezier(.23, 1, .32, 1);
+}
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+html { background: var(--paper); color: var(--ink); scrollbar-color: var(--rust) var(--paper) }
+body { font: 430 clamp(1.0625rem, 1.34vw, 1.375rem)/1.55 Figtree, sans-serif }
+::selection { color: var(--dark); background: var(--signal) }
+.wrap { width: min(100% - 2 * var(--gutter), 1760px); margin-inline: auto }
+video, img { display: block; width: 100%; height: auto }
+h1, h2, h3, .name, .sign {
+  font: 430 1em/1 var(--display);
+  text-wrap: balance;
+  letter-spacing: -.045em;
+  max-width: 22ch;
+}
+h1 { font-size: min(7.05vw, 13svh, 9.5rem); line-height: .96; max-width: 15ch }
+h1 span { display: block; width: fit-content }
+h2 { font-size: min(6.6vw, 7rem); max-width: 17ch }
+h3 { font-size: min(3.1vw, 4rem); line-height: 1.06; max-width: 24ch }
+p, li { max-width: 62ch; text-wrap: pretty }
+p + p { margin-top: 1em }
+.lede, .label, .index, .heading, .name, .actions, nav, footer span {
+  text-wrap: balance;
+  max-width: 48ch;
+}
+.label, .heading, .index {
+  display: block;
+  font: 600 1rem/1.35 Figtree, sans-serif;
+  letter-spacing: .01em;
+  font-variant-numeric: tabular-nums;
+}
+.label { margin-bottom: clamp(20px, 2.4vw, 44px) }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .32em }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 5px }
+.page :focus-visible, .film :focus-visible { outline-color: var(--signal) }
+.card:focus-visible .visual, .spread:focus-within > div { animation: none }
+a:active, button:active { opacity: .8 }
+.actions, nav, .bar, .external, .text-link, .ts-button, footer, .heading {
+  display: flex;
+  align-items: center;
+}
+.actions { flex-wrap: wrap; gap: 12px clamp(20px, 2vw, 40px); margin-top: 2rem; font-size: 1.0625rem }
+.ts-button, .external, .text-link, .bar a { min-height: 44px; width: fit-content; font-weight: 560 }
+.ts-button {
+  background: var(--signal);
+  color: var(--dark);
+  min-height: 58px;
+  padding: .8em 1.15em;
+  justify-content: space-between;
+  text-decoration: none;
+  gap: 1.6em;
+  font-weight: 650;
+}
+.ts-button::after, .external::after, #writing .text-link::after {
+  content: "";
+  width: 1.35em;
+  height: 1.1em;
+  background: currentColor;
+  clip-path: polygon(0 45%, 84% 45%, 51% 6%, 58% 0, 100% 50%, 58% 100%, 51% 94%, 84% 55%, 0 55%);
+}
+.external::after { width: 1em; height: .9em; margin-left: .45em; rotate: -45deg }
+#writing .text-link::after { margin-left: .75em }
+
+/* Each chapter owns its poster until the shared projection is mounted. */
+.show { background: var(--dark); color: var(--paper); isolation: isolate; overflow: clip }
+.projection { display: none }
+.page {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  isolation: isolate;
+  padding-block: 6rem;
+}
+.shot { position: absolute; inset: 0; overflow: clip; background: var(--dark); z-index: -2 }
+.shot video {
+  position: absolute;
+  height: 100%;
+  object-fit: cover;
+  transform: translate3d(var(--travel,0),0,0) scale(var(--zoom,1));
+}
+.shot:has(#opening), .shot:has(#story) { background: #101713 }
+#opening, #story {
+  left: 18%;
+  width: 106%;
+  mask-image: linear-gradient(90deg, transparent, black 44%);
+}
+#story { width: 100%; object-position: 50% 30% }
+#hall {
+  right: 19%;
+  mask-image: linear-gradient(270deg, transparent, black 35%);
+}
+.page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(9 14 12 / .94), rgb(9 14 12 / .8) 38%, rgb(9 14 12 / .59) 55%, transparent 69%);
+  pointer-events: none;
+}
+#cover .page { padding-block: 0; justify-content: flex-start }
+#cover .page::before {
+  background:
+    linear-gradient(180deg, rgb(9 13 10 / .86), transparent 22%),
+    linear-gradient(0deg, rgb(9 13 10 / .66), transparent 16%),
+    linear-gradient(90deg, rgb(9 14 12 / .58), rgb(9 14 12 / .56) 48%, transparent 65%);
+}
+.bar { justify-content: space-between; padding-block: clamp(20px, 3.2svh, 44px) }
+.bar a { display: flex; align-items: center; text-decoration: none }
+.bar .name { font-size: clamp(2rem, 2.7vw, 3.5rem); font-weight: 580; letter-spacing: -.065em; padding-top: .13em }
+nav { gap: clamp(24px, 3.3vw, 72px); font-size: 1.0625rem }
+nav a { font-weight: 480 }
+.bar .external::after { color: var(--signal) }
+.title { margin-block: auto; padding-block: 40px clamp(88px, 12svh, 148px) }
+.lede { margin-top: 1.4rem; width: min(36vw, 45ch); font-size: clamp(1.125rem, 1.5vw, 1.6rem); line-height: 1.48 }
+.reading { width: 48% }
+.reading .prose { width: 86%; margin-top: 1.75rem }
+#cost .page::before { background: linear-gradient(270deg, #0d0e0ce6, #0d0e0caf 35%, transparent 64%) }
+#cost .reading { margin-left: auto; width: 45% }
+#builds .page { justify-content: flex-end; padding-bottom: 10svh }
+#builds .page::before { background: linear-gradient(0deg,#0d100efa, transparent 70%) }
+.heading { max-width: none; justify-content: space-between; margin-bottom: 2rem }
+.heading > span, .text-link, .ts-button, nav a, .external { max-width: 46ch; text-wrap: balance }
+.heading .label { margin: 0 }
+#builds h2 { font-size: min(13.5vw, 18rem); line-height: .9; letter-spacing: -.06em }
+#scan .page { background: url("/assets/fog-story.jpg") center 25% / cover }
+#scan .reading { width: 44% }
+#scan h2 { max-width: 12ch }
+
+/* Transport stays with its own title, outside the film planes. */
+.controls, .page > .toggle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: clamp(20px, 4svh, 64px);
+}
+.controls { display: flex; align-items: center; gap: 12px }
+.toggle, .seek {
+  display: grid;
+  place-items: center;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  height: 44px;
+  color: var(--paper);
+  border: none;
+  padding: 0;
+}
+.toggle { width: 44px; border: 1px solid #fff9; background: #10131066 }
+.toggle::before { content: ""; height: 15px; border-inline: 4px solid; width: 5px }
+.toggle[aria-label="Play film"]::before { border: 9px solid transparent; border-left: 14px solid; height: 0; width: 0; margin-right: -12px }
+.seek { width: min(15vw, 240px); accent-color: var(--signal) }
+.seek::-webkit-slider-runnable-track { height: 2px; background: var(--paper) }
+.seek::-webkit-slider-thumb { appearance: none; width: 5px; height: 18px; margin-top: -8px; background: var(--signal) }
+.seek::-moz-range-track { height: 2px; background: var(--paper) }
+.seek::-moz-range-thumb { border-radius: 0; border: none; width: 5px; height: 18px; background: var(--signal) }
+
+/* Programme. A full spread followed by a list in reading order. */
+.paper { position: relative; background: var(--paper); color: var(--ink); padding-block: var(--space) }
+.card {
+  display: grid;
+  grid-template-columns: 24% 1fr 27% auto;
+  align-items: center;
+  gap: 3%;
+  padding-block: clamp(24px, 2.8vw, 52px);
+  border-top: 1px solid #16181552;
+  text-decoration: none;
+}
+.card p { font-size: clamp(1rem, 1.2vw, 1.25rem); color: var(--muted); max-width: 46ch }
+.index { color: var(--rust); margin-bottom: .9rem }
+.go { font: 400 2rem/1 Figtree, sans-serif }
+.visual { position: relative; overflow: clip }
+.visual video { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0 }
+.visual video.running { opacity: 1 }
+.lead {
+  border: none;
+  padding-block: 0 var(--space);
+  grid-template-columns: 58% 1fr auto;
+  gap: 0 4%;
+}
+.lead .visual { grid-area: 1/1/3/2 }
+.lead h3 { align-self: end; grid-column: 2/-1; font-size: min(6vw, 8rem) }
+.lead p, .lead .go { align-self: start; margin-top: 1rem; font-size: inherit }
+.lead .go { font-size: 2.25rem }
+.detail img { transform: scale(1.88); transform-origin: 96% 54% }
+.poster img { width: auto; max-width: 100%; height: clamp(200px, 20vw, 312px); margin-inline: auto }
+.poster { background: #e7e5dd }
+.spread { padding-block: var(--space); border-top: 1px solid #16181552 }
+.spread h2 { font-size: min(5.5vw, 6rem); max-width: 23ch }
+.spread p { max-width: 55ch }
+.spread a { color: var(--rust) }
+#writing > div + div { margin: 2.5rem 0 0 38% }
+#writing .text-link, #work p { margin-top: 1.5rem }
+#work { display: grid; align-items: center; grid-template-columns: 32% 1fr; gap: 6% }
+.film { position: relative }
+.film video { aspect-ratio: 1 }
+.film .toggle { position: absolute; bottom: 1rem; right: 1rem }
+footer { border-top: 1px solid; justify-content: space-between; gap: 24px; padding-block: 40px; font-size: 1rem }
+.sign { font-size: clamp(1.55rem, 2.6vw, 3.25rem); max-width: 40ch }
+
+@media (hover: hover) and (pointer: fine) {
+  .page a:hover, .toggle:hover { color: var(--signal) }
+  .page .ts-button:hover { background: var(--paper); color: var(--dark) }
+  .card:hover h3, .card:hover .go, footer a:hover { color: var(--rust) }
+  .spread a:hover { color: var(--ink) }
+}
+
+@media (max-width: 1050px) {
+  .lede { width: 44vw }
+  .actions { font-size: 1rem }
+  .ts-button { min-height: 52px; gap: 1em }
+  .card:not(.lead) { grid-template-columns: 30% 1fr auto; gap: 8px 4% }
+  .card:not(.lead) .visual { grid-area: 1/1/3/2 }
+  .card:not(.lead) p { grid-column: 2 }
+  h3 { font-size: 4.3vw }
+  .reading .prose { width: 100% }
+}
+
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .page { justify-content: flex-end; padding-block: 36svh 5rem }
+  .shot video, #opening, #hall, #story {
+    left: 0;
+    right: auto;
+    width: 100%;
+    height: 69%;
+    object-position: 50% 40%;
+    mask-image: linear-gradient(black 58%, transparent);
+  }
+  #office { object-position: 68% 50% }
+  #gap .page::before { background: linear-gradient(0deg,#0b100e, #0b100eca 47%, transparent 73%) }
+  #story { object-position: 40% 40% }
+  #cover .page::before, .page::before, #cost .page::before, #builds .page::before {
+    background: linear-gradient(0deg, #0b100eed, #0b100ecc 34%, transparent 64%);
+  }
+  #cover .page::before {
+    background: linear-gradient(180deg, #0b100ef2, transparent 15%),
+                linear-gradient(0deg, #0b100ee8, #0b100ec9 31%, transparent 58%);
+  }
+  .bar { padding-block: 12px }
+  .bar .name { font-size: clamp(1.35rem, 6vw, 2.25rem) }
+  nav { gap: clamp(12px, 3.5vw, 28px); font-size: clamp(.85rem, 3.55vw, 1rem) }
+  .bar .external::after { margin-left: .22em }
+  .title { margin-bottom: 0; padding-block: 29svh clamp(44px, 7svh, 84px) }
+  h1 { font-size: min(13vw, 8svh, 5.25rem); line-height: 1 }
+  .lede { width: auto; font-size: 1.0625rem; margin-top: 1rem; line-height: 1.45 }
+  .actions { margin-top: 1.5rem; font-size: clamp(.875rem, 3.8vw, 1rem); gap: 12px 4vw }
+  .ts-button { min-height: 50px; padding-inline: 1em; gap: .85em }
+  .controls, .page > .toggle { right: var(--gutter); top: 76px; bottom: auto }
+  .seek { display: none }
+  h2 { font-size: min(10.5vw, 4.75rem) }
+  .reading, #scan .reading, #cost .reading { width: 100%; margin: 0 }
+  .reading .prose { margin-top: 1.25rem }
+  .label, .heading, .index { font-size: .9375rem }
+  #builds .page { padding-bottom: 8svh }
+  #builds h2 { font-size: 15.5vw }
+  #scan .page { background-position: center top; background-size: cover; background-repeat: no-repeat }
+  .card, .card:not(.lead) { grid-template-columns: 1fr auto; gap: 12px 8px; align-items: end; padding-block: 36px }
+  .card .visual, .card:not(.lead) .visual { grid-area: 1/1/2/-1; margin-bottom: 8px }
+  .lead { padding-top: 0 }
+  h3 { font-size: 8.6vw }
+  .lead h3 { font-size: 13vw; grid-column: 1 }
+  .card:last-child h3 { font-size: 7vw }
+  .index { margin-bottom: .5rem }
+  .card p, .card:not(.lead) p { grid-area: 3/1/4/-1; margin: 0 }
+  .go, .lead .go { grid-area: 2/2; margin: 0; align-self: end; font-size: 1.6rem }
+  .poster img { height: min(90vw, 448px) }
+  .paper { padding-bottom: 24px }
+  #work { display: flex; flex-direction: column; align-items: start; gap: 32px }
+  #work .film { width: min(74%, 360px) }
+  .spread h2 { font-size: 8vw }
+  #writing > div + div { margin: 20px 0 0 }
+  footer { flex-direction: column; align-items: start }
+}
+@media (max-width: 369px) {
+  nav { gap: 10px; font-size: .8rem }
+  .bar .name { font-size: 1.25rem }
+  .bar .external::after { display: none }
+  .actions { font-size: .825rem; gap: 12px }
+  .ts-button { padding-inline: .8em }
+}
+@media (max-height: 710px) and (max-width: 760px) {
+  .title { padding-block: 20svh 28px }
+  #cover .page::before { background: linear-gradient(#0b100eea, transparent 20%), linear-gradient(0deg,#0b100e, #0b100ec9 43%, transparent 67%) }
+  .lede { font-size: 1rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .moving .projection {
+    display: block;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    isolation: isolate;
+    z-index: -1;
+    overflow: clip;
+  }
+  .moving .shot { z-index: auto }
+  .moving #scan:not(.parked) .page { background: none }
+  .moving .parked { background: var(--poster, none) center / cover }
+  .moving .page { position: sticky; top: 0 }
+  .moving .parked .page { min-height: inherit }
+  .moving .beat { min-height: 132svh }
+  .moving #cover { margin-top: -100svh; min-height: 148svh }
+  .moving #builds .beat { min-height: 175svh }
+  .moving #scan { min-height: 116svh }
+  .arrive { animation: enter .62s var(--ease) both }
+  @keyframes enter { from { opacity: 0; transform: translateY(14px) } }
+  .visual video { transition: opacity .16s var(--ease) }
+  .ts-button:active { transform: translateY(1px) }
+}
+.shot.seeking { background: #101713 url("/assets/fog-story.jpg") center 30% / cover }
+.seeking video { visibility: hidden }
