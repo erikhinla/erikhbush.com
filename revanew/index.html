@@ -60,9 +60,15 @@ h1 em{display:block;font-weight:400}
 .sample,.zip,.how,.end{padding-block:var(--space)}
 .sample{background:var(--white)}
 .split{display:grid;grid-template-columns:1fr 1.15fr;align-items:start;gap:9%}
-.sample h2{font-size:clamp(36px,4vw,64px);margin-bottom:28px}
-.by{display:flex;gap:14px;align-items:center;font-size:16px}
-.by span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--desk);font-weight:600}
+.sample .split{align-items:center}
+.player{display:grid;grid-template-rows:auto 1fr auto;aspect-ratio:16/10;padding:clamp(20px,2.2vw,36px);background:var(--ink);color:var(--white);border-radius:4px}
+.player h2{font-size:clamp(28px,2.9vw,46px);margin-bottom:14px}
+.by{display:flex;gap:10px;align-items:center;font-size:clamp(14px,1.15vw,16px);color:var(--desk)}
+.by span{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--desk);color:var(--ink);font-weight:600;font-size:14px}
+.play{place-self:center;margin:24px 0 24px .16em;font-size:clamp(36px,3.8vw,60px);border-block:.5em solid transparent;border-left:.82em solid var(--red)}
+.progress{display:flex;align-items:center;gap:16px;font-size:14px;font-variant-numeric:tabular-nums}
+.progress span{display:flex;align-items:center;justify-content:flex-end;flex:1;height:4px;background:var(--red)}
+.progress span::after{content:"";width:12px;height:12px;border-radius:50%;background:var(--red)}
 .note{font-size:15px;color:var(--soft);margin-top:18px}
 .source{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);font-size:15px;padding-bottom:12px;margin-bottom:20px}
 blockquote{font-size:clamp(26px,2.4vw,40px);line-height:1.27;letter-spacing:-.025em}
@@ -71,8 +77,8 @@ mark{background:linear-gradient(transparent 65%,var(--desk) 65%);color:inherit}
 .shelf{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start;view-timeline:--shelf}
 .overview h2{max-width:15ch}
 .sub{margin-top:22px;color:var(--soft);max-width:45ch}
-.detail{margin-top:32px;overflow:clip;aspect-ratio:1.8}
-.detail img{height:100%;object-fit:cover;transform-origin:66% 53%}
+.detail{margin-top:32px;overflow:clip;aspect-ratio:1.8;view-timeline:--detail}
+.detail img{height:100%;object-fit:cover;object-position:50% 54%;transform-origin:50% 54%;transform:scale(2.8) translateX(-13.5%)}
 details{border-top:1px solid var(--line)}
 details:last-child{border-bottom:1px solid var(--line)}
 summary{position:relative;cursor:pointer;list-style:none;padding:25px 40px 25px 0}
@@ -88,6 +94,10 @@ summary em{font-size:14px;margin-top:4px;font-style:normal;font-weight:600}
 .sheet p+p,.sheet div+div{margin-top:12px}
 .sheet .line{display:block;padding-block:6px;border-bottom:1px solid var(--line)}
 .sheet .stack b{display:block}
+.flashcard{text-align:center}
+.flashcard .stack+.stack{border-top:1px dashed var(--line);padding-top:12px}
+.dialogue p,.reference p{display:grid;grid-template-columns:4em 1fr;gap:12px}
+.reference p{grid-template-columns:38% 1fr;border-top:1px solid var(--line);padding-top:12px}
 .sheet label{display:flex;align-items:baseline;gap:12px;margin-top:10px;cursor:pointer}
 .sheet input{flex:none;width:18px;height:18px;accent-color:var(--ink)}
 .sheet small{display:block;color:var(--soft);font-size:14px;margin-bottom:12px}
@@ -119,7 +129,6 @@ a:active,summary:active{opacity:.8}
   .lead{max-width:42ch;margin:0}
   .price{margin-top:24px}
   .split,.shelf{grid-template-columns:1fr;gap:40px}
-  .detail{aspect-ratio:2}
   .sheet{margin-inline:2px}
   .end h2{max-width:11ch}
 }
@@ -148,15 +157,15 @@ a:active,summary:active{opacity:.8}
 @media(prefers-reduced-motion:no-preference){
   @media(min-width:901px) and (min-height:650px){
     .overview{position:sticky;top:6svh}
-    .detail{max-height:40svh}
+    .detail{max-width:72svh}
   }
   @supports (animation-timeline:view()){
     .art img{animation:move linear both;animation-timeline:--cover;animation-range:exit 0% exit 90%}
     @keyframes move{to{transform:translateY(9%) scale(1.09)}}
-    .detail img{animation:inspect linear both;animation-timeline:--shelf;animation-range:entry 20% exit 10%}
-    @keyframes inspect{from{transform:scale(1)}to{transform:scale(2.05)}}
+    .detail img{animation:inspect linear both;animation-timeline:--shelf;animation-range:entry 30% entry 150%}
+    @keyframes inspect{from{transform:scale(1.85) translateX(3%)}}
     @media(max-width:900px),(max-height:649px){
-      .detail img{animation-timeline:view();animation-range:entry 0% exit 90%}
+      .detail img{animation-timeline:--detail;animation-range:cover 0% cover 70%}
     }
     mark{animation:underline linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
     @keyframes underline{from{background-size:0 100%;background-repeat:no-repeat}to{background-size:100% 100%;background-repeat:no-repeat}}
@@ -190,11 +199,17 @@ a:active,summary:active{opacity:.8}
 
   <section class="sample">
     <div class="wrap split">
-      <div>
-        <h2>Why your Q3 plan keeps slipping</h2>
-        <div class="by"><span>DP</span>Devon Park, Field Notes on Ops</div>
-        <p class="note">Sample video and channel, for illustration.</p>
-      </div>
+      <figure>
+        <div class="player">
+          <div>
+            <h2>Why your Q3 plan keeps slipping</h2>
+            <div class="by"><span aria-hidden="true">DP</span>Devon Park, Field Notes on Ops</div>
+          </div>
+          <span class="play" aria-hidden="true"></span>
+          <div class="progress"><span aria-hidden="true"></span>41:08</div>
+        </div>
+        <figcaption class="note">Sample video and channel, for illustration.</figcaption>
+      </figure>
       <div>
         <div class="source">Transcript <span>41:08</span></div>
         <blockquote aria-label="Why your Q3 plan keeps slipping">We went through every Q3 deck last quarter. <mark>Your deck isn't a design problem. It's a decision order problem.</mark> Fix the sequence before you touch another slide, and the waste shows up on its own.</blockquote>
@@ -216,9 +231,9 @@ a:active,summary:active{opacity:.8}
             <h3>Market Avatar Worksheet</h3>
             <span class="line">Who buys: ops leads on small teams</span>
             <span class="line">They say: "We keep redoing the deck."</span>
-            <span class="line">They tried:</span>
-            <span class="line">They want:</span>
-            <span class="line">The line that gets a yes:</span>
+            <span class="line">They tried: "We went through every Q3 deck last quarter."</span>
+            <span class="line">They want: "Fix the sequence before you touch another slide."</span>
+            <span class="line">The line that gets a yes: "Your deck isn't a design problem. It's a decision order problem."</span>
           </div>
         </details>
         <details>
@@ -227,12 +242,15 @@ a:active,summary:active{opacity:.8}
             <h3>Messaging Blueprint</h3>
             <div class="stack"><b>The problem</b>Q3 plans slip because decisions come last.</div>
             <div class="stack"><b>The promise</b>Put the decision first and slides take half the time.</div>
-            <div class="stack"><b>Examples</b>Your own examples from the video go here.</div>
+            <div class="stack"><b>Examples</b>
+              <p>"We went through every Q3 deck last quarter."</p>
+              <p>"Fix the sequence before you touch another slide, and the waste shows up on its own."</p>
+            </div>
           </div>
         </details>
         <details>
           <summary><b>Actionable Flashcards</b><span>The main ideas, one per card.</span><em>PDF to print or share</em></summary>
-          <div class="sheet">
+          <div class="sheet flashcard">
             <h3>Flashcards</h3>
             <div class="stack"><b>Question</b>What goes first in a Q3 plan?</div>
             <div class="stack"><b>Answer</b>The decision, then the slides.</div>
@@ -241,7 +259,7 @@ a:active,summary:active{opacity:.8}
         </details>
         <details>
           <summary><b>Audio Overview Script</b><span>A two-voice read of your video.</span><em>Text to record or paste</em></summary>
-          <div class="sheet">
+          <div class="sheet dialogue">
             <h3>Audio Overview Script</h3>
             <p><b>Host:</b> Most Q3 plans don't slip on the work. They slip on the decision.</p>
             <p><b>Guest:</b> So where does the deck come in?</p>
@@ -261,7 +279,7 @@ a:active,summary:active{opacity:.8}
             <small>From: Devon Park</small>
             <h3>The one thing to fix before Q3 slides</h3>
             <p>You already know the deck takes too long. Here is why: it starts in the wrong place.</p>
-            <p>Start with the decision. Then link the checklist.</p>
+            <p>Start with the decision. Fix the sequence before you touch another slide, and the waste shows up on its own.</p>
           </div>
         </details>
         <details>
@@ -295,7 +313,7 @@ a:active,summary:active{opacity:.8}
         </details>
         <details>
           <summary><b>Quick Reference Cheat Sheet</b><span>The whole method on one page.</span><em>PDF</em></summary>
-          <div class="sheet">
+          <div class="sheet reference">
             <h3>Quick Reference Cheat Sheet</h3>
             <p><b>Decision first.</b> One sentence.</p>
             <p><b>Owner.</b> One name.</p>
