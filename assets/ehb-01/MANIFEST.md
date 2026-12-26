@@ -15,7 +15,9 @@ Paths are repo-relative and serve from https://erikhbush.com/assets/...
 - Stills: storm-cover.jpg, weather-storm.jpg, pc-laptop.jpg, specimen-spine.jpg, digital-fog-lockup.jpg, ddd-scan-poster.jpg, og.jpg.
 - Do NOT use on erikhbush.com: b2b-task-*, proof-*, how-proof-finds-the-fog.*, proof-to-architecture.*, door-b2b-*, bbai-momentum-loop.* (B2B/TBTX imagery).
 
-## Gaps (need a render, not invented)
-- RevAnew: no usable frame. Drive revanew_comp.png is a BACK draft with stale prices; showcase_screen.png has an unreadable contrast bug. Use a real screen capture of the RevAnew preview's asset cards, or Grok render from approved copy.
-- Showrunner Suite: no own frame; shares production-hub-case until its page exists (EHB-01B).
-- Voice Sales Assistant, Body & Brain Reboot: no case frame in Drive; take a screen capture of the live page.
+## Filled gaps (2026-12-26)
+- revanew-hero-1600x1000.jpg: text-free Blender render (one dark video slab, red play mark, ten paper sheets fanning out of it; RevAnew paper/ink/red palette). Script: revanew-hero.blender.py. Vision check: 9/10, pass. RevAnew hero + card.
+- voice-sales-assistant-capture-1600x720.jpg, brainbodyreboot-capture-1600x900.jpg: captures of the live pages. Card visuals.
+- Live build films also usable as card motion: /night/builds/hub.mp4 (+.jpg), reddit-kit.mp4 (+.jpg), voice.mp4 (+.jpg).
+- Showrunner Suite: uses production-hub-case until its page exists (EHB-01B).
+- Old Drive revanew_comp.png / showcase_screen.png: do not use (stale prices, broken contrast).
