@@ -8,6 +8,10 @@
   const scan = document.querySelector('#scan');
   const story = document.querySelector('#story');
   const opening = document.querySelector('#opening');
+  const lobby = document.querySelector('#lobby');
+  // Scroll drives the story playhead, so it never runs on its own.
+  story.autoplay = false;
+  story.loop = false;
   const slider = document.querySelector('.seek');
   const clamp = value => Math.max(0, Math.min(1, value));
   const ease = t => t * t * (3 - 2 * t);
@@ -43,7 +47,8 @@
       const preview = !card || card.matches(':focus-visible') ||
         (matchMedia('(hover: hover) and (pointer: fine)').matches && card.matches(':hover'));
       const play = visible && !reduced.matches && !document.hidden && !paused && preview;
-      if (play === wanted) return;
+      // The autoplay attribute can start a film offscreen; pause it here.
+      if (play === wanted && play === !video.paused) return;
       wanted = play;
       if (!play) return video.pause();
       if (video === opening && !video.src) {
@@ -60,6 +65,7 @@
       if (card) video.classList.toggle('running', !video.paused && video.readyState >= 2);
     }
     for (const event of ['playing', 'pause', 'emptied', 'error']) video.addEventListener(event, update);
+    video.addEventListener('play', sync);
     button?.addEventListener('click', () => {
       paused = !video.paused;
       wanted = paused;
@@ -78,8 +84,23 @@
       new IntersectionObserver(([entry]) => display(entry.isIntersecting)).observe(video);
     }
     document.addEventListener('visibilitychange', sync);
-    return { display, update, sync };
+    return { video, display, update, sync };
   });
+
+  const scanFilm = films.find(film => film.video === lobby);
+  // Load metadata for the lower films a screen ahead; paint() plays and pauses them.
+  const ahead = new IntersectionObserver(items => {
+    for (const item of items) {
+      if (!item.isIntersecting || reduced.matches) continue;
+      const video = lower.get(item.target);
+      if (video && !video.src) video.src = video.dataset.src;
+      ahead.unobserve(item.target);
+    }
+  }, { rootMargin: '100% 0px' });
+  // Shots move into the shared stage, so map each chapter to its film by id.
+  const lower = new Map([['#gap', '#office'], ['#cost', '#hall'], ['#scan', '#lobby']]
+    .map(([beat, film]) => [document.querySelector(beat), document.querySelector(film)]));
+  lower.forEach((video, beat) => ahead.observe(beat));
 
   opening.addEventListener('timeupdate', () => {
     slider.value = opening.currentTime / opening.duration || 0;
@@ -120,6 +141,7 @@
     const door = seam(builds);
     const progress = clamp((height - builds.top) / builds.height);
     const reprise = clamp((height - last.top) / last.height);
+    const scanIn = seam(last);
     const mobile = innerWidth <= 760 || innerWidth / height <= .8;
 
     // Hold each title against its image until the next one is ready.
@@ -157,12 +179,16 @@
     const side = shut * (1 - .04 * door);
     storyShot.style.clipPath = 'inset(' + rail + '% ' + (100 - x) * side + '% ' + rail + '% ' + x * side + '%)';
     storyShot.style.setProperty('--zoom', 1.22 - .22 * progress + .1 * reprise);
+    // The scan rises out of the story from the floor up.
+    shots[4].style.clipPath = 'inset(' + (1 - scanIn) * 100 + '% 0 0 0)';
+    shots[4].style.setProperty('--zoom', 1.12 - .12 * scanIn);
     if (builds.top < 2 * height) attach(story, () => storyShot.classList.add('seeking'));
     if (builds.top < height && last.bottom > 0) seekStory(2.5 + 2.3 * progress + .7 * reprise);
 
     films[0].display(cover.bottom > 0 && deskIn < 1);
     films[1].display(desk.top < height && hallIn < 1);
     films[2].display(hall.top < height && door < 1);
+    scanFilm.display(last.top < height && last.bottom > 0);
   }
   function queue() {
     if (!frame && !reduced.matches) frame = requestAnimationFrame(paint);

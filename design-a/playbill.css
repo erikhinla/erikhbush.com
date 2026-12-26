@@ -141,7 +141,9 @@ nav a { font-weight: 480 }
 .heading > span, .text-link, .ts-button, nav a, .external { max-width: 46ch; text-wrap: balance }
 .heading .label { margin: 0 }
 #builds h2 { font-size: min(13.5vw, 18rem); line-height: .9; letter-spacing: -.06em }
-#scan .page { background: url("/assets/fog-story.jpg") center 25% / cover }
+#scan .page { background: url("/assets/scan-office.jpg") center / cover }
+#lobby { inset: 0; width: 100%; object-position: 50% 45% }
+#scan .page::before { background: linear-gradient(90deg, #0d0e0ce6, #0d0e0caf 38%, transparent 70%) }
 #scan .reading { width: 44% }
 #scan h2 { max-width: 12ch }
 
@@ -235,7 +237,7 @@ footer { border-top: 1px solid; justify-content: space-between; gap: 24px; paddi
 
 @media (max-width: 760px), (max-aspect-ratio: 4/5) {
   .page { justify-content: flex-end; padding-block: 36svh 5rem }
-  .shot video, #opening, #hall, #story {
+  .shot video, #opening, #hall, #story, #lobby {
     left: 0;
     right: auto;
     width: 100%;
@@ -244,6 +246,7 @@ footer { border-top: 1px solid; justify-content: space-between; gap: 24px; paddi
     mask-image: linear-gradient(black 58%, transparent);
   }
   #office { object-position: 68% 50% }
+  #lobby { object-position: 55% 40% }
   #gap .page::before { background: linear-gradient(0deg,#0b100e, #0b100eca 47%, transparent 73%) }
   #story { object-position: 40% 40% }
   #cover .page::before, .page::before, #cost .page::before, #builds .page::before {
@@ -270,6 +273,7 @@ footer { border-top: 1px solid; justify-content: space-between; gap: 24px; paddi
   .label, .heading, .index { font-size: .9375rem }
   #builds .page { padding-bottom: 8svh }
   #builds h2 { font-size: 15.5vw }
+  #scan .page::before { background: linear-gradient(0deg,#0d100efa, #0d100ec9 45%, transparent 72%) }
   #scan .page { background-position: center top; background-size: cover; background-repeat: no-repeat }
   .card, .card:not(.lead) { grid-template-columns: 1fr auto; gap: 12px 8px; align-items: end; padding-block: 36px }
   .card .visual, .card:not(.lead) .visual { grid-area: 1/1/2/-1; margin-bottom: 8px }
