@@ -37,8 +37,17 @@
       <h1>The&nbsp;video is done. <span>The&nbsp;selling isn't.</span></h1>
       <p class="lede">Send one YouTube link. Ten finished pieces come back, written the&nbsp;way you talk, ready to sell.</p>
       <div class="actions">
-        <a class="ts-button" href="mailto:erikhbush@gmail.com?subject=RevAnew%20pack">Get the pack</a>
-        <p class="fine">No charge for now.</p>
+        <form class="revanew-form" data-revanew-form>
+          <label for="rv-url">A YouTube link.</label>
+          <input id="rv-url" name="video_url" type="url" placeholder="https://youtu.be/…" required>
+          <label for="rv-transcript">Or paste the transcript.</label>
+          <textarea id="rv-transcript" name="transcript" rows="3" placeholder="The spoken text, if you don't have a link"></textarea>
+          <label for="rv-email">Your email for the download link.</label>
+          <input id="rv-email" name="email" type="email" placeholder="you@example.com" required>
+          <button class="ts-button" type="submit">Get the pack</button>
+          <p class="fine" role="status" aria-live="polite"></p>
+        </form>
+        <p class="fine">One video, ten pieces. Built for you, delivered by email.</p>
       </div>
     </div>
     <figure class="sample">
@@ -278,9 +287,18 @@
     <div>
       <p>RevAnew reads a&nbsp;video you already made and writes the&nbsp;ten pieces from it.</p>
       <div class="actions">
-        <p class="price">Holiday gift: <s>$27</s> <strong>$0</strong></p>
-        <a class="ts-button" href="mailto:erikhbush@gmail.com?subject=RevAnew%20pack">Get the pack</a>
-        <p class="fine">No charge for now.</p>
+        <p class="price">$27</p>
+        <form class="revanew-form" data-revanew-form>
+          <label for="rv-url2">A YouTube link.</label>
+          <input id="rv-url2" name="video_url" type="url" placeholder="https://youtu.be/…" required>
+          <label for="rv-transcript2">Or paste the transcript.</label>
+          <textarea id="rv-transcript2" name="transcript" rows="3" placeholder="The spoken text, if you don't have a link"></textarea>
+          <label for="rv-email2">Your email for the download link.</label>
+          <input id="rv-email2" name="email" type="email" placeholder="you@example.com" required>
+          <button class="ts-button" type="submit">Get the pack</button>
+          <p class="fine" role="status" aria-live="polite"></p>
+        </form>
+        <p class="fine">Built for you, not a template. Delivered by email when it's done.</p>
       </div>
     </div>
   </section>
@@ -303,5 +321,34 @@
     <a href="/privacy">Privacy</a>
   </div>
 </footer>
+<script>
+(function () {
+  var ENDPOINT = 'https://transformby10x.com/proof/screen/api/revanew/checkout';
+  document.querySelectorAll('[data-revanew-form]').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var status = form.querySelector('[role="status"]');
+      var btn = form.querySelector('button[type="submit"]');
+      var url = form.querySelector('input[name="video_url"]').value.trim();
+      var transcript = form.querySelector('textarea[name="transcript"]').value.trim();
+      var email = form.querySelector('input[name="email"]').value.trim();
+      if (status) status.textContent = 'Starting checkout…';
+      if (btn) btn.disabled = true;
+      fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ video_url: url, transcript: transcript, email: email, price: '$27' })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (d.url) { window.location.href = d.url; return; }
+        if (status) status.textContent = d.error || 'Checkout could not start. Try again, or email erikhbush@gmail.com.';
+        if (btn) btn.disabled = false;
+      }).catch(function () {
+        if (status) status.textContent = 'Checkout could not start. Try again, or email erikhbush@gmail.com.';
+        if (btn) btn.disabled = false;
+      });
+    });
+  });
+})();
+</script>
 </body>
 </html>
