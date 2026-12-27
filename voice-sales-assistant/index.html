@@ -1,53 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Voice Sales Assistant · Erik H Bush</title>
-<meta name="description" content="ArVA answers calls, qualifies, books the next step and hands off with full notes.">
-<meta name="author" content="Erik H Bush">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Sales Assistant (ArVA) · erik h bush</title>
+<meta name="description" content="Calls after hours and on busy days get answered, the right questions get asked and the next step gets booked. When a person takes over, the notes are already written.">
 <link rel="canonical" href="https://erikhbush.com/voice-sales-assistant">
-<meta property="og:site_name" content="Erik H Bush">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Voice Sales Assistant">
-<meta property="og:description" content="ArVA answers calls, qualifies, books the next step and hands off with full notes.">
+<meta property="og:title" content="Voice Sales Assistant (ArVA)">
+<meta property="og:description" content="Calls after hours and on busy days get answered, the right questions get asked and the next step gets booked. When a person takes over, the notes are already written.">
 <meta property="og:url" content="https://erikhbush.com/voice-sales-assistant">
-<meta property="og:image" content="https://erikhbush.com/assets/b2b-task-1.jpg">
+<meta property="og:image" content="https://erikhbush.com/assets/voice-sales-assistant-capture-1600x720.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e1a2b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230e1a2b%27/%3E%3C/svg%3E">
-<link rel="preload" href="/night/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/night/build.css?v=20261223a">
+<meta name="theme-color" content="#161815">
+<link rel="icon" href="data:,">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/font.css">
+<link rel="stylesheet" href="/playbill.css">
+<link rel="stylesheet" href="../builds.css">
+<script defer src="../builds.js"></script>
+<style>
+.intro strong { display:block; margin-top:1.25rem; font-size:1rem }
+.hero figure { margin:0 }
+.hero figcaption { color:var(--rust); margin-bottom:1rem }
+.spread .ts-button { color:var(--dark) }
+.steps li:last-child { padding-bottom:0 }
+@media(max-width:950px){
+  .hero figure, .spread ol { margin-top:2.5rem }
+}
+ .call { background:var(--dark); color:var(--paper); padding:7%; font-size:clamp(1rem,1.3vw,1.3rem) }
+.call p:nth-of-type(even) { margin-left:12%; color:#dddcd3 }
+.call b, .call .label { color:#ffb18e }
+.call ul { margin-top:2rem }
+.call li { border-top:1px solid #ffffff45; padding:.65em 0; font-size:.95rem }
+@media(prefers-reduced-motion:no-preference){
+  .call.arrive :is(p,li) { animation:answer .4s backwards }
+  .call p:nth-of-type(2) { animation-delay:.8s }
+  .call p:nth-of-type(3) { animation-delay:1.6s }
+  .call p:nth-of-type(4) { animation-delay:2.4s }
+  .call li:first-child { animation-delay:3.2s }
+  .call li:nth-child(2) { animation-delay:3.7s }
+  .call li:last-child { animation-delay:4.2s }
+  @keyframes answer { from { opacity:0; transform:translateY(8px) } }
+}
+</style>
 </head>
-<body>
-<header><a class="nm" href="/">erik h bush</a><a href="https://www.linkedin.com/in/erik-h-bush/">Work with me</a></header>
-<section class="open hero-clear">
-<div class="t"><p class="kind">ArVA · Architected Voice Agent</p><h1>Voice Sales Assistant</h1><p class="lead">Calls after hours.</p></div>
-<figure class="shot"><img src="/assets/b2b-task-1.jpg" alt="Voice Sales Assistant call" fetchpriority="high"></figure>
-</section>
+<body class="voice-sales-assistant">
+<header class="wrap bar">
+  <a class="name" href="/">erik h bush</a>
+  <nav aria-label="Main">
+    <a href="/#builds">Builds</a>
+    <a href="/scan">The scan</a>
+    <a class="external" href="https://www.linkedin.com/in/erik-h-bush/">Work with me</a>
+  </nav>
+</header>
 <main>
-<section class="band"><h2>Answers. Qualifies. Books. Hands off.</h2>
-<p class="say">ArVA answers the call, asks the right questions, finds where a deal stalls and books the next step.</p>
-<p class="say">When a person should take over, ArVA hands off with full notes, so the caller tells the story once.</p>
-<div class="call" aria-label="Example call with ArVA">
-<div class="top"><span><i class="live"></i><b>ArVA</b> · live call</span><span>02:14</span></div>
-<p class="msg a">A few questions to find where the business loses clarity. A gap is a signal.</p>
-<p class="msg u">Leads come from three places. Follow-up slips.</p>
-<p class="msg a">Is follow-up written down, or handled case by case?</p>
-<p class="msg u">Case by case.</p>
-<div class="tags"><span>Gap found<b>Follow-up</b></span><span>Booked<b>Review, Thu 2 PM</b></span><span>Handoff<b>Person, with full notes</b></span></div>
-</div>
-<ul class="parts">
-<li><h3>Answers calls</h3><p>Picks up after hours and on busy days.</p></li>
-<li><h3>Qualifies and books</h3><p>Finds the gap, then puts the next step on the calendar.</p></li>
-<li><h3>Hands off with notes</h3><p>A person takes over with the whole call written down.</p></li>
-</ul></section>
-<section class="band"><h2>See the assistant on duty.</h2>
-<p class="say">It answers, qualifies and books while nobody is at the phone.</p>
-<figure class="clip"><video controls playsinline preload="metadata" poster="/night/builds/voice.jpg" src="/night/builds/voice.mp4"></video></figure></section>
-<section class="band"><h2>Calls that book themselves.</h2><div class="cta"><a class="btn" href="https://www.linkedin.com/in/erik-h-bush/">Work with me</a><a class="alt" href="mailto:erikhbush@gmail.com">erikhbush@gmail.com</a></div></section>
+  <div class="wrap hero">
+    <div class="intro">
+      <span class="label">Build 04</span>
+      <h1>The phone rings. <span>Nobody is free.</span></h1>
+      <p class="lede">Calls after hours and on busy days get answered, the right questions get asked and the next step gets booked. When a person takes over, the notes are already written.</p>
+      <strong>Voice Sales Assistant (ArVA)</strong>
+      <div class="actions"><a class="ts-button" href="https://www.linkedin.com/in/erik-h-bush/">Work with me</a></div>
+    </div>
+    <figure>
+      <figcaption class="label">Sample call</figcaption>
+      <div class="call" data-enter>
+        <div class="label">ArVA · live call · 02:14</div>
+        <p><b>ArVA:</b> A few questions to find where follow-up slips.</p>
+        <p><b>Caller:</b> Leads come from three places. Follow-up slips.</p>
+        <p><b>ArVA:</b> Is follow-up written down, or handled case by case?</p>
+        <p><b>Caller:</b> Case by case.</p>
+        <ul>
+          <li>Gap found: Follow-up</li>
+          <li>Booked: Callback, Thu 2 PM</li>
+          <li>Handoff: A person, with full notes</li>
+        </ul>
+      </div>
+    </figure>
+  </div>
+  <section class="wrap spread">
+    <div data-enter>
+      <h2>Answers. Qualifies. <span>Books. Hands off.</span></h2>
+    </div>
+    <div>
+      <ol class="steps">
+        <li data-enter>
+          <h3>Answers.</h3>
+          <p>Picks up after hours and on busy days.</p>
+        </li>
+        <li data-enter>
+          <h3>Qualifies.</h3>
+          <p>Asks the questions that show where a deal stalls.</p>
+        </li>
+        <li data-enter>
+          <h3>Books.</h3>
+          <p>Sets the next step before the call ends.</p>
+        </li>
+        <li data-enter>
+          <h3>Hands off.</h3>
+          <p>A person takes over with the whole call written down, so the caller tells the story once.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <section class="close wrap spread" data-enter>
+    <h2>Calls that <span>book themselves.</span></h2>
+    <div>
+      <p>Set up on your number, with your questions.</p>
+      <div class="actions">
+        <a class="ts-button" href="https://www.linkedin.com/in/erik-h-bush/">Work with me</a>
+        <a href="mailto:erikhbush@gmail.com">erikhbush@gmail.com</a>
+      </div>
+    </div>
+  </section>
 </main>
-<footer><a href="/">Home</a><a href="/reddit-growth-kit">Reddit Growth Kit</a><a href="/production-hub">Production Hub</a><a href="/voice-sales-assistant">Voice Sales Assistant</a><a href="/brainbodyreboot">Body &amp; Brain Reboot</a><a href="/scan">Fog Scan</a><a href="https://www.linkedin.com/in/erik-h-bush/" target="_blank" rel="noopener noreferrer">LinkedIn</a></footer>
-<script src="/night/build.js?v=20261223a" defer></script>
+<footer class="wrap">
+  <div class="other">
+    <span class="label">Other builds:</span>
+    <ul>
+      <li><a href="/revanew">RevAnew</a></li>
+      <li><a href="/reddit-growth-kit">Reddit Growth Kit</a></li>
+      <li><a href="/production-hub">Production Hub &amp; Showrunner Suite</a></li>
+      <li><a href="/voice-sales-assistant">Voice Sales Assistant</a></li>
+      <li><a href="/brainbodyreboot">Body &amp; Brain Reboot</a></li>
+      <li><a href="/promptingcircumstance">Prompting Circumstance</a></li>
+    </ul>
+  </div>
+  <div class="credits">
+    <a class="sign" href="/">erik h bush</a> ·
+    <a href="https://www.linkedin.com/in/erik-h-bush/">LinkedIn</a> ·
+    <a href="/privacy">Privacy</a>
+  </div>
+</footer>
 </body>
 </html>
