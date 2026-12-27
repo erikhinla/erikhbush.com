@@ -71,7 +71,9 @@ try {
     check(page.includes('data-pc-stage'), `${slug} is not on the laptop template`);
     check(page.includes('pc-msg--user') && page.includes('pc-msg--ai'), `${slug} is missing the chat thread`);
   }
-  check(read('promptingcircumstance/index.html').includes('A case study in conversation between AI'), 'index masthead tagline missing');
+  const index = read('promptingcircumstance/index.html');
+  check(index.includes('Confident answer.') && index.includes('../builds.js'), 'writing hero missing');
+  check(index.includes('Forty pages of approved answers') && !index.includes('class="tags"'), 'editorial index copy missing');
   check(read('promptingcircumstance/just-stay-silent/index.html').includes('property="og:title" content="Just Stay Silent"'), 'og title missing');
   check(read('promptingcircumstance/just-stay-silent/index.html').includes('name="twitter:card" content="summary_large_image"'), 'twitter card missing');
   check(!existsSync(join(DIST, 'promptingcircumstance/README.md')), 'agent instructions were published');

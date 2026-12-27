@@ -498,72 +498,35 @@ ${extraBody}
 `;
 }
 
-function renderIndex(visible, published, showDrafts) {
-  const description = 'A blog on erikhbush.com. Newest posts first.';
-  const items = visible.map((post) => `<li>
-<a class="row" href="${BLOG}/${esc(post.slug)}">
-<div class="row-meta">
-${post.draft ? '<p class="draft-pill">Draft</p>' : ''}
-<time datetime="${esc(post.date)}">${esc(formatDate(post.date))}</time>
-</div>
-<div>
-<h2>${esc(post.title)}</h2>
-${tagList(post.tags)}
-</div>
-<p class="dek">${esc(post.description)}</p>
-</a>
-</li>`).join('\n');
-  const note = showDrafts && visible.some((post) => post.draft)
-    ? '<p class="preview-note">Drafts show on this preview. They are left off the production site, the RSS feed, and the sitemap.</p>'
-    : '';
-  const list = visible.length
-    ? `<ol class="post-list">${items}</ol>`
-    : '<p class="empty">No posts yet.</p>';
-  const main = `<main id="main">
-<section class="chapter" aria-label="Prompting Circumstance">
-<div class="chapter-media" aria-hidden="true">
-<video muted autoplay loop playsinline poster="/assets/erik-portrait.jpg" src="/assets/erik-portrait.mp4"></video>
-</div>
-<div class="sc-scrim sc-scrim--left"></div>
-<div class="chapter-copy">
-<p class="eyebrow">Erik Bush</p>
-<h1>Prompting<br>Circumstance</h1>
-<p class="chapter-line">${esc(TAGLINE)}</p>
-<a class="text-action" href="#index">The notes <span class="arr arr-down" aria-hidden="true"></span></a>
-</div>
-</section>
-<section class="roll" id="index">
-<div class="roll-head">
-<p class="eyebrow">Filed</p>
-<p class="roll-count">Newest first</p>
-</div>
-${note}
-${list}
-</section>
-</main>`;
-  return layout({
-    title: 'Prompting Circumstance · Erik Bush',
-    description,
-    canonicalPath: BLOG,
-    image: shareImage('', 'Erik Bush'),
-    kind: 'website',
-    tags: [],
-    main,
-    jsonLd: {
-      '@context': 'https://schema.org',
-      '@type': 'Blog',
-      name: 'Prompting Circumstance',
-      description,
-      url: `${SITE}${BLOG}`,
-      author: { '@type': 'Person', name: 'Erik Bush', url: `${SITE}/` },
-      blogPost: published.map((post) => ({
-        '@type': 'BlogPosting',
-        headline: post.title,
-        datePublished: post.date,
-        url: `${SITE}${BLOG}/${post.slug}`
-      }))
-    }
-  });
+// The checked-in index is also served directly by the static preview. Reuse its
+// shorter editorial deks here without changing the posts or their RSS summaries.
+function renderIndex(visible, published) {
+  const template = readFileSync(join(ROOT, 'promptingcircumstance', 'index.html'), 'utf8');
+  const deks = new Map();
+  for (const [row, slug] of template.matchAll(/<a class="row" href="\/promptingcircumstance\/([^"]+)">[\s\S]*?<\/a>/g)) {
+    deks.set(slug, row.match(/<p class="dek">([^<]+)<\/p>/)?.[1]);
+  }
+
+  const items = visible.map(post => `        <li data-enter>
+          <a class="row" href="${BLOG}/${esc(post.slug)}">
+            <time datetime="${post.date}">${post.draft ? 'Draft · ' : ''}${formatDate(post.date)}</time>
+            <h3>${esc(post.title).replace(/\b(the|a|an|I) /gi, '$1&nbsp;')}.</h3>
+            <p class="dek">${deks.get(post.slug) || esc(post.description)}</p>
+          </a>
+        </li>`).join('\n');
+  const schema = published.map(post => ({
+    '@type': 'BlogPosting',
+    headline: post.title,
+    datePublished: post.date,
+    url: `${SITE}${BLOG}/${post.slug}`
+  }));
+  const newest = published[0] || visible[0];
+  return template
+    .replace(/<ol class="post-list">[\s\S]*?<\/ol>/, () =>
+      items ? `<ol class="post-list">\n${items}\n      </ol>` : '<p>No posts yet.</p>')
+    .replace(/<a class="text-link newest" href="[^"]+">.*?<\/a>/, () =>
+      newest ? `<a class="text-link newest" href="${BLOG}/${newest.slug}">Read the newest post</a>` : '')
+    .replace(/"blogPost":\[.*?\](?=}<\/script>)/, () => `"blogPost":${jsonScript(schema)}`);
 }
 
 function renderFragment(post, markdown) {
@@ -731,7 +694,7 @@ const published = posts.filter((post) => !post.draft);
 const visible = showDrafts ? posts : published;
 
 mirrorSite();
-write('promptingcircumstance/index.html', renderIndex(visible, published, showDrafts));
+write('promptingcircumstance/index.html', renderIndex(visible, published));
 for (const post of visible) {
   write(`promptingcircumstance/${post.slug}/index.html`, renderPost(post));
 }
