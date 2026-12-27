@@ -52,7 +52,7 @@ for f in MANIFEST.json agentic-era/ae.css agentic-era/aec.css agentic-era/aec.js
   rm -f "$NEW/$f"
   curl -fsSL -o "$NEW/$f" "$RAW/$f" || { echo "fetch failed: $f (live untouched)"; rm -rf "$NEW"; exit 1; }
 done
-grep -q 'id="fog"' "$NEW/index.html" || { echo "overlay check failed (live untouched)"; rm -rf "$NEW"; exit 1; }
+grep -q 'Days&nbsp;got&nbsp;foggier' "$NEW/index.html" || { echo "home headline check failed (live untouched)"; rm -rf "$NEW"; exit 1; }
 chown -R --reference="$OLD" "$NEW"
 find "$NEW" -type d -exec chmod 755 {} +
 find "$NEW" -type f -exec chmod 644 {} +
