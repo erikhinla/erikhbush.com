@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>erik h bush · builds, writing, the Digital Fog Scan</title>
-<meta name="description" content="Erik H Bush builds tools for AI work and writes about the gap between the tools and the work. Seven builds, one free Fog Scan.">
+<meta name="description" content="Erik H Bush builds tools for AI work and writes about the gap between the tools and the work. Six builds, one free Fog Scan.">
 <meta name="theme-color" content="#161815">
 <link rel="icon" href="data:,">
 <link rel="preload" href="./fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,6 +13,29 @@
 <link rel="stylesheet" href="./fonts/font.css">
 <link rel="stylesheet" href="./playbill.css">
 <script defer src="./playbill.js"></script>
+<style>
+footer { --rule: 1px solid #16181552 }
+.other ul { list-style:none; padding:0 }
+footer { display: block }
+.other, .other ul, .credits, footer a { display: flex; align-items: center }
+footer a { min-height: 44px; text-decoration: none }
+.other { gap: 1.5rem; align-items: baseline }
+.other .label { flex: none; margin: 0 }
+.other ul { flex-wrap: wrap }
+.other li { display: flex; align-items: center }
+.other li:not(:last-child)::after { content: "·"; margin-inline: .65em }
+.credits { gap: .8em; margin-top: 2rem; padding-top: 1.5rem; border-top: var(--rule) }
+.credits .sign { font-weight: 580; letter-spacing: -.065em; padding-top: .13em }
+
+
+@media(max-width:950px){
+  .other, .other ul { display:block }
+  .other li { border-bottom:var(--rule) }
+  .other li::after { display:none }
+  .credits { gap:.5rem }
+  .credits .sign { font-size:1.45rem }
+}
+</style>
 </head>
 <body>
 <main>
@@ -26,8 +49,8 @@
         <header class="wrap bar">
           <a class="name" href="/">erik h bush</a>
           <nav aria-label="Main">
-            <a href="#builds">Builds</a>
-            <a href="#scan">The scan</a>
+            <a href="/#builds">Builds</a>
+            <a href="/scan">The scan</a>
             <a class="external" href="https://www.linkedin.com/in/erik-h-bush/">Work with me</a>
           </nav>
         </header>
@@ -91,8 +114,8 @@
             <video id="story" autoplay muted loop playsinline preload="metadata" data-src="/assets/fog-story.mp4" poster="/assets/fog-story.jpg" aria-label="A woman looking up from a screen"></video>
           </div>
           <div class="wrap">
-            <div class="heading"><span class="label">03 · The builds</span><span>Seven</span></div>
-            <h2>Seven builds.</h2>
+            <div class="heading"><span class="label">03 · The builds</span><span>Six</span></div>
+            <h2>Six builds.</h2>
           </div>
         </div>
       </div>
@@ -118,14 +141,8 @@
               <img src="/assets/production-hub-case-1600x900.png" alt="Production Hub show bible and script" loading="lazy" width="1600" height="900">
               <video autoplay muted loop playsinline preload="none" data-src="/assets/builds/hub.mp4" poster="/assets/builds/hub.jpg" aria-hidden="true"></video>
             </div>
-            <h3><span class="index">03</span>Production Hub</h3>
-            <p>One app. Whole show. Show bible, voice casting, episodes and release.</p>
-            <span class="go" aria-hidden="true">→</span>
-          </a>
-          <a class="card" href="/production-hub">
-            <div class="visual detail"><img src="/assets/production-hub-case-1600x900.png" alt="Script detail in Production Hub" loading="lazy" width="1600" height="900"></div>
-            <h3><span class="index">04</span>Showrunner Suite</h3>
-            <p>I&nbsp;record. The&nbsp;suite builds the&nbsp;narrator audio, the&nbsp;trailer and the&nbsp;episode agenda.</p>
+            <h3><span class="index">03</span>Production Hub &amp; Showrunner Suite</h3>
+            <p>One app for the whole show. I record. The suite builds the narrator audio, the trailer and the episode agenda.</p>
             <span class="go" aria-hidden="true">→</span>
           </a>
           <a class="card" href="/voice-sales-assistant">
@@ -133,19 +150,19 @@
               <img src="/assets/voice-sales-assistant-capture-1600x720.jpg" alt="Voice Sales Assistant page" loading="lazy" width="1600" height="720">
               <video autoplay muted loop playsinline preload="none" data-src="/assets/builds/voice.mp4" poster="/assets/builds/voice.jpg" aria-hidden="true"></video>
             </div>
-            <h3><span class="index">05</span>Voice Sales Assistant</h3>
+            <h3><span class="index">04</span>Voice Sales Assistant</h3>
             <p>ArVA answers calls, qualifies, books the&nbsp;next step and hands off with full notes.</p>
             <span class="go" aria-hidden="true">→</span>
           </a>
           <a class="card" href="/brainbodyreboot">
             <div class="visual"><img src="/assets/brainbodyreboot-capture-1600x900.jpg" alt="Body and Brain Reboot session plan" loading="lazy" width="1600" height="900"></div>
-            <h3><span class="index">06</span>Body &amp; Brain Reboot</h3>
+            <h3><span class="index">05</span>Body &amp; Brain Reboot</h3>
             <p>Private one-on-one recovery, session by session.</p>
             <span class="go" aria-hidden="true">→</span>
           </a>
           <a class="card" href="/promptingcircumstance">
             <div class="visual poster"><img src="/assets/prompting-circumstance-pencils-down-1080x1350.png" alt="Pencils down poster" loading="lazy" width="1080" height="1350"></div>
-            <h3><span class="index">07</span>Prompting Circumstance</h3>
+            <h3><span class="index">06</span>Prompting Circumstance</h3>
             <p>Screenshots of AI conversations, and what they show.</p>
             <span class="go" aria-hidden="true">→</span>
           </a>
@@ -197,8 +214,22 @@
   </section>
 </main>
 <footer class="wrap">
-  <span class="sign">Clear context, with AI and with people.</span>
-  <span>erik h bush · <a href="https://www.linkedin.com/in/erik-h-bush/">LinkedIn</a></span>
+  <div class="other">
+    <span class="label">Other builds:</span>
+    <ul>
+      <li><a href="/revanew">RevAnew</a></li>
+      <li><a href="/reddit-growth-kit">Reddit Growth Kit</a></li>
+      <li><a href="/production-hub">Production Hub &amp; Showrunner Suite</a></li>
+      <li><a href="/voice-sales-assistant">Voice Sales Assistant</a></li>
+      <li><a href="/brainbodyreboot">Body &amp; Brain Reboot</a></li>
+      <li><a href="/promptingcircumstance">Prompting Circumstance</a></li>
+    </ul>
+  </div>
+  <div class="credits">
+    <a class="sign" href="/">erik h bush</a> ·
+    <a href="https://www.linkedin.com/in/erik-h-bush/">LinkedIn</a> ·
+    <a href="/privacy">Privacy</a>
+  </div>
 </footer>
 </body>
 </html>
